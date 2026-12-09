@@ -1,7 +1,7 @@
 # Plan del MVP — Plataforma SST + RR. HH. ligero para mypes peruanas
 
 > Estado: **borrador para tu aprobación**. No hay código de la app todavía.
-> Nombre y marca: pendientes de tu elección (ver `FASE-0-estrategia-y-naming.md`). Todo el código usará un archivo único `brand.config.ts` y tokens CSS, así que el nombre se cambia en un solo lugar.
+> Nombre: **Sin Sustos** (elegido el 09/12/2026). Marca completa en `FASE-0-marca-sin-sustos.md` y `brand/`. Todo el código usará un archivo único `brand.config.ts` y los tokens de `brand/tokens/`, así que el nombre aún se puede cambiar en un solo lugar.
 > Fecha de referencia: 09/12/2026 · UIT 2026 = S/ 5,500 (DS 301-2025-EF).
 
 ---
@@ -281,7 +281,7 @@ Contraste AA (se valida en la Parte 2 de la marca), foco visible, teclado comple
 
 | Hito | Contenido | Resultado |
 |---|---|---|
-| **0** | Marca: elección de nombre → logos SVG, paleta con contraste AA, tipografía, voz, lenguaje visual, aplicaciones, `/marca` | Tokens listos |
+| **0** | ✅ Marca **Sin Sustos**: logos SVG, paleta con contraste AA, tipografía, voz, lenguaje visual, aplicaciones, guía `brand/marca.html` (se porta como ruta `/marca` en el Hito 1) | Tokens listos |
 | **1** | Proyecto Vite, tokens, componentes base, estados, PWA, Netlify | Shell navegable |
 | **2** | Esquema SQL + RLS + bitácora + seed + pruebas de RLS; Auth y roles | Base segura |
 | **3** | Onboarding, personas/legajo, vencimientos + WhatsApp | Primer valor |
@@ -302,7 +302,7 @@ Cobro en línea (Culqi/Izipay) · firma electrónica avanzada · WhatsApp Busine
 
 | # | Tema | Estado |
 |---|---|---|
-| 1 | **Nombre** | ⏳ **Pendiente.** Los finalistas de la ronda 1 (Cobijo, Sosiego, Ayllin) no convencieron. Ronda 2 en `FASE-0-estrategia-y-naming.md`; falta tu elección. |
+| 1 | **Nombre** | ✅ **Sin Sustos** (elegido 09/12/2026). Ojo: `sinsustos.com` está ocupado; `.app` `.net` `.org` `.io` `.co` libres. Es una frase de uso común → conviene registrar también la marca figurativa. Pendiente tuyo: INDECOPI (clases 9, 35, 42, 45) y NIC.pe (`.pe`, `.com.pe`). |
 | 2 | **Calculadora honesta de multas** (en vez de "hasta 52.53 UIT"), basada en la realidad del día a día | ✅ Aprobada 09/12/2026 |
 | 3 | **Planes y precios** | ✅ Ajustados (§8). Quedan como hipótesis a validar. |
 | 4 | **Formato de moneda** | ✅ Estándar peruano `S/ 5,500.00` |

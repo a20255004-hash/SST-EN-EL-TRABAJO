@@ -173,6 +173,12 @@ Búsqueda web de marca/empresa/software ✅ · `.com/.app/.net/.org` (y `.io/.co
 
 **Mi recomendación: Sinsusto**, con la condición de que la voz de marca sea cálida y precisa (nunca burlona) y de que INDECOPI no muestre un registro previo. Si prefieres una marca más tierna y protectora, **Arropa**.
 
+### Decisión (09/12/2026): **Sin Sustos**
+El usuario eligió **«Sin Sustos»** (dos palabras, plural) en lugar del finalista «Sinsusto». Detalle de verificación, riesgos y plan de dominios en `FASE-0-marca-sin-sustos.md` §1. Resumen:
+- `sinsustos.com` ocupado; `.app`, `.net`, `.org`, `.io`, `.co` libres; `sinsusto.com` libre (comprar de forma defensiva y redirigir).
+- La frase la usan terceros de forma descriptiva (curso colombiano de SG-SST «Sin Multas, Sin Sustos»; eslogan de `sinsusto.app`): marca denominativa débil → registrar también la **marca figurativa** (logo).
+- Siguen siendo acciones tuyas: INDECOPI, NIC.pe, usuarios en redes y consulta con abogado de PI (lista siguiente).
+
 ### Antes de comprar nada (acciones tuyas)
 1. Búsqueda fonética en INDECOPI (clases 9, 35, 42 y 45) del nombre elegido.
 2. Confirmar `.pe` / `.com.pe` en NIC.pe y comprarlos.

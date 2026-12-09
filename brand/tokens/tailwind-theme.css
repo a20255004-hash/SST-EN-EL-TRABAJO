@@ -1,0 +1,66 @@
+/* GENERADO por scripts/build-tokens.mjs — Tailwind v4 (CSS-first). Importar después de tokens.css. */
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--ss-canvas);
+  --color-surface: var(--ss-surface);
+  --color-surface-2: var(--ss-surface-2);
+  --color-ink: var(--ss-ink);
+  --color-muted: var(--ss-muted);
+  --color-line: var(--ss-line);
+  --color-line-strong: var(--ss-line-strong);
+  --color-brand: var(--ss-brand);
+  --color-brand-strong: var(--ss-brand-strong);
+  --color-brand-soft: var(--ss-brand-soft);
+  --color-on-brand: var(--ss-on-brand);
+  --color-accent: var(--ss-accent);
+  --color-accent-soft: var(--ss-accent-soft);
+  --color-on-accent: var(--ss-on-accent);
+  --color-ok: var(--ss-ok);
+  --color-ok-soft: var(--ss-ok-soft);
+  --color-warn: var(--ss-warn);
+  --color-warn-soft: var(--ss-warn-soft);
+  --color-bad: var(--ss-bad);
+  --color-bad-soft: var(--ss-bad-soft);
+  --color-info: var(--ss-info);
+  --color-info-soft: var(--ss-info-soft);
+  --color-focus: var(--ss-focus);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--ss-font-display);
+  --font-sans: var(--ss-font-body);
+
+  --text-s0: var(--ss-text-0);
+  --text-s1: var(--ss-text-1);
+  --text-s2: var(--ss-text-2);
+  --text-s3: var(--ss-text-3);
+  --text-s4: var(--ss-text-4);
+  --text-s5: var(--ss-text-5);
+  --text-s6: var(--ss-text-6);
+  --text-sm1: var(--ss-text-m1);
+
+  --radius-sm: var(--ss-radius-sm);
+  --radius-md: var(--ss-radius-md);
+  --radius-lg: var(--ss-radius-lg);
+  --radius-xl: var(--ss-radius-xl);
+  --radius-pill: var(--ss-radius-pill);
+
+  --shadow-sm: var(--ss-shadow-sm);
+  --shadow-md: var(--ss-shadow-md);
+  --shadow-lg: var(--ss-shadow-lg);
+  --shadow-float: var(--ss-shadow-float);
+
+  --ease-out: var(--ss-ease-out);
+  --ease-in-out: var(--ss-ease-in-out);
+  --ease-spring: var(--ss-ease-spring);
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+@utility bg-amanecer { background-image: var(--ss-gradient-amanecer); }
+@utility bg-calidez { background-image: var(--ss-gradient-calidez); }
+@utility bg-brillo { background-image: var(--ss-gradient-brillo); }
+@utility hit { min-height: var(--ss-hit); min-width: var(--ss-hit); }

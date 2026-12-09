@@ -173,17 +173,56 @@ Búsqueda web de marca/empresa/software ✅ · `.com/.app/.net/.org` (y `.io/.co
 
 **Mi recomendación: Sinsusto**, con la condición de que la voz de marca sea cálida y precisa (nunca burlona) y de que INDECOPI no muestre un registro previo. Si prefieres una marca más tierna y protectora, **Arropa**.
 
-### Decisión (09/12/2026): **Sin Sustos**
+### Decisión (09/12/2026): ~~**Sin Sustos**~~ → **descartado el mismo día**
 El usuario eligió **«Sin Sustos»** (dos palabras, plural) en lugar del finalista «Sinsusto». Detalle de verificación, riesgos y plan de dominios en `FASE-0-marca-sin-sustos.md` §1. Resumen:
 - `sinsustos.com` ocupado; `.app`, `.net`, `.org`, `.io`, `.co` libres; `sinsusto.com` libre (comprar de forma defensiva y redirigir).
 - La frase la usan terceros de forma descriptiva (curso colombiano de SG-SST «Sin Multas, Sin Sustos»; eslogan de `sinsusto.app`): marca denominativa débil → registrar también la **marca figurativa** (logo).
 - Siguen siendo acciones tuyas: INDECOPI, NIC.pe, usuarios en redes y consulta con abogado de PI (lista siguiente).
+- **Motivo del descarte (usuario):** «Sinsusto» (singular) y «Sin Sustos» (plural) se parecen demasiado; hay que buscar un nombre distinto.
 
 ### Antes de comprar nada (acciones tuyas)
 1. Búsqueda fonética en INDECOPI (clases 9, 35, 42 y 45) del nombre elegido.
 2. Confirmar `.pe` / `.com.pe` en NIC.pe y comprarlos.
 3. Reservar usuario en Instagram, TikTok, LinkedIn y Facebook.
 4. Consultar a un abogado de propiedad intelectual antes de registrar.
+
+---
+
+## 2c. Ronda 3 (09/12/2026) — sin parejas singular/plural y sin frases genéricas
+
+**Criterio nuevo del usuario:** el nombre no puede parecerse a otro por solo cambiar singular/plural. Además descarté los que ya son software de gestión, cumplimiento o seguridad en español.
+
+### Verificación (mismos límites que antes)
+Búsqueda web ✅ (sin encontrar conflictos *no prueba* que no existan: la búsqueda fue amplia y por frases) · `.com/.app/.net/.org/.io/.co` con un registrador ✅ · `.pe` ❌ · INDECOPI ❌ (tuyo).
+
+### Descartados en esta ronda
+| Nombre | Por qué |
+|---|---|
+| Alero | `.com` `.app` `.net` `.io` `.co` todos ocupados |
+| Resguardo | Varias empresas peruanas de seguridad privada (Grupo de Resguardo GRS, MAP Seguridad y Resguardo, J&V Resguardo…); `.com` `.app` `.net` ocupados |
+| Umbral | `umbral-pld.com` es software de cumplimiento (antilavado) |
+| Atalaya | Atalaya GRC (cumplimiento) y Atalaya Tender (software) |
+| Ampara | `ampara.pe` es un estudio jurídico peruano de *compliance* |
+| Andamio | Varios software de gestión (`andamio.net.ar`, `andamio.do`) y dominios ocupados |
+| Paso Firme | Calzado de seguridad (Argentina) y otras empresas |
+| Firmeza, Quipu, Todo Bien, Alista, Enorden, Tranquera, Bajo Techo | Dominios principales ocupados (y Firmeza es una empresa de software en Paraguay) |
+
+### Candidatos que pasaron el filtro
+| Nombre | Idea | `.com` | `.app` | otros libres |
+|---|---|---|---|---|
+| **Pisa Firme** | «Pisar firme»: ir seguro, con los pies en la tierra, también el día de la inspección. Imperativo cercano. | ocupado | libre | `.net` `.org` `.io` `.co` |
+| **Buen Pie** | «Empezar con buen pie»: arrancar bien el año, la inspección o el primer día de un trabajador. Calza con el onboarding en 5 minutos. | ocupado | libre | `.net` `.org` `.io` `.co` |
+| **Duermo Tranquilo** | El resultado emocional: dormir tranquilo, sin pendientes. Largo, pero se recuerda. | libre | libre | — |
+| **Queda Tranquilo** | «Quédate tranquilo»: promesa directa, en tú. | libre | libre | — |
+
+**Riesgos comunes:** son frases del español de uso corriente (marca denominativa débil: conviene registrar también el logo); «Pisa Firme» y «Buen Pie» comparten nombre con comercios de calzado u otros rubros que no verifiqué a fondo.
+
+### Mi recomendación
+1. **Buen Pie**: corto, positivo, peruano, y su significado calza con la promesa de primer valor en 5 minutos.
+2. **Pisa Firme**: más serio y protector; ideal si quieres sonar más sólido.
+3. **Duermo Tranquilo**: el más emotivo; solo si no te importa un nombre largo.
+
+> Mientras eliges, la app usa el nombre de trabajo **Plataforma SST** (`app/src/brand.config.ts`). El logo (arco que abriga a una persona) no depende del nombre; solo habría que regenerar el texto del logotipo con `brand/`.
 
 ---
 

@@ -53,7 +53,7 @@ const micro = [
 const scale = Object.entries(T.text).map(([k, v], i) => ({ k, v, label: ['Nota', 'Texto', 'Texto grande', 'Título 4', 'Título 3', 'Título 2', 'Título 1', 'Portada'][i] }));
 const cssVar = (k) => `var(--ss-text-${k.replace('-', 'm')})`;
 
-const html = `<!doctype html>
+let html = `<!doctype html>
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
@@ -302,5 +302,13 @@ footer{padding-block:3rem 7rem;color:var(--ss-muted);font-size:var(--ss-text-m1)
 </script>
 </body>
 </html>`;
+// Autocontenida: CSS, fuentes e imágenes en línea, para que funcione en cualquier visor (sin archivos vecinos).
+const MIME = { svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2' };
+const dataUri = (file) => `data:${MIME[file.split('.').pop()]};base64,${readFileSync(join(root, file)).toString('base64')}`;
+const inlineCss = (href) => readFileSync(join(root, href), 'utf8').replace(/url\('\.\/([^']+)'\)/g, (_, f) => `url('${dataUri(join(dirname(href), f))}')`);
+html = html
+  .replace(/<link rel="stylesheet" href="([^"]+\.css)">/g, (_, href) => `<style>${inlineCss(href)}</style>`)
+  .replace(/<link rel="icon" href="([^"]+)"/g, (_, f) => `<link rel="icon" href="${dataUri(f)}"`)
+  .replace(/(<img[^>]*?\ssrc=")((?:logo|applications)\/[^"]+)"/g, (_, a, f) => `${a}${dataUri(f)}"`);
 writeFileSync(join(root, 'marca.html'), html);
 console.log('✓ marca.html');

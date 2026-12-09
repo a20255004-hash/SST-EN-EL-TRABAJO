@@ -36,7 +36,7 @@ Cercano y serio a la vez. Tuteo ("tú"). Frases cortas, verbos concretos, ejempl
 - Casco amarillo, escudo, candado, chaleco reflectante, triángulo de peligro.
 - El SaaS genérico: azul corporativo + degradado morado, tarjetas idénticas, "powered by AI".
 - Una oficina del Estado: formularios interminables, jerga legal, mayúsculas, rojo de alarma permanente.
-- Alarmismo ("¡multazo de S/ 288 915!"). La urgencia se muestra con datos honestos por tamaño de empresa, no con miedo.
+- Alarmismo ("¡multazo de S/ 288,915!"). La urgencia se muestra con datos honestos por tamaño de empresa, no con miedo.
 - Fotos de stock de obreros sonrientes o gamificación infantil.
 
 ---
@@ -54,7 +54,7 @@ Palabras con significado ligado a **amparar, cuidar, calma, orden/registro**; or
 | `.pe` en el registro NIC.pe | ❌ **No se pudo consultar** (el registrador usado no soporta `.pe`). Solo comprobé si el dominio muestra un sitio activo; "sin sitio" **no** significa "libre". |
 | Búsqueda fonética en INDECOPI (clases 9, 35, 42, 45) | ❌ **No se pudo hacer** (es una aplicación interactiva). Hay que hacerla antes de registrar la marca: <https://pi.indecopi.gob.pe/buscatumarca> |
 
-### Los 10 nombres
+### Ronda 1 — Los 10 nombres *(rechazada por el usuario el 09/12/2026: "no me convencen")*
 | # | Nombre | Origen y significado | Resultado de la verificación | Veredicto |
 |---|---|---|---|---|
 | 1 | **Amachay** | Quechua: *proteger, amparar* | Es el nombre de la **Red Amachay** (programa del MIDIS), de un proyecto de protección geoespacial peruano (2026) y de una marca de alimentos (Perufarma). `amachay.com` ocupado. | ❌ Descartado |
@@ -107,6 +107,72 @@ También evalué y descarté: **Illa** (`illa.pe` es una empresa eléctrica), **
 
 **Mi recomendación: Cobijo.** Es el que mejor cumple "protectora, clara, tranquilizante, nada burocrática" y el que un dueño de mype entiende solo. Ayllin es la alternativa si quieres máxima distintividad y un relato cultural propio.
 
+---
+
+## 2b. Ronda 2 (09/12/2026) — sin obligación de que sea quechua
+
+**Lo aprendido en la ronda 1 y en el arranque de la 2:** casi todo nombre quechua con buen significado ya es una marca real en Perú (incluso en el mismo rubro: *Rikuy* es software peruano, *Qhawana* es un producto de SST/minería). Y casi toda palabra española corriente tiene `.com` y `.app` ocupados. Por eso en esta ronda busqué tres direcciones: **expresiones peruanas de uso diario**, **verbos/sustantivos cálidos del español** e **inventados cortos**.
+
+### Verificación y límites (igual que en la ronda 1)
+Búsqueda web de marca/empresa/software ✅ · `.com/.app/.net/.org` (y `.io/.co` para el finalista) con un registrador ✅ · `.pe` ❌ (solo comprobé si hay sitio activo; "sin sitio" ≠ libre) · INDECOPI ❌ (pendiente tuyo). Una búsqueda que **no encuentra** un conflicto no prueba que no exista: por eso cada finalista lleva su riesgo.
+
+### Candidatos evaluados
+| Nombre | Idea | Qué encontré | Veredicto |
+|---|---|---|---|
+| **Sinsusto** | Expresión peruana de todos los días: "sin susto". La promesa: llegar a una inspección sin susto. | Sin empresa ni software con ese nombre en Perú. `sinsusto.com`, `.net`, `.org`, `.io`, `.co` **libres**. `sinsusto.app` lo usa un proyecto gratuito de finanzas personales ("Tu dinero, sin sustos"), de otro rubro. | ✅ **Finalista** |
+| **Arropa** | "Arropar": cubrir con cuidado, abrigar. Cálido, doméstico, sin clichés del rubro. | `arropa.app` **libre**; `.com` y `.net` ocupados. Hay una empresa de inserción textil en Valencia (Arropa Valencia), unos paneles de paja y madera en España y un perfil de LinkedIn "Arropa Peru" (rubro no claro). Ninguno es software SST. | ✅ **Finalista** (riesgo medio) |
+| **Cuidia** | *Cuida* + *día*: cuidar el día a día. Inventado. | `cuidia.net` **libre**; `.com` y `.app` ocupados. Sin conflictos de marca hallados (búsqueda poco concluyente). | ✅ **Finalista** (más débil) |
+| Ordenia | *Orden* + *-ia* | `ordenia.net` libre; `.com` y `.app` ocupados. El sufijo "-ia" se confunde con "IA". | Reserva |
+| Segurea | Derivado de *segura* | `.app` y `.net` libres. Se parece demasiado a *ChambaSegura* (competidor directo). | Reserva |
+| Tejado | Techo que cobija | `.app` y `.org` libres; `.com` y `.net` ocupados. Frase hecha "tejado de vidrio" (vulnerable). | Reserva |
+| Listopa | "Listo pa'" (coloquial) | `.app` libre; poco serio y sin verificar a fondo. | Reserva |
+| Sinapuro | "Sin apuro" | Banda chilena de ska; significa lo opuesto a cumplir plazos. | ❌ No encaja |
+| Rikuy | Quechua: *mirar, vigilar* | **`rikuy.pe` es software de seguridad ciudadana** (Wayris Consultores). | ❌ Descartado |
+| Qhawana | Quechua: *mirador* | **Producto de ICS Tech** (control de vehículos y conductores en minería, seguridad); además una inmobiliaria en San Isidro. | ❌ Descartado |
+| Ichu | Quechua: *paja de la puna* | Campaña "ICHU, el Guardián del Agua" de **Backus**; restaurante Casa Ichu (Cusco); varias empresas. | ❌ Descartado |
+| Wasichay | Quechua: *hacer casa* | **Sistema Wasichay del Minedu** (mantenimiento de colegios) y Centro Cultural Wasichay. | ❌ Descartado |
+| Queñua | Árbol andino | Proyectos (Queñaris, Watana), empresas "Queuña" y "Rumi Wasi-Queñua"; la **ñ** complica dominios y correos. | ❌ Descartado |
+| Illariy, Kawsay, Ñawi, Quincha, Asalvo | (ver ronda 1b) | Illariy: marca registrada en INDECOPI (clase 42, UNMSM). Kawsay: muchas entidades y app "Allin Kawsay" del Minsa. Ñawi: ÑawiTech. Quincha: todos los dominios ocupados. Asalvo: empresa española de bebés. | ❌ Descartados |
+| Reglia | *Regla* + *-ia* | **`reglia.eu` es una plataforma de compliance** (Point2Create/Theos Group) y existen Reglio y Regly. | ❌ Descartado |
+| Paraguas | Protege de la lluvia | **`paraguas.pe` es una consultora peruana** de RSE y capacitaciones. | ❌ Descartado |
+| Prevenia | *Prevenir* + *-ia* | **PrevenIA (Chile)**: IA de prevención de riesgos para el DS44; otra Prevenia argentina (RR. HH. y planilla). | ❌ Descartado |
+| Sinmulta | "Sin multa" | Sinmulta.com (Colombia) y una plataforma de pago de multas en Europa. | ❌ Descartado |
+| Cabila | Tribu | Plataforma colaborativa del CSIC (software). | ❌ Descartado |
+
+**Descartados solo por dominios** (todas las extensiones principales ocupadas; no revisé marca): Enregla, Cauce, Abrigo, Pauta, Sereno, Tranqui, Previa, Ordena, Alineo, Cumplo, Cimiento, Calmia, Normia, Cumplia, Amparia, Respiro, Respira, Alivia, Tutia, Sinpendientes, Sinprisa, Arrimo, Norda, Tuteo, Yaesta, Cuidamos.
+
+### Los 3 finalistas de la ronda 2
+
+#### A · **Sinsusto** (mi recomendación)
+- **Idea:** el alivio de que una inspección sea "un martes cualquiera". Habla en peruano, con humor suave, sin casco ni escudo. Encaja con el miedo real del público (multas, "me cae SUNAFIL") y lo convierte en promesa: **sin susto**.
+- **Cómo suena:** sin-SUS-to, tres sílabas; se entiende y se recuerda sola.
+- **Posible tagline:** *Tu empresa en orden, sin susto.*
+- **Riesgos:** informal (hay que cuidar que no suene a broma frente a un gerente; el tono se ajusta con la tipografía y la voz); el mismo nombre exacto lo usa un proyecto de finanzas personales en `sinsusto.app` (otro rubro, pero conviene revisar clases 9, 35, 42 y 45 en INDECOPI); evoca "susto", así que el copy nunca debe usar miedo como gancho.
+- **Dominios:** `sinsusto.com`, `.net`, `.org`, `.io`, `.co` libres → es el único finalista con `.com` disponible.
+
+#### B · **Arropa**
+- **Idea:** arropar a tu gente y a tu empresa: abrigo con cuidado, no vigilancia. Es el más cálido y protector, y rehúye el cliché.
+- **Cómo suena:** a-RRO-pa, tres sílabas, fácil.
+- **Posible tagline:** *Arropamos tu orden.*
+- **Riesgos:** por la ropa, puede sugerir textil; coincide con una empresa de inserción de Valencia y hay un perfil "Arropa Peru" por aclarar; `.com` ocupado (solo `.app` libre).
+
+#### C · **Cuidia**
+- **Idea:** *cuida* + *día*: cuidar, todos los días. Inventado, así que es registrable.
+- **Cómo suena:** CUI-dia; se confunde fácil con "cuidar/Cuidía".
+- **Posible tagline:** *Cuidar a tu gente, un día a la vez.*
+- **Riesgos:** menos memorable; solo `.net` libre; la búsqueda de marca fue poco concluyente.
+
+| Criterio | Sinsusto | Arropa | Cuidia |
+|---|---|---|---|
+| Se entiende sin explicación | ★★★ | ★★★ | ★★ |
+| Emoción "protectora, tranquilizante" | ★★ (alivio) | ★★★ | ★★ |
+| Sonido peruano / cotidiano | ★★★ | ★★ | ★ |
+| Distintiva como marca | ★★★ | ★★ | ★★★ |
+| Dominios libres | `.com` `.net` `.org` `.io` `.co` | `.app` | `.net` |
+| Riesgo de conflicto | Bajo–medio (mismo nombre en otro rubro) | Medio | Bajo (poco verificado) |
+
+**Mi recomendación: Sinsusto**, con la condición de que la voz de marca sea cálida y precisa (nunca burlona) y de que INDECOPI no muestre un registro previo. Si prefieres una marca más tierna y protectora, **Arropa**.
+
 ### Antes de comprar nada (acciones tuyas)
 1. Búsqueda fonética en INDECOPI (clases 9, 35, 42 y 45) del nombre elegido.
 2. Confirmar `.pe` / `.com.pe` en NIC.pe y comprarlos.
@@ -123,3 +189,10 @@ También evalué y descarté: **Illa** (`illa.pe` es una empresa eléctrica), **
 - CyberArk Alero — <https://www.cyberark.com/press/cyberark-alero-improves-remote-user-security-with-new-authentication-options>
 - Kuyay Chocolates — <https://kuyay.pe>
 - Allin (ropa) — <https://allin.pe>
+- Rikuy (software de seguridad ciudadana) — <https://rikuy.pe>
+- ICS Tech, producto Qhawana — <https://icsgrouptech.com/product/plataforma-web-capacitacion>
+- Backus, campaña ICHU (LLYC) — <https://llyc.global/nuestro-trabajo/ichu-el-guardian-del-agua>
+- Minedu, sistema Wasichay — <http://wasichay.perueduca.pe/>
+- Reglia (compliance, UE) — <https://reglia.eu>
+- PrevenIA (Chile) — <https://focoenobra.com/ia-prevencion-riesgos-laborales>
+- Sinsusto.app (finanzas personales) — <https://sinsusto.app>

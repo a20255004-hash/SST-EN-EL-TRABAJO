@@ -2,27 +2,27 @@
 
 > Estado: **borrador para tu aprobación**. No hay código de la app todavía.
 > Nombre y marca: pendientes de tu elección (ver `FASE-0-estrategia-y-naming.md`). Todo el código usará un archivo único `brand.config.ts` y tokens CSS, así que el nombre se cambia en un solo lugar.
-> Fecha de referencia: 09/12/2026 · UIT 2026 = S/ 5 500 (DS 301-2025-EF).
+> Fecha de referencia: 09/12/2026 · UIT 2026 = S/ 5,500 (DS 301-2025-EF).
 
 ---
 
 ## 1. Lo que encontré y cambia el plan
 
-### 1.1 La multa de "hasta 52,53 UIT" no es lo que pagaría tu cliente típico
-52,53 UIT (≈ S/ 288 915) es el **tope de la tabla** y aplica solo a empresas **no MYPE** con **1 000 o más trabajadores afectados** en una infracción **muy grave**. Para empresas de 10 a 100 trabajadores las cifras reales son bastante menores (DS 019-2006-TR art. 48, texto del DS 008-2020-TR; ya incluye la rebaja del 50 % para micro y pequeña empresa inscritas en REMYPE):
+### 1.1 La multa de "hasta 52.53 UIT" no es lo que pagaría tu cliente típico
+52.53 UIT (≈ S/ 288,915) es el **tope de la tabla** y aplica solo a empresas **no MYPE** con **1,000 o más trabajadores afectados** en una infracción **muy grave**. Para empresas de 10 a 100 trabajadores las cifras reales son bastante menores (DS 019-2006-TR art. 48, texto del DS 008-2020-TR; ya incluye la rebaja del 50 % para micro y pequeña empresa inscritas en REMYPE):
 
 | Tipo de empresa / trabajadores afectados | Grave | Muy grave | Muy grave en soles (UIT 2026) |
 |---|---|---|---|
-| Micro, 1 afectado | 0,11 UIT | 0,23 UIT | S/ 1 265 |
-| Micro, 10 o más | 0,45 UIT | 0,68 UIT | S/ 3 740 |
-| Pequeña, 1 a 5 | 0,45 UIT | 0,77 UIT | S/ 4 235 |
-| Pequeña, 100 o más | 4,50 UIT | 7,65 UIT | S/ 42 075 |
-| No MYPE, 1 a 10 | 1,57 UIT | 2,63 UIT | S/ 14 465 |
-| No MYPE, 1 000 o más | 26,12 UIT | 52,53 UIT | S/ 288 915 |
+| Micro, 1 afectado | 0.11 UIT | 0.23 UIT | S/ 1,265 |
+| Micro, 10 o más | 0.45 UIT | 0.68 UIT | S/ 3,740 |
+| Pequeña, 1 a 5 | 0.45 UIT | 0.77 UIT | S/ 4,235 |
+| Pequeña, 100 o más | 4.50 UIT | 7.65 UIT | S/ 42,075 |
+| No MYPE, 1 a 10 | 1.57 UIT | 2.63 UIT | S/ 14,465 |
+| No MYPE, 1,000 o más | 26.12 UIT | 52.53 UIT | S/ 288,915 |
 
 Además: las MYPE inscritas en REMYPE tienen un tope del 1 % de sus ingresos netos del año anterior por procedimiento. La **Ley 32353** eleva topes y la rebaja para microempresas al 70 %, pero según las fuentes revisadas **aún depende de su reglamento** (hay que confirmarlo con un abogado antes de publicar cifras).
 
-**Decisión de comunicación (necesito tu OK):** en la landing y en la app mostraré una **calculadora "¿cuánto podrías pagar?" por tamaño de empresa**, con la cifra real y el aviso de que es referencial, y pondré el peso del dolor en lo que la multa no cuenta: accidente sin registros (responsabilidad civil y penal agravada), clientes grandes que piden documentos SST para homologar proveedores, y persona clave que se va dejando carpetas. Es más creíble que gritar 52,53 UIT, y evita publicidad engañosa (INDECOPI).
+**Decisión de comunicación (✅ aprobada el 09/12/2026, siempre basada en la realidad del día a día):** en la landing y en la app mostraré una **calculadora "¿cuánto podrías pagar?" por tamaño de empresa**, con la cifra real y el aviso de que es referencial, y pondré el peso del dolor en lo que la multa no cuenta: accidente sin registros (responsabilidad civil y penal agravada), clientes grandes que piden documentos SST para homologar proveedores, y persona clave que se va dejando carpetas. Es más creíble que gritar 52.53 UIT, y evita publicidad engañosa (INDECOPI).
 
 ### 1.2 Normativa que sí está confirmada
 | Tema | Dato | Fuente |
@@ -99,7 +99,7 @@ Además: las MYPE inscritas en REMYPE tienen un tope del 1 % de sus ingresos net
 - **PWA:** `vite-plugin-pwa` (instalable, caché de shell, offline de lectura, cola de firmas offline en V2).
 - **Despliegue:** Netlify (`netlify.toml`, redirección SPA, cabeceras de seguridad y CSP).
 - **Calidad:** Vitest (motor de cumplimiento, validadores, fechas), pruebas SQL de RLS (dos empresas, tres roles), Playwright de humo, auditoría de accesibilidad y Lighthouse antes de cerrar.
-- **Formatos:** fechas `dd/mm/aaaa` (zona `America/Lima`); moneda `S/ 5 500,00` — sigo **tu convención** (espacio de miles y coma decimal) con un formateador propio, porque `Intl es-PE` usa `S/ 5,500.00`. Dime si prefieres la otra.
+- **Formatos:** fechas `dd/mm/aaaa` (zona `America/Lima`); moneda en el **formato estándar peruano** `S/ 5,500.00` (coma de miles, punto decimal), con `Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' })`. Un solo helper (`formatSoles`, `formatDate`) para toda la app, PDFs incluidos. *(Decisión confirmada el 09/12/2026.)*
 
 ### 3.2 Estructura del repositorio
 ```
@@ -250,15 +250,19 @@ Contraste AA (se valida en la Parte 2 de la marca), foco visible, teclado comple
 
 ---
 
-## 8. Planes (propuesta; los precios son hipótesis a validar)
+## 8. Planes (ajustados el 09/12/2026; los precios siguen siendo hipótesis a validar con clientes reales)
 
-Anclaje: un EMO cuesta desde S/ 60 + IGV (Prevecón) → el plan de entrada cuesta lo que **un** examen médico al mes.
+**Cómo se fijaron (realidad de mercado, no de vitrina):**
+- Competencia directa para mype: ChambaSegura cobra **S/ 59** (menos de 20 trabajadores) y **S/ 149** (20 o más), + IGV. Los sistemas "grandes" (Myper, Seleria, Laus) cotizan a medida. Para ganar sin competir solo por precio, mi diferencial es **SST + RR. HH. ligero + Expediente de inspección** en un solo lugar.
+- El corte de **20 trabajadores** no es comercial sino legal: desde 20 hay Comité de SST (4–12 miembros, paritario); por debajo, Supervisor. Por eso **Inicio es "hasta 19"** (corrección de la versión anterior, que decía 20).
+- Anclaje: un EMO cuesta desde S/ 60 + IGV → el plan de entrada cuesta lo que **un** examen médico al mes.
 
 | | **Inicio** | **Crece** | **Empresa** |
 |---|---|---|---|
-| Trabajadores activos | hasta 20 | 21 a 60 | 61 a 150 |
-| Precio mensual (+ IGV) | **S/ 69** | **S/ 169** | **S/ 349** |
-| Precio anual (+ IGV) | S/ 690 (2 meses gratis) | S/ 1 690 | S/ 3 490 |
+| Trabajadores activos | hasta 19 | 20 a 49 | 50 a 100 |
+| Precio mensual (+ IGV) | **S/ 59** | **S/ 149** | **S/ 299** |
+| Precio anual (+ IGV, 2 meses gratis) | S/ 590 | S/ 1,490 | S/ 2,990 |
+| Más de 100 trabajadores | — | — | S/ 299 + **S/ 2.50** por trabajador adicional al mes *(hipótesis)* |
 | Supervisor SST / Comité | Supervisor | Comité y actas | Comité y actas |
 | Usuarios | 3 | 8 | Ilimitados |
 | Sedes | 1 | 2 | 5 |
@@ -267,7 +271,8 @@ Anclaje: un EMO cuesta desde S/ 60 + IGV (Prevecón) → el plan de entrada cues
 | Mini RR. HH. (vacaciones, CTS, gratificaciones) | ✅ | ✅ | ✅ |
 | Soporte | Correo | Correo + WhatsApp | Prioritario + 1 sesión de arranque |
 
-- **14 días de prueba, sin tarjeta.** Más de 150 trabajadores: "Hablemos".
+- **14 días de prueba, sin tarjeta.** Los precios se muestran con IGV aparte y en formato `S/ 59.00`.
+- Si una empresa cruza el límite de su plan, la app **avisa y sugiere el cambio**; no bloquea el acceso a sus registros (son obligaciones legales y no deben quedar "secuestrados").
 - El MVP **muestra** planes, controla el límite de trabajadores y la prueba; el **cobro** (Culqi, Izipay o Mercado Pago) queda para V2, con las tablas ya listas.
 
 ---
@@ -293,10 +298,13 @@ Cobro en línea (Culqi/Izipay) · firma electrónica avanzada · WhatsApp Busine
 
 ---
 
-## 10. Decisiones que necesito de ti
-1. **Nombre:** Cobijo, Sosiego o Ayllin (recomiendo Cobijo).
-2. **Calculadora honesta de multas** en lugar de "hasta 52,53 UIT" como gancho (§1.1).
-3. **Planes y precios** de §8 (¿los ajustamos?).
-4. **Formato de moneda:** `S/ 5 500,00` (tu convención) o `S/ 5,500.00`.
-5. **Supabase:** ¿ya tienes un proyecto? Si no, entrego las migraciones y el README para crearlo tú; yo no creo recursos de pago sin tu OK.
-6. **Alcance del MVP:** ¿confirmas los 11 módulos + mapa de obligaciones, comité/actas y biblioteca de plantillas?
+## 10. Registro de decisiones
+
+| # | Tema | Estado |
+|---|---|---|
+| 1 | **Nombre** | ⏳ **Pendiente.** Los finalistas de la ronda 1 (Cobijo, Sosiego, Ayllin) no convencieron. Ronda 2 en `FASE-0-estrategia-y-naming.md`; falta tu elección. |
+| 2 | **Calculadora honesta de multas** (en vez de "hasta 52.53 UIT"), basada en la realidad del día a día | ✅ Aprobada 09/12/2026 |
+| 3 | **Planes y precios** | ✅ Ajustados (§8). Quedan como hipótesis a validar. |
+| 4 | **Formato de moneda** | ✅ Estándar peruano `S/ 5,500.00` |
+| 5 | **Supabase** | ✅ Aún no existe un proyecto. Se crea **cuando el desarrollo lo requiera** (Hito 2): te pediré solo la URL y la clave *publishable/anon*. Nunca la `service_role` ni otros secretos. No creo recursos de pago sin tu OK. |
+| 6 | **Alcance del MVP** | ✅ Confirmado: 11 módulos + mapa de obligaciones, comité/actas y biblioteca de plantillas. |

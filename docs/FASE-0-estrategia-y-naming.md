@@ -217,7 +217,10 @@ Búsqueda web ✅ (sin encontrar conflictos *no prueba* que no existan: la búsq
 
 **Riesgos comunes:** son frases del español de uso corriente (marca denominativa débil: conviene registrar también el logo); «Pisa Firme» y «Buen Pie» comparten nombre con comercios de calzado u otros rubros que no verifiqué a fondo.
 
-### Mi recomendación
+### Decisión final (09/12/2026): **Buen Pie** ✅
+Elegido por el usuario («puede ser Buen Pie, me parece bien»). Sistema de marca en `FASE-0-marca-buen-pie.md`.
+
+### Mi recomendación (ya decidida)
 1. **Buen Pie**: corto, positivo, peruano, y su significado calza con la promesa de primer valor en 5 minutos.
 2. **Pisa Firme**: más serio y protector; ideal si quieres sonar más sólido.
 3. **Duermo Tranquilo**: el más emotivo; solo si no te importa un nombre largo.

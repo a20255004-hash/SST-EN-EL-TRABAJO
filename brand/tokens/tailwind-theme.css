@@ -24,6 +24,8 @@
   --color-info: var(--ss-info);
   --color-info-soft: var(--ss-info-soft);
   --color-focus: var(--ss-focus);
+  --color-sun: var(--ss-sun);
+  --color-sun-soft: var(--ss-sun-soft);
   --color-transparent: transparent;
   --color-current: currentColor;
 

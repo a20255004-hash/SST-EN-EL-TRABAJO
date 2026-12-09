@@ -31,27 +31,27 @@ function text(font, str, x, y, size, opt = OPT) {
   return { d: p.toPathData(2), width: font.getAdvanceWidth(str, size, opt), box: b };
 }
 
-// Isotipo: un arco abierto (puerta, techo, la "n" de "Sin") que abriga un punto (la persona).
-// Caja de diseño 64×64, trazo 9.
+// Isotipo: una «b» (de Buen) hecha con un solo trazo: el tallo y una panza abierta que abriga un punto (la persona).
+// Caja de diseño 64×64, trazo 9. El punto es el único toque de color de acento.
 const ISO = { w: 64, h: 64 };
 const iso = ({ arch, dot, x = 0, y = 0, s = 1 }) =>
   `<g transform="translate(${r(x)} ${r(y)}) scale(${s})">` +
-  `<path d="M14 56V32a18 18 0 0 1 36 0v24" fill="none" stroke="${arch}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
-  `<circle cx="32" cy="43" r="7.5" fill="${dot}"/></g>`;
+  `<path d="M17 8V56H31a16 16 0 0 0 0-32H17" fill="none" stroke="${arch}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>` +
+  `<circle cx="33" cy="40" r="6" fill="${dot}"/></g>`;
 
 const svg = (w, h, title, inner, extra = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r(w)} ${r(h)}" width="${r(w)}" height="${r(h)}" role="img" aria-labelledby="t"${extra}>` +
   `<title id="t">${title}</title>${inner}</svg>\n`;
 
-// Wordmark: "Sin" ligero + "Sustos" en negrita; centrado verticalmente en cy.
+// Wordmark: "Buen" ligero + "Pie" en negrita; centrado verticalmente en cy.
 function wordmark({ x, cy, size, cSin, cSustos }) {
-  const a = text(frauncesRegular, 'Sin', 0, 0, size);
+  const a = text(frauncesRegular, 'Buen', 0, 0, size);
   const space = size * 0.26;
-  const b = text(frauncesBold, 'Sustos', 0, 0, size);
+  const b = text(frauncesBold, 'Pie', 0, 0, size);
   const capH = -a.box.y1; // altura de mayúscula (y negativo hacia arriba)
   const baseline = cy + capH / 2;
-  const A = text(frauncesRegular, 'Sin', x, baseline, size);
-  const B = text(frauncesBold, 'Sustos', x + a.width + space, baseline, size);
+  const A = text(frauncesRegular, 'Buen', x, baseline, size);
+  const B = text(frauncesBold, 'Pie', x + a.width + space, baseline, size);
   return {
     svg: `<path d="${A.d}" fill="${cSin}"/><path d="${B.d}" fill="${cSustos}"/>`,
     width: a.width + space + b.width,
@@ -67,22 +67,21 @@ const out = (rel, content) => {
 };
 
 // ---------- Isotipo ----------
-out('logo/sin-sustos-isotipo.svg', svg(64, 64, 'Sin Sustos', iso({ arch: L.brand, dot: L.accent })));
-out('logo/sin-sustos-isotipo-oscuro.svg', svg(64, 64, 'Sin Sustos', iso({ arch: D.brand, dot: D.accent })));
-out('logo/sin-sustos-isotipo-mono.svg', svg(64, 64, 'Sin Sustos', iso({ arch: 'currentColor', dot: 'currentColor' })));
+out('logo/buen-pie-isotipo.svg', svg(64, 64, 'Buen Pie', iso({ arch: L.brand, dot: L.accent })));
+out('logo/buen-pie-isotipo-oscuro.svg', svg(64, 64, 'Buen Pie', iso({ arch: D.brand, dot: D.accent })));
+out('logo/buen-pie-isotipo-mono.svg', svg(64, 64, 'Buen Pie', iso({ arch: 'currentColor', dot: 'currentColor' })));
 
 // ---------- Horizontal ----------
 function horizontal({ arch, dot, cSin, cSustos, title }) {
   const size = 44;
-  const pad = 0;
-  const isoS = 1; // 64 px
-  const wm = wordmark({ x: 64 + 14, cy: 35, size, cSin, cSustos });
-  const W = 64 + 14 + wm.width + pad;
-  return svg(W, 64, title, iso({ arch, dot, s: isoS }) + wm.svg);
+  // La tinta de la «b» ocupa x 12.5–51.5 de su caja de 64: se recorta el margen izquierdo y se deja un hueco de 13 px.
+  const wm = wordmark({ x: 52 + 13, cy: 35, size, cSin, cSustos });
+  const W = 52 + 13 + wm.width;
+  return svg(W, 64, title, iso({ arch, dot, x: -12.5 }) + wm.svg);
 }
-out('logo/sin-sustos-horizontal.svg', horizontal({ arch: L.brand, dot: L.accent, cSin: L.brand, cSustos: L.ink, title: 'Sin Sustos' }));
-out('logo/sin-sustos-horizontal-oscuro.svg', horizontal({ arch: D.brand, dot: D.accent, cSin: D.brand, cSustos: D.ink, title: 'Sin Sustos' }));
-out('logo/sin-sustos-horizontal-mono.svg', horizontal({ arch: 'currentColor', dot: 'currentColor', cSin: 'currentColor', cSustos: 'currentColor', title: 'Sin Sustos' }));
+out('logo/buen-pie-horizontal.svg', horizontal({ arch: L.brand, dot: L.accent, cSin: L.brand, cSustos: L.ink, title: 'Buen Pie' }));
+out('logo/buen-pie-horizontal-oscuro.svg', horizontal({ arch: D.brand, dot: D.accent, cSin: D.brand, cSustos: D.ink, title: 'Buen Pie' }));
+out('logo/buen-pie-horizontal-mono.svg', horizontal({ arch: 'currentColor', dot: 'currentColor', cSin: 'currentColor', cSustos: 'currentColor', title: 'Buen Pie' }));
 
 // ---------- Vertical ----------
 function vertical({ arch, dot, cSin, cSustos, title }) {
@@ -94,23 +93,21 @@ function vertical({ arch, dot, cSin, cSustos, title }) {
   const H = 96 + 26 + probe.capH + 8;
   return svg(W, H, title, iso({ arch, dot, x: (W - 96) / 2, y: 0, s: isoS }) + wm.svg);
 }
-out('logo/sin-sustos-vertical.svg', vertical({ arch: L.brand, dot: L.accent, cSin: L.brand, cSustos: L.ink, title: 'Sin Sustos' }));
-out('logo/sin-sustos-vertical-oscuro.svg', vertical({ arch: D.brand, dot: D.accent, cSin: D.brand, cSustos: D.ink, title: 'Sin Sustos' }));
-out('logo/sin-sustos-vertical-mono.svg', vertical({ arch: 'currentColor', dot: 'currentColor', cSin: 'currentColor', cSustos: 'currentColor', title: 'Sin Sustos' }));
+out('logo/buen-pie-vertical.svg', vertical({ arch: L.brand, dot: L.accent, cSin: L.brand, cSustos: L.ink, title: 'Buen Pie' }));
+out('logo/buen-pie-vertical-oscuro.svg', vertical({ arch: D.brand, dot: D.accent, cSin: D.brand, cSustos: D.ink, title: 'Buen Pie' }));
+out('logo/buen-pie-vertical-mono.svg', vertical({ arch: 'currentColor', dot: 'currentColor', cSin: 'currentColor', cSustos: 'currentColor', title: 'Buen Pie' }));
 
 // ---------- Avatar (redes) y favicon ----------
 const avatar = (rx) =>
-  svg(512, 512, 'Sin Sustos',
-    `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A4549"/><stop offset=".55" stop-color="#0E5A5F"/><stop offset="1" stop-color="#2C7A74"/></linearGradient></defs>` +
+  svg(512, 512, 'Buen Pie',
+    `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#053F46"/><stop offset=".55" stop-color="#0A6E78"/><stop offset="1" stop-color="#187F84"/></linearGradient></defs>` +
     `<rect width="512" height="512" rx="${rx}" fill="url(#g)"/>` +
-    iso({ arch: '#FFFFFF', dot: '#FF9A78', x: 112, y: 104, s: 4 }));
-out('logo/sin-sustos-avatar.svg', avatar(112));
-out('logo/sin-sustos-avatar-cuadrado.svg', avatar(0));
+    iso({ arch: '#FFFFFF', dot: '#FF9A5C', x: 112, y: 104, s: 4 }));
+out('logo/buen-pie-avatar.svg', avatar(112));
+out('logo/buen-pie-avatar-cuadrado.svg', avatar(0));
 out('logo/favicon.svg',
-  svg(64, 64, 'Sin Sustos',
-    `<rect width="64" height="64" rx="14" fill="${L.brand}"/>` +
-    `<path d="M15 54V32a17 17 0 0 1 34 0v22" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>` +
-    `<circle cx="32" cy="42" r="8" fill="#FF9A78"/>`));
+  svg(64, 64, 'Buen Pie',
+    `<rect width="64" height="64" rx="14" fill="${L.brand}"/>` + iso({ arch: '#FFFFFF', dot: '#FF9A5C', x: 7, y: 7, s: 0.78 })));
 
 // ---------- Aplicaciones ----------
 // OG image 1200×630
@@ -130,7 +127,7 @@ out('logo/favicon.svg',
     `<path d="${l1.d}" fill="${L.ink}"/><path d="${l2.d}" fill="${L.brand}"/>` +
     `<path d="${sub.d}" fill="${L.muted}"/>` +
     `<rect x="72" y="${580 - 36}" width="${chipW}" height="52" rx="26" fill="${L['brand-soft']}"/><path d="${chip.d}" fill="${L.brand}"/>`;
-  out('applications/og-image.svg', svg(W, H, 'Sin Sustos: tu empresa en orden, sin sustos', inner));
+  out('applications/og-image.svg', svg(W, H, 'Buen Pie: tu empresa en orden, sin sustos', inner));
 }
 
 // Encabezado de PDF (A4 a 96 dpi = 794 px de ancho). El texto dinámico lo pone el componente de PDF.
@@ -147,6 +144,6 @@ out('logo/favicon.svg',
     iso({ arch: L.brand, dot: L.accent, x: 24, y: 24, s: 0.6875 }) + wm.svg +
     `<path d="${T1.d}" fill="${L.ink}"/><path d="${T2p.d}" fill="${L.muted}"/>` +
     `<rect x="24" y="${H - 6}" width="${W - 48}" height="2" rx="1" fill="${L.brand}"/>`;
-  out('applications/pdf-header.svg', svg(W, H, 'Encabezado de PDF de Sin Sustos', inner));
+  out('applications/pdf-header.svg', svg(W, H, 'Encabezado de PDF de Buen Pie', inner));
 }
 console.log('listo');

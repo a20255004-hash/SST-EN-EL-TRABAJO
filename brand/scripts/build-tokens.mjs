@@ -25,7 +25,7 @@ const common = [
 ].join('\n');
 
 const css = `/* GENERADO por scripts/build-tokens.mjs desde tokens.json — no editar a mano. */
-/* Sin Sustos · tokens de marca. Modo claro por defecto; oscuro por preferencia del sistema o [data-theme="dark"]. */
+/* Buen Pie · tokens de marca. Modo claro por defecto; oscuro por preferencia del sistema o [data-theme="dark"]. */
 
 :root {
 ${common}

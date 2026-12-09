@@ -16,8 +16,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icons/apple-touch-icon.png', 'brand/marca.html'],
       manifest: {
-        name: 'Plataforma SST y RR. HH.',
-        short_name: 'SST',
+        name: 'Buen Pie',
+        short_name: 'Buen Pie',
         description: 'Orden de SST y RR. HH. para mypes peruanas (Ley 29783).',
         lang: 'es-PE',
         start_url: '/',

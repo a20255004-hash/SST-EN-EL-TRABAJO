@@ -20,11 +20,11 @@ async function shot(browser, { src, out, w, h, scale = 1 }) {
 (async () => {
   const browser = await chromium.launch();
   await shot(browser, { src: 'applications/og-image.svg', out: 'applications/og-image.png', w: 1200, h: 630 });
-  await shot(browser, { src: 'logo/sin-sustos-avatar.svg', out: 'logo/sin-sustos-avatar-512.png', w: 512, h: 512 });
-  await shot(browser, { src: 'logo/sin-sustos-avatar-cuadrado.svg', out: 'logo/pwa-icon-512.png', w: 512, h: 512 });
-  await shot(browser, { src: 'logo/sin-sustos-avatar-cuadrado.svg', out: 'logo/pwa-icon-192.png', w: 192, h: 192 });
-  await shot(browser, { src: 'logo/sin-sustos-avatar-cuadrado.svg', out: 'logo/apple-touch-icon.png', w: 180, h: 180 });
-  await shot(browser, { src: 'logo/sin-sustos-avatar.svg', out: 'applications/email-logo.png', w: 128, h: 128 });
+  await shot(browser, { src: 'logo/buen-pie-avatar.svg', out: 'logo/buen-pie-avatar-512.png', w: 512, h: 512 });
+  await shot(browser, { src: 'logo/buen-pie-avatar-cuadrado.svg', out: 'logo/pwa-icon-512.png', w: 512, h: 512 });
+  await shot(browser, { src: 'logo/buen-pie-avatar-cuadrado.svg', out: 'logo/pwa-icon-192.png', w: 192, h: 192 });
+  await shot(browser, { src: 'logo/buen-pie-avatar-cuadrado.svg', out: 'logo/apple-touch-icon.png', w: 180, h: 180 });
+  await shot(browser, { src: 'logo/buen-pie-avatar.svg', out: 'applications/email-logo.png', w: 128, h: 128 });
 
   // Vista previa de la firma de correo
   const sig = fs.readFileSync(path.join(root, 'applications/email-signature.html'), 'utf8')

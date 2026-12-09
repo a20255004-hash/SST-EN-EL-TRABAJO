@@ -1,11 +1,6 @@
-/**
- * Único lugar donde vive el nombre del producto. El nombre comercial AÚN NO está definido
- * (ver docs/FASE-0-estrategia-y-naming.md): mientras tanto se usa un nombre de trabajo descriptivo.
- * Cuando se decida, cambiar `name` aquí (y regenerar logos con `brand/`).
- */
+/** Único lugar donde vive el nombre del producto (nombre elegido: Buen Pie; ver docs/FASE-0-marca-buen-pie.md). */
 export const brand = {
-  name: 'Plataforma SST',
-  provisional: true,
+  name: 'Buen Pie',
   tagline: 'Tu empresa en orden, sin sustos.',
   locale: 'es-PE',
   currency: 'PEN',

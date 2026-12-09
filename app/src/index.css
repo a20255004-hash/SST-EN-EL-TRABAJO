@@ -37,3 +37,6 @@
 /* Texto sobre el degradado "amanecer" (blanco en claro y oscuro; contraste ≥ 5:1 verificado en la guía de marca). */
 :root { --ss-on-amanecer: #ffffff; }
 .on-amanecer { color: var(--ss-on-amanecer); }
+
+/* Resplandor de "sol" en la esquina de las tarjetas héroe (decorativo; queda lejos del texto). */
+.bg-amanecer::after { content: ''; position: absolute; top: -30%; right: -18%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--ss-sun) 42%, transparent), transparent); pointer-events: none; }

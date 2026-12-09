@@ -1,4 +1,4 @@
-# Marca Sin Sustos — activos y generadores
+# Marca Buen Pie — activos y generadores
 
 Fuente única: `tokens/tokens.json`. Todo lo demás se genera.
 
@@ -11,4 +11,4 @@ node scripts/build-png.cjs     # PNG (requiere Playwright + Chromium)
 ```
 
 Abrir `marca.html` en el navegador (o servir la carpeta: `python3 -m http.server 8765`).
-Documento completo: `../docs/FASE-0-marca-sin-sustos.md`.
+Documento completo: `../docs/FASE-0-marca-buen-pie.md`.

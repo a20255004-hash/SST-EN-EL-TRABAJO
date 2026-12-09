@@ -1,63 +1,60 @@
-# FASE 0 · Marca total — Parte 2: Sistema de marca **Sin Sustos**
+# FASE 0 · Marca total — Parte 2: Sistema de marca **Buen Pie**
 
-> Fecha: 09/12/2026 · Nombre elegido por el usuario: **Sin Sustos** (dos palabras, plural). Esta parte reemplaza a las propuestas de la ronda 1 y 2 de `FASE-0-estrategia-y-naming.md`.
-> Todo lo visual vive en `brand/` y se genera desde **`brand/tokens/tokens.json`** (una sola fuente). Abre `brand/marca.html` para ver la guía navegable (claro/oscuro, adaptable a celular).
+> Fecha: 09/12/2026 · Nombre elegido por el usuario: **Buen Pie** (tras descartar «Buen Pie» por parecerse a «Sinsusto»).
+> Todo lo visual vive en `brand/` y se genera desde **`brand/tokens/tokens.json`** (una sola fuente). Abre `brand/marca.html` para ver la guía (es un solo archivo: funciona en cualquier visor).
 
-## 1. Decisión de nombre y lo que hay que saber antes de comprarlo
+## 1. Nombre y lo que hay que saber antes de comprarlo
 
-**Sin Sustos** (antes «Sinsusto»). El plural suena más natural en peruano («sin sustos»), refuerza el eslogan *«Tu empresa en orden, sin sustos»* y se lee como promesa, no como diagnóstico.
+**Buen Pie**, de «empezar con buen pie»: arrancar el año, una inspección o el primer día de un trabajador sin tropezar. Calza con la promesa de primer valor en 5 minutos. El eslogan se mantiene: *«Tu empresa en orden, sin sustos.»*
 
-| Qué | Resultado de la verificación |
+| Qué | Resultado de la verificación (09/12/2026) |
 |---|---|
-| Búsqueda web de empresas, software y marcas «Sin Sustos / Sinsustos» | Sin empresa ni software con ese nombre en Perú. Hay **usos de la frase**, no del nombre: un curso colombiano de SG-SST «Sin Multas, Sin Sustos» (Hotmart, abril 2026) y el eslogan «Tu dinero, sin sustos» de un proyecto de finanzas personales en `sinsusto.app`. |
-| `sinsustos.com` | ❌ **Ocupado** (no pude ver quién lo tiene). |
-| `sinsustos.app`, `.net`, `.org`, `.io`, `.co` | ✅ Libres |
-| `sinsusto.com` (singular) | ✅ Libre → conviene comprarlo **defensivamente** y redirigirlo |
-| `.pe` / `.com.pe` | ❓ **Sin verificar**: el registrador usado no soporta `.pe`; solo vi que `sinsustos.pe` y `sinsustos.com.pe` no muestran un sitio activo (no prueba que estén libres). |
-| INDECOPI | ❓ **Pendiente (tuyo)**: búsqueda fonética en <https://pi.indecopi.gob.pe/buscatumarca>, clases 9, 35, 42 y 45. |
+| Búsqueda web de empresas, software y marcas «Buen Pie» | No encontré software de SST, RR. HH. ni compliance con ese nombre. La búsqueda fue amplia y por frases, así que **no prueba que no exista**: «buen pie» es una expresión común y puede haber comercios de otros rubros. |
+| `buenpie.com` | ❌ Ocupado |
+| `buenpie.app`, `.net`, `.org`, `.io`, `.co` | ✅ Libres |
+| `.pe` / `.com.pe` | ❓ Sin verificar (el registrador usado no soporta `.pe`) |
+| INDECOPI (clases 9, 35, 42 y 45) | ❓ **Pendiente (tuyo)** |
 
-**Riesgo principal (dilo a un abogado de PI):** «sin sustos» es una expresión de uso común y la usan otros en el mismo rubro, así que una marca **solo denominativa** puede resultar débil (descriptiva o laudatoria). Recomiendo registrar **la marca figurativa** (el logo completo: arco + punto + «Sin Sustos») además del nombre, y no depender de la exclusividad de la frase.
+**Riesgo principal:** al ser una frase hecha, una marca **solo denominativa** puede resultar débil. Registra también la **marca figurativa** (la «b» con el punto + el logotipo) y consulta a un abogado de propiedad intelectual.
 
-**Plan de dominios sugerido:** `sinsustos.pe` y `sinsustos.com.pe` (principal, si NIC.pe los tiene libres) · `sinsustos.app` (la app y la PWA) · `sinsusto.com` (defensivo, redirige) · `sinsustos.net` / `.org` solo si quieres blindaje extra.
-
-**Aviso de tono:** «sustos» evoca miedo. La marca lo usa para **negarlo**, y por eso el copy nunca usa el miedo como gancho (ver §6).
+**Plan de dominios sugerido:** `buenpie.pe` y `buenpie.com.pe` (principal, si NIC.pe los tiene libres) · `buenpie.app` (la app y la PWA) · `buenpie.net` (defensivo).
 
 ## 2. Logo
 
-**Idea:** un **arco** abierto —puerta, techo, y la «n» de *Sin*— que abriga un **punto**, la persona. Es refugio, no vigilancia: ni casco amarillo ni escudo.
+**Idea:** un solo trazo dibuja la **«b» de *Buen***. El tallo es el primer paso; la panza abriga un **punto**, la persona. Empezar con buen pie es llegar a salvo. Ni casco amarillo ni escudo: refugio, no vigilancia.
 
 | Archivo (`brand/logo/`) | Uso |
 |---|---|
-| `sin-sustos-horizontal.svg` · `-oscuro.svg` · `-mono.svg` | Versión principal. Claro, sobre fondo oscuro y una tinta (`currentColor`). |
-| `sin-sustos-vertical.svg` · `-oscuro.svg` · `-mono.svg` | Portadas, constancias, pantalla de carga. |
-| `sin-sustos-isotipo.svg` · `-oscuro.svg` · `-mono.svg` | Íconos y espacios menores a 120 px. |
-| `sin-sustos-avatar.svg` / `-avatar-512.png` / `-avatar-cuadrado.svg` | Perfiles (WhatsApp Business, Instagram, LinkedIn). Cuadrado para tiendas. |
+| `buen-pie-horizontal.svg` · `-oscuro.svg` · `-mono.svg` | Versión principal. Claro, sobre fondo oscuro y una tinta (`currentColor`). |
+| `buen-pie-vertical.svg` · `-oscuro.svg` · `-mono.svg` | Portadas, constancias, pantalla de carga. |
+| `buen-pie-isotipo.svg` · `-oscuro.svg` · `-mono.svg` | Íconos y espacios menores a 120 px. |
+| `buen-pie-avatar.svg` / `-avatar-512.png` / `-avatar-cuadrado.svg` | Perfiles (WhatsApp Business, Instagram, LinkedIn). Cuadrado para tiendas. |
 | `favicon.svg` · `pwa-icon-192.png` · `pwa-icon-512.png` · `apple-touch-icon.png` | Pestaña del navegador y PWA. |
 
 - El texto de los logos está **convertido a trazos** (no depende de fuentes instaladas).
-- «Sin» va en Fraunces ligero y «Sustos» en negrita: lo primero que dice la marca es lo que niega.
-- **Reglas:** espacio libre = diámetro del punto por cada lado · tamaño mínimo horizontal 96 px, isotipo 16 px · no estirar ni rotar · el punto siempre es el color de acento · escribir siempre «Sin Sustos».
+- «Buen» en Fraunces ligero y «Pie» en negrita: el paso es lo que se nota.
+- **Reglas:** espacio libre = diámetro del punto por cada lado · tamaño mínimo horizontal 96 px, isotipo 16 px (legible en favicon) · no estirar ni rotar · el punto siempre es el color de acento · escribir siempre «Buen Pie».
 
 ## 3. Color (WCAG AA, claro y oscuro)
 
-Verde azulado profundo (confianza), arena cálida (papel, no hospital) y un punto de **brasa** que se usa poco. Todos los pares de abajo se calculan con el código (`scripts/build-marca.mjs`); el criterio es **4.5:1 para texto** y **3:1 para bordes de controles y foco** (WCAG 1.4.3 y 1.4.11).
+Verde azulado profundo (confianza y calma), arena cálida (papel, no hospital), **naranja brasa** como único acento y un toque de **sol** para el resplandor decorativo. El verde azulado se aleja a propósito del verde del semáforo «al día», para que la marca nunca se confunda con un estado. El criterio es **4.5:1 para texto** y **3:1 para bordes de controles y foco** (WCAG 1.4.3 y 1.4.11); los pares se calculan con código (`scripts/build-marca.mjs`).
 
 | Token | Claro | Oscuro |
 |---|---|---|
-| `canvas` | `#FBF8F3` | `#0F1B1E` |
-| `surface` | `#FFFFFF` | `#162529` |
-| `surface-2` | `#F3EEE5` | `#1D3035` |
-| `ink` | `#17262B` | `#EEF3F1` |
-| `muted` | `#4A5B60` | `#A9BCC0` |
-| `line` | `#E3DBCF` | `#2B4247` |
-| `line-strong` | `#76878A` | `#6B8085` |
-| `brand` | `#0E5A5F` | `#62C5BA` |
-| `brand-strong` | `#0A4549` | `#8ADBD1` |
-| `brand-soft` | `#DCEEE9` | `#1B3A3C` |
-| `on-brand` | `#FFFFFF` | `#08282B` |
-| `accent` | `#B3411B` | `#FF9A78` |
-| `accent-soft` | `#FBE3D9` | `#3B2119` |
-| `on-accent` | `#FFFFFF` | `#2B0F05` |
+| `canvas` | `#FAF7F0` | `#0B1A1C` |
+| `surface` | `#FFFFFF` | `#122629` |
+| `surface-2` | `#F0EADC` | `#1A3438` |
+| `ink` | `#10231F` | `#EBF5F4` |
+| `muted` | `#44554F` | `#A6BFC0` |
+| `line` | `#E2D9C7` | `#26434A` |
+| `line-strong` | `#738680` | `#6A8A8E` |
+| `brand` | `#0A6E78` | `#46C6CF` |
+| `brand-strong` | `#064F57` | `#7EDDE3` |
+| `brand-soft` | `#D3EEEF` | `#123A40` |
+| `on-brand` | `#FFFFFF` | `#04262A` |
+| `accent` | `#B93C0A` | `#FF9A5C` |
+| `accent-soft` | `#FFE4D1` | `#3A2113` |
+| `on-accent` | `#FFFFFF` | `#2B1004` |
 | `ok` | `#17693F` | `#6FD59B` |
 | `ok-soft` | `#DDF1E4` | `#16352A` |
 | `warn` | `#7A4E00` | `#F2C25B` |
@@ -67,27 +64,33 @@ Verde azulado profundo (confianza), arena cálida (papel, no hospital) y un punt
 | `info` | `#1B568F` | `#8DBDF0` |
 | `info-soft` | `#DDEBF8` | `#172E45` |
 | `focus` | `#1558B0` | `#8DB8FF` |
+| `sun` | `#F5B82E` | `#F7C548` |
+| `sun-soft` | `#FFF1CC` | `#3A2F12` |
+
+> `sun` y `sun-soft` son **solo decorativos** (resplandor de héroes, ilustraciones); nunca llevan texto.
 
 ### Contraste de los pares que usa la interfaz
 | Uso | Par | Claro | Oscuro | Mínimo | |
 |---|---|---|---|---|---|
-| Texto principal | `ink` sobre `canvas` | 14.70:1 | 15.66:1 | ≥ 4.5:1 | ✅ |
-| Texto secundario | `muted` sobre `canvas` | 6.70:1 | 8.90:1 | ≥ 4.5:1 | ✅ |
-| Texto secundario sobre tarjeta | `muted` sobre `surface-2` | 6.15:1 | 6.97:1 | ≥ 4.5:1 | ✅ |
-| Enlaces y títulos de marca | `brand` sobre `canvas` | 7.49:1 | 8.54:1 | ≥ 4.5:1 | ✅ |
-| Texto de botón principal | `on-brand` sobre `brand` | 7.94:1 | 7.57:1 | ≥ 4.5:1 | ✅ |
-| Acento en texto | `accent` sobre `canvas` | 5.37:1 | 8.48:1 | ≥ 4.5:1 | ✅ |
-| Texto de botón de acento | `on-accent` sobre `accent` | 5.69:1 | 8.65:1 | ≥ 4.5:1 | ✅ |
+| Texto principal | `ink` sobre `canvas` | 15.31:1 | 16.03:1 | ≥ 4.5:1 | ✅ |
+| Texto secundario | `muted` sobre `canvas` | 7.38:1 | 9.19:1 | ≥ 4.5:1 | ✅ |
+| Texto secundario sobre tarjeta | `muted` sobre `surface-2` | 6.59:1 | 6.80:1 | ≥ 4.5:1 | ✅ |
+| Enlaces y títulos de marca | `brand` sobre `canvas` | 5.58:1 | 8.69:1 | ≥ 4.5:1 | ✅ |
+| Etiquetas de marca | `brand` sobre `brand-soft` | 4.91:1 | 6.01:1 | ≥ 4.5:1 | ✅ |
+| Texto de botón principal | `on-brand` sobre `brand` | 5.98:1 | 7.78:1 | ≥ 4.5:1 | ✅ |
+| Acento en texto | `accent` sobre `canvas` | 5.29:1 | 8.51:1 | ≥ 4.5:1 | ✅ |
+| Acento sobre fondo suave | `accent` sobre `accent-soft` | 4.65:1 | 7.13:1 | ≥ 4.5:1 | ✅ |
+| Texto de botón de acento | `on-accent` sobre `accent` | 5.65:1 | 8.51:1 | ≥ 4.5:1 | ✅ |
 | Estado: al día | `ok` sobre `ok-soft` | 5.68:1 | 7.40:1 | ≥ 4.5:1 | ✅ |
 | Estado: por vencer | `warn` sobre `warn-soft` | 6.32:1 | 7.93:1 | ≥ 4.5:1 | ✅ |
 | Estado: vencido | `bad` sobre `bad-soft` | 5.89:1 | 6.96:1 | ≥ 4.5:1 | ✅ |
 | Estado: información | `info` sobre `info-soft` | 6.24:1 | 7.05:1 | ≥ 4.5:1 | ✅ |
-| Borde de campos y controles | `line-strong` sobre `canvas` | 3.54:1 | 4.22:1 | ≥ 3:1 | ✅ |
-| Anillo de foco | `focus` sobre `canvas` | 6.49:1 | 8.72:1 | ≥ 3:1 | ✅ |
+| Borde de campos y controles | `line-strong` sobre `canvas` | 3.60:1 | 4.78:1 | ≥ 3:1 | ✅ |
+| Anillo de foco | `focus` sobre `canvas` | 6.43:1 | 8.85:1 | ≥ 3:1 | ✅ |
 
 - **Foco:** anillo de 3 px con 3 px de separación (se mide contra el fondo, no contra el botón).
 - **Semáforo de vencimientos:** verde (al día) · ámbar (vence en 30 días o menos) · rojo (vencido). **Nunca solo con color**: siempre ícono + texto («Vence en 12 días»).
-- **Degradados:** `amanecer` (botones y héroes, texto siempre blanco; mín. 5.07:1 en su tramo más claro), `calidez` (fondos de página), `brillo` (reflejo sutil).
+- **Degradado `amanecer`** (héroes): `#053F46 → #0A6E78 → #187F84`; el texto blanco mide ≥ 4.76:1 en su tramo más claro. `calidez` (fondos de página) y `brillo` (reflejo sutil).
 - **Sombras de varias capas:** `sm`, `md`, `lg` y `float` (navegación flotante); en modo oscuro se recalculan con más opacidad y un reflejo interior.
 
 ## 4. Tipografía (libres, SIL OFL; autoalojadas)
@@ -124,7 +127,7 @@ Se sirven desde `brand/fonts/` (sin Google Fonts: funciona offline en la PWA y n
 
 ## 6. Lenguaje visual
 
-- **El arco como patrón:** esquina grande en tarjetas destacadas, portadas con corte en arco y el **índice de orden como medidor en arco** (el punto sube por el arco).
+- **La curva como patrón:** esquina grande en tarjetas destacadas y el **índice de orden como medidor en arco** (el punto sube por el arco, como el punto de la «b» que sube a salvo).
 - **Estilo:** minimalismo cálido premium con vidrio sutil (solo en navegación flotante y paneles superpuestos), composición **bento asimétrica**, navegación en **píldora flotante**.
 - **Ilustración:** geométrica (arco, círculo, línea), dos colores de marca + uno de estado. Estados vacíos con escena corta y un botón claro.
 - **Fotografía:** personas y lugares de trabajo peruanos reales (taller, oficina, almacén, restaurante), luz natural; sin poses de casco en el aire.
@@ -136,7 +139,7 @@ Se sirven desde `brand/fonts/` (sin Google Fonts: funciona offline en la PWA y n
 | Pieza | Archivo |
 |---|---|
 | Imagen para redes y enlaces (1200×630) | `og-image.svg` / `og-image.png` |
-| Avatar de redes (512×512) | `../logo/sin-sustos-avatar-512.png` |
+| Avatar de redes (512×512) | `../logo/buen-pie-avatar-512.png` |
 | Encabezado de PDF (A4, 794 px) | `pdf-header.svg` — el componente de PDF pondrá empresa y RUC reales; pie fijo: «Documento referencial. Debe ser revisado por un abogado o especialista SST.» |
 | Firma de correo | `email-signature.html` (tablas y estilos en línea) + `email-logo.png` + `email-signature.png` (vista previa) |
 

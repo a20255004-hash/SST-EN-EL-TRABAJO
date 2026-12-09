@@ -19,7 +19,7 @@ npm run preview    # sirve dist/ en http://localhost:4173
 - PWA instalable con aviso de actualización y modo sin conexión.
 
 ## Nombre del producto
-Vive solo en `src/brand.config.ts` (hoy: «Plataforma SST», nombre de trabajo).
+Vive solo en `src/brand.config.ts` (nombre: Buen Pie).
 
 ## Despliegue en Netlify
 `netlify.toml` ya define base `app`, comando, carpeta `dist`, redirección SPA y cabeceras.

@@ -1,7 +1,7 @@
 # Plan del MVP — Plataforma SST + RR. HH. ligero para mypes peruanas
 
 > Estado: **borrador para tu aprobación**. No hay código de la app todavía.
-> Nombre: **pendiente** (Sin Sustos descartado el 09/12/2026; ronda 3 en `FASE-0-estrategia-y-naming.md` §2c). Sistema visual en `brand/` y `FASE-0-marca-sin-sustos.md` (el logo y los tokens no dependen del nombre). El nombre vive en un solo archivo: `app/src/brand.config.ts`.
+> Nombre: **Buen Pie** (elegido el 09/12/2026). Sistema de marca en `FASE-0-marca-buen-pie.md` y `brand/`. El nombre vive en un solo archivo: `app/src/brand.config.ts`.
 > Fecha de referencia: 09/12/2026 · UIT 2026 = S/ 5,500 (DS 301-2025-EF).
 
 ---
@@ -281,7 +281,7 @@ Contraste AA (se valida en la Parte 2 de la marca), foco visible, teclado comple
 
 | Hito | Contenido | Resultado |
 |---|---|---|
-| **0** | ✅ Sistema de marca (nombre pendiente): logos SVG, paleta con contraste AA, tipografía, voz, lenguaje visual, aplicaciones, guía `brand/marca.html` (se porta como ruta `/marca` en el Hito 1) | Tokens listos |
+| **0** | ✅ Sistema de marca **Buen Pie**: logos SVG, paleta con contraste AA, tipografía, voz, lenguaje visual, aplicaciones, guía `brand/marca.html` (se porta como ruta `/marca` en el Hito 1) | Tokens listos |
 | **1** | ✅ Proyecto Vite, tokens, componentes base, estados, PWA, Netlify (`app/`) | Shell navegable |
 | **2** | Esquema SQL + RLS + bitácora + seed + pruebas de RLS; Auth y roles | Base segura |
 | **3** | Onboarding, personas/legajo, vencimientos + WhatsApp | Primer valor |
@@ -302,7 +302,7 @@ Cobro en línea (Culqi/Izipay) · firma electrónica avanzada · WhatsApp Busine
 
 | # | Tema | Estado |
 |---|---|---|
-| 1 | **Nombre** | ⏳ **Pendiente.** «Sin Sustos» se descartó porque se parece a «Sinsusto» (singular/plural). Ronda 3 con 4 candidatos que pasaron el filtro: **Buen Pie** (recomendado), Pisa Firme, Duermo Tranquilo, Queda Tranquilo. |
+| 1 | **Nombre** | ✅ **Buen Pie** (elegido 09/12/2026; «Sin Sustos» se descartó por parecerse a «Sinsusto»). `buenpie.com` ocupado; `.app` `.net` `.org` `.io` `.co` libres. Pendiente tuyo: INDECOPI (clases 9, 35, 42, 45) y NIC.pe (`.pe`, `.com.pe`); registrar también el logo. |
 | 2 | **Calculadora honesta de multas** (en vez de "hasta 52.53 UIT"), basada en la realidad del día a día | ✅ Aprobada 09/12/2026 |
 | 3 | **Planes y precios** | ✅ Ajustados (§8). Quedan como hipótesis a validar. |
 | 4 | **Formato de moneda** | ✅ Estándar peruano `S/ 5,500.00` |

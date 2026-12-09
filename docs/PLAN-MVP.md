@@ -283,13 +283,13 @@ Contraste AA (se valida en la Parte 2 de la marca), foco visible, teclado comple
 |---|---|---|
 | **0** | ✅ Sistema de marca **Buen Pie**: logos SVG, paleta con contraste AA, tipografía, voz, lenguaje visual, aplicaciones, guía `brand/marca.html` (se porta como ruta `/marca` en el Hito 1) | Tokens listos |
 | **1** | ✅ Proyecto Vite, tokens, componentes base, estados, PWA, Netlify (`app/`) | Shell navegable |
-| **2** | Esquema SQL + RLS + bitácora + seed + pruebas de RLS; Auth y roles | Base segura |
+| **2** | ✅ Esquema SQL (`supabase/migrations/`) + RLS + bitácora inmutable + retención + firmas inmutables + seed + 182 pruebas de RLS contra Postgres 16 real (`supabase/tests/run-local.sh`). Auth y roles (admin / supervisor SST / solo lectura), invitaciones y `create_company`. **Falta** (cuando exista el proyecto): aplicar migraciones y conectar el frontend | Base segura |
 | **3** | Onboarding, personas/legajo, vencimientos + WhatsApp | Primer valor |
 | **4** | IPERC (PDF), plan anual, capacitaciones y EPP con firma, eventos/inspecciones | Núcleo SST |
 | **5** | Mini RR. HH., Comité, panel de cumplimiento, Expediente | Producto completo |
 | **6** | Landing, precios, `/marca`, QA de accesibilidad y rendimiento, README, lista V2 | Listo para desplegar |
 
-**Datos ficticios:** dos empresas (una con 38 trabajadores y Comité; otra con 14 y Supervisor) para demostrar el aislamiento por RLS; las fechas se generan **relativas a hoy** para que el semáforo siempre muestre verdes, ámbar y rojos. RUC y DNI inventados (el RUC pasa el validador).
+**Datos ficticios:** dos empresas (una con 34 trabajadores y Comité; otra con 12 y Supervisor) para demostrar el aislamiento por RLS; las fechas se generan **relativas a hoy** para que el semáforo siempre muestre verdes, ámbar y rojos. RUC y DNI inventados (el RUC pasa el validador).
 
 **Avisos visibles (en app, PDFs y landing):** "Las plantillas son referenciales y deben ser revisadas por un abogado o especialista SST." La plataforma ordena y avisa; **no certifica** cumplimiento.
 
@@ -308,3 +308,4 @@ Cobro en línea (Culqi/Izipay) · firma electrónica avanzada · WhatsApp Busine
 | 4 | **Formato de moneda** | ✅ Estándar peruano `S/ 5,500.00` |
 | 5 | **Supabase** | ✅ Aún no existe un proyecto. Se crea **cuando el desarrollo lo requiera** (Hito 2): te pediré solo la URL y la clave *publishable/anon*. Nunca la `service_role` ni otros secretos. No creo recursos de pago sin tu OK. |
 | 6 | **Alcance del MVP** | ✅ Confirmado: 11 módulos + mapa de obligaciones, comité/actas y biblioteca de plantillas. |
+| 7 | **Seguridad de datos (Hito 2)** | ✅ Decisiones de diseño: (a) **datos de salud** (EMO, accidentes, investigaciones) visibles solo para admin y supervisor SST; el rol *solo lectura* no los ve; (b) **RR. HH.** (contratos, vacaciones, eventos) solo admin; (c) en el EMO se guarda **solo la aptitud**, nunca diagnósticos; (d) **sin borrado físico**: borrado lógico con retención mínima referencial (accidentes 10 años, EMO 20, resto 5; se puede anular un error dentro de las 24 h); (e) firmas inmutables y bitácora insert-only; (f) el límite del plan **nunca bloquea** registros legales; (g) las claves foráneas compuestas impiden que un registro apunte a otra empresa incluso con acceso total. Los plazos de retención son **referenciales: confirmar con abogado/especialista**. |

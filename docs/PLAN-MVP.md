@@ -284,7 +284,7 @@ Contraste AA (se valida en la Parte 2 de la marca), foco visible, teclado comple
 | **0** | ✅ Sistema de marca **Buen Pie**: logos SVG, paleta con contraste AA, tipografía, voz, lenguaje visual, aplicaciones, guía `brand/marca.html` (se porta como ruta `/marca` en el Hito 1) | Tokens listos |
 | **1** | ✅ Proyecto Vite, tokens, componentes base, estados, PWA, Netlify (`app/`) | Shell navegable |
 | **2** | ✅ Esquema SQL (`supabase/migrations/`) + RLS + bitácora inmutable + retención + firmas inmutables + seed + 182 pruebas de RLS contra Postgres 16 real (`supabase/tests/run-local.sh`). Auth y roles (admin / supervisor SST / solo lectura), invitaciones y `create_company`. **Falta** (cuando exista el proyecto): aplicar migraciones y conectar el frontend | Base segura |
-| **3** | Onboarding, personas/legajo, vencimientos + WhatsApp | Primer valor |
+| **3** | ✅ Onboarding, personas/legajo, vencimientos + WhatsApp (datos en el navegador hasta conectar Supabase; capa de datos lista para cambiarse) | Primer valor |
 | **4** | IPERC (PDF), plan anual, capacitaciones y EPP con firma, eventos/inspecciones | Núcleo SST |
 | **5** | Mini RR. HH., Comité, panel de cumplimiento, Expediente | Producto completo |
 | **6** | Landing, precios, `/marca`, QA de accesibilidad y rendimiento, README, lista V2 | Listo para desplegar |

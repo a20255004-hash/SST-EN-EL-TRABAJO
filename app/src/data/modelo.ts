@@ -59,7 +59,7 @@ export type Aviso = { id: string; documentoId: string; umbral: Umbral; enviadoEn
 
 export type Evento = { id: string; cuando: string; accion: string; detalle: string };
 
-export type Estado = {
+export type Estado = ColeccionSst & {
   v: 1;
   modo: 'demo' | 'propio';
   empresa: Empresa | null;
@@ -68,3 +68,34 @@ export type Estado = {
   avisos: Aviso[];
   bitacora: Evento[];
 };
+
+// ───────────── Etapa 4: módulo SST ─────────────
+export type EstadoControl = 'pendiente' | 'en-curso' | 'controlado';
+
+/** Fila de la matriz IPERC (identificación de peligros, evaluación de riesgos y controles). */
+export type Peligro = {
+  id: string;
+  area: string;
+  actividad: string;
+  peligro: string;
+  riesgo: string;
+  probabilidad: 1 | 2 | 3 | 4;
+  severidad: 1 | 2 | 3 | 4;
+  controles: string;
+  responsable: string;
+  estado: EstadoControl;
+};
+
+export type CategoriaPlan = 'capacitacion' | 'inspeccion' | 'simulacro' | 'salud' | 'documentos' | 'otro';
+export type ActividadPlan = { id: string; titulo: string; categoria: CategoriaPlan; mes: number; responsable: string; hechaEn?: string };
+
+export type Asistente = { trabajadorId: string; firma?: string; firmadoEn?: string };
+export type Capacitacion = { id: string; tema: string; fecha: string; horas: number; capacitador: string; asistentes: Asistente[] };
+
+export type EntregaEpp = { id: string; trabajadorId: string; epp: string; cantidad: number; fecha: string; reposicionMeses: number; firma?: string; firmadoEn?: string };
+
+export type TipoEvento = 'accidente' | 'incidente' | 'inspeccion';
+export type EventoSst = { id: string; tipo: TipoEvento; fecha: string; trabajadorId?: string; descripcion: string; acciones: string; plazo?: string; cerradoEn?: string };
+
+export type ColeccionSst = { iperc: Peligro[]; plan: ActividadPlan[]; capacitaciones: Capacitacion[]; epp: EntregaEpp[]; eventos: EventoSst[] };
+export type ColKey = keyof ColeccionSst;

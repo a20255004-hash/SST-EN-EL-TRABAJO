@@ -52,3 +52,13 @@ html[data-theme='dark'] .iso-brim { fill: #dda828; }
   html:not([data-theme='light']) .iso-tile { fill: var(--ss-surface); stroke: var(--ss-line); stroke-width: 1.5; }
   html:not([data-theme='light']) .iso-brim { fill: #dda828; }
 }
+
+/* Impresión / guardar como PDF: sin navegación ni adornos. */
+@media print {
+  .no-print, .skip-link, nav[aria-label='Principal'] { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body { background-image: none !important; font-size: 11pt; }
+  .enter { animation: none !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  * { box-shadow: none !important; }
+}

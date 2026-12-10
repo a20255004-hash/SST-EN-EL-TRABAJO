@@ -32,3 +32,30 @@ export const RUBROS = [
 ];
 
 export const AREAS = ['Producción', 'Mantenimiento', 'Almacén', 'Administración', 'Ventas', 'Seguridad y salud', 'Logística'];
+
+export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
+
+export const CATEGORIAS_PLAN: Record<string, string> = {
+  capacitacion: 'Capacitación', inspeccion: 'Inspección', simulacro: 'Simulacro', salud: 'Salud ocupacional', documentos: 'Documentos', otro: 'Otro',
+};
+
+/** EPP frecuentes con una reposición referencial (en meses); ajústala según el uso real. */
+export const EPP_CATALOGO: { nombre: string; meses: number }[] = [
+  { nombre: 'Casco de seguridad', meses: 24 },
+  { nombre: 'Lentes de seguridad', meses: 6 },
+  { nombre: 'Guantes de cuero', meses: 3 },
+  { nombre: 'Guantes anticorte', meses: 4 },
+  { nombre: 'Botines con punta de acero', meses: 12 },
+  { nombre: 'Tapones auditivos', meses: 1 },
+  { nombre: 'Orejeras', meses: 12 },
+  { nombre: 'Respirador con filtros', meses: 3 },
+  { nombre: 'Careta de soldador', meses: 12 },
+  { nombre: 'Arnés de seguridad', meses: 36 },
+  { nombre: 'Chaleco reflectivo', meses: 12 },
+  { nombre: 'Otro', meses: 6 },
+];
+
+export const TEMAS_CAPACITACION = [
+  'Inducción en seguridad y salud', 'Uso y mantenimiento de extintores', 'Primeros auxilios', 'Uso correcto de EPP',
+  'Prevención de riesgos ergonómicos', 'Trabajo en altura', 'Orden y limpieza', 'Respuesta ante emergencias y sismos',
+];

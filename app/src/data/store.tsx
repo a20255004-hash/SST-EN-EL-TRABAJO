@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNode } from 'react';
 import { todayISO } from '@/lib/format';
-import type { Aviso, Documento, Empresa, Estado, Trabajador, Umbral } from './modelo';
+import type { Aviso, ColKey, ColeccionSst, Documento, Empresa, Estado, Trabajador, Umbral } from './modelo';
 import { estadoDemo, estadoVacio } from './semilla';
 
 /**
@@ -19,6 +19,8 @@ type Accion =
   | { t: 'doc~'; doc: Documento }
   | { t: 'doc-'; id: string }
   | { t: 'aviso'; aviso: Aviso }
+  | { t: 'put'; col: ColKey; item: { id: string }; etiqueta: string }
+  | { t: 'del'; col: ColKey; id: string; etiqueta: string }
   | { t: 'demo' };
 
 const evento = (accion: string, detalle: string) => ({ id: uid(), cuando: new Date().toISOString(), accion, detalle });
@@ -46,6 +48,13 @@ function reducir(e: Estado, a: Accion): Estado {
       const d = e.documentos.find((x) => x.id === a.id);
       return { ...e, documentos: e.documentos.filter((x) => x.id !== a.id), bitacora: log('Documento eliminado', `${d?.tipo ?? ''} · ${nombre(e.trabajadores.find((t) => t.id === d?.trabajadorId))}`) };
     }
+    case 'put': {
+      const lista = e[a.col] as { id: string }[];
+      const existe = lista.some((x) => x.id === a.item.id);
+      const nueva = existe ? lista.map((x) => (x.id === a.item.id ? a.item : x)) : [...lista, a.item];
+      return { ...e, [a.col]: nueva, bitacora: log(existe ? `${a.etiqueta} actualizado` : `${a.etiqueta} registrado`, a.etiqueta) };
+    }
+    case 'del': return { ...e, [a.col]: (e[a.col] as { id: string }[]).filter((x) => x.id !== a.id), bitacora: log(`${a.etiqueta} eliminado`, a.etiqueta) };
     case 'aviso': {
       const d = e.documentos.find((x) => x.id === a.aviso.documentoId);
       return { ...e, avisos: [...e.avisos, a.aviso], bitacora: log('Aviso por WhatsApp preparado', `${d?.tipo ?? ''} · ${nombre(e.trabajadores.find((t) => t.id === d?.trabajadorId))}`) };
@@ -53,12 +62,14 @@ function reducir(e: Estado, a: Accion): Estado {
   }
 }
 
+const vacias = (): ColeccionSst => ({ iperc: [], plan: [], capacitaciones: [], epp: [], eventos: [] });
+
 function leer(): Estado {
   try {
     const crudo = localStorage.getItem(CLAVE);
     if (crudo) {
       const e = JSON.parse(crudo) as Estado;
-      if (e?.v === 1 && Array.isArray(e.trabajadores)) return e;
+      if (e?.v === 1 && Array.isArray(e.trabajadores)) return { ...vacias(), ...e };
     }
   } catch { /* datos dañados: se vuelve a la demostración */ }
   return estadoDemo();
@@ -75,6 +86,9 @@ type Api = {
   quitarDoc: (id: string) => void;
   registrarAviso: (documentoId: string, umbral: Umbral) => void;
   reiniciarDemo: () => void;
+  /** Crea o actualiza un registro del módulo SST (por `id`). */
+  guardar: <K extends ColKey>(col: K, item: ColeccionSst[K][number], etiqueta: string) => void;
+  quitar: (col: ColKey, id: string, etiqueta: string) => void;
 };
 const Ctx = createContext<Api | null>(null);
 
@@ -94,6 +108,8 @@ export function DatosProvider({ children }: { children: ReactNode }) {
     quitarDoc: (id) => dispatch({ t: 'doc-', id }),
     registrarAviso: (documentoId, umbral) => dispatch({ t: 'aviso', aviso: { id: uid(), documentoId, umbral, enviadoEn: todayISO() } }),
     reiniciarDemo: () => dispatch({ t: 'demo' }),
+    guardar: (col, item, etiqueta) => dispatch({ t: 'put', col, item, etiqueta }),
+    quitar: (col, id, etiqueta) => dispatch({ t: 'del', col, id, etiqueta }),
   }), [estado]);
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

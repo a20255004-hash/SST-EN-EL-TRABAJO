@@ -20,7 +20,7 @@ export function Button({ variant = 'primary', loading, icon, children, className
       {...rest}
     >
       {loading ? <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent" /> : icon}
-      <span>{loading ? 'Procesando…' : children}</span>
+      <span className="whitespace-nowrap">{loading ? 'Procesando…' : children}</span>
     </button>
   );
 }

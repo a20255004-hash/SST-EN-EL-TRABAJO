@@ -6,13 +6,18 @@ import { fileURLToPath, URL } from 'node:url';
 
 const r = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
+// PREVIEW_BUILD=1: versión para vista previa en un enlace compartido (rutas relativas, sin service worker).
+const preview = process.env.PREVIEW_BUILD === '1';
+
 export default defineConfig({
+  base: preview ? './' : '/',
   resolve: { alias: { '@': r('./src'), '@brand': r('../brand') } },
   server: { fs: { allow: ['..'] } },
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
+      disable: preview,
       registerType: 'prompt',
       includeAssets: ['icons/apple-touch-icon.png', 'brand/marca.html'],
       manifest: {

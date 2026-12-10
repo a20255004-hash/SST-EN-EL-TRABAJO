@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 type Tema = 'light' | 'dark';
 const systemDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
 const read = (): Tema => {
-  const saved = localStorage.getItem('tema');
+  let saved: string | null = null;
+  try { saved = localStorage.getItem('tema'); } catch { /* sin almacenamiento */ }
   return saved === 'dark' || saved === 'light' ? saved : systemDark() ? 'dark' : 'light';
 };
 
@@ -15,7 +16,7 @@ export function useTheme() {
   const toggle = useCallback(() => {
     setTema((t) => {
       const next = t === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('tema', next);
+      try { localStorage.setItem('tema', next); } catch { /* sin almacenamiento */ }
       return next;
     });
   }, []);

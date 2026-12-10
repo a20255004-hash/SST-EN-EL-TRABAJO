@@ -1,6 +1,6 @@
 // Datos ficticios de demostración (no son personas ni empresas reales; los celulares son de ejemplo).
 import { addDays, todayISO } from '@/lib/format';
-import type { Documento, Estado, Trabajador } from './modelo';
+import type { ActividadPlan, Capacitacion, Documento, Estado, EntregaEpp, EventoSst, Peligro, Trabajador } from './modelo';
 
 type Plan = Record<string, number | null>; // tipo → días hasta vencer (null = sin vencimiento)
 
@@ -36,7 +36,46 @@ export function estadoDemo(): Estado {
       });
     });
   });
+  const anio = Number(hoy.slice(0, 4));
+  const f = (mes: number, dia: number) => `${anio}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+  const iperc: Peligro[] = [
+    { id: 'p1', area: 'Producción', actividad: 'Soldadura de estructuras', peligro: 'Chispas y radiación de arco', riesgo: 'Quemaduras y daño ocular', probabilidad: 3, severidad: 3, controles: 'Careta con filtro, guantes y mandil de cuero; biombos de soldadura; extintor a 3 m.', responsable: 'Jorge Paredes', estado: 'en-curso' },
+    { id: 'p2', area: 'Producción', actividad: 'Corte con amoladora', peligro: 'Disco en movimiento y proyección de partículas', riesgo: 'Cortes, golpes en la vista', probabilidad: 3, severidad: 4, controles: 'Protector de disco instalado, lentes y careta facial, revisión del disco antes de usar.', responsable: 'Sofía Vargas', estado: 'pendiente' },
+    { id: 'p3', area: 'Almacén', actividad: 'Traslado con montacargas', peligro: 'Atropello y vuelco', riesgo: 'Lesiones graves o muerte', probabilidad: 2, severidad: 4, controles: 'Operador con licencia vigente, vías señalizadas, límite de velocidad, claxon y alarma de retroceso.', responsable: 'Sofía Vargas', estado: 'controlado' },
+    { id: 'p4', area: 'Almacén', actividad: 'Levantamiento manual de planchas', peligro: 'Carga de más de 25 kg', riesgo: 'Lumbalgia y lesiones musculares', probabilidad: 3, severidad: 2, controles: 'Uso de carretilla y ayuda de un segundo trabajador; capacitación en ergonomía.', responsable: 'Jorge Paredes', estado: 'en-curso' },
+    { id: 'p5', area: 'Mantenimiento', actividad: 'Reparación de máquinas', peligro: 'Energía eléctrica residual', riesgo: 'Electrocución', probabilidad: 2, severidad: 4, controles: 'Bloqueo y etiquetado antes de intervenir; herramientas aisladas; personal capacitado.', responsable: 'Carlos Huanca', estado: 'pendiente' },
+    { id: 'p6', area: 'Administración', actividad: 'Trabajo con computadora', peligro: 'Postura sostenida', riesgo: 'Fatiga visual y molestias de cuello', probabilidad: 2, severidad: 1, controles: 'Pausas activas cada 2 horas; sillas regulables.', responsable: 'Marta Cárdenas', estado: 'controlado' },
+  ];
+  const plan: ActividadPlan[] = [
+    { id: 'a1', titulo: 'Capacitación: inducción y uso de EPP', categoria: 'capacitacion', mes: 1, responsable: 'Sofía Vargas', hechaEn: f(1, 22) },
+    { id: 'a2', titulo: 'Inspección general de instalaciones', categoria: 'inspeccion', mes: 2, responsable: 'Sofía Vargas', hechaEn: f(2, 18) },
+    { id: 'a3', titulo: 'Capacitación: uso de extintores', categoria: 'capacitacion', mes: 4, responsable: 'Sofía Vargas', hechaEn: f(4, 12) },
+    { id: 'a4', titulo: 'Examen médico ocupacional periódico', categoria: 'salud', mes: 5, responsable: 'Administración' },
+    { id: 'a5', titulo: 'Simulacro de sismo', categoria: 'simulacro', mes: 6, responsable: 'Jorge Paredes', hechaEn: f(6, 27) },
+    { id: 'a6', titulo: 'Capacitación: primeros auxilios', categoria: 'capacitacion', mes: 9, responsable: 'Sofía Vargas' },
+    { id: 'a7', titulo: 'Revisión de la matriz IPERC', categoria: 'documentos', mes: 11, responsable: 'Sofía Vargas' },
+    { id: 'a8', titulo: 'Inspección de extintores y botiquines', categoria: 'inspeccion', mes: 12, responsable: 'Carlos Huanca' },
+  ];
+  // Firma de ejemplo (garabato SVG) para que la demo muestre constancias ya firmadas.
+  const garabato = (n: number) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 60"><path d="M8 40 C 20 ${10 + n} 28 52 40 30 S 62 ${14 + n} 70 38 S 96 44 104 24 S 130 ${40 - n} 152 26" fill="none" stroke="#10231F" stroke-width="3" stroke-linecap="round"/></svg>`)}`;
+  const asis = (ids: string[], firmados: number, fecha: string) => ids.map((id, i) => (i < firmados ? { trabajadorId: id, firma: garabato(i * 3), firmadoEn: fecha } : { trabajadorId: id }));
+  const capacitaciones: Capacitacion[] = [
+    { id: 'c1', tema: 'Inducción en seguridad y salud', fecha: f(1, 22), horas: 2, capacitador: 'Sofía Vargas', asistentes: asis(['t1', 't2', 't3', 't4', 't5'], 5, f(1, 22)) },
+    { id: 'c2', tema: 'Uso y mantenimiento de extintores', fecha: f(4, 12), horas: 1.5, capacitador: 'Sofía Vargas', asistentes: asis(['t1', 't3', 't5', 't7', 't9'], 3, f(4, 12)) },
+  ];
+  const epp: EntregaEpp[] = [
+    { id: 'e1', trabajadorId: 't1', epp: 'Careta de soldador', cantidad: 1, fecha: addDays(hoy, -330), reposicionMeses: 12, firma: garabato(2), firmadoEn: addDays(hoy, -330) },
+    { id: 'e2', trabajadorId: 't1', epp: 'Guantes de cuero', cantidad: 2, fecha: addDays(hoy, -100), reposicionMeses: 3, firma: garabato(5), firmadoEn: addDays(hoy, -100) },
+    { id: 'e3', trabajadorId: 't2', epp: 'Lentes de seguridad', cantidad: 1, fecha: addDays(hoy, -150), reposicionMeses: 6 },
+    { id: 'e4', trabajadorId: 't7', epp: 'Botines con punta de acero', cantidad: 1, fecha: addDays(hoy, -200), reposicionMeses: 12 },
+    { id: 'e5', trabajadorId: 't9', epp: 'Guantes anticorte', cantidad: 2, fecha: addDays(hoy, -20), reposicionMeses: 4 },
+  ];
+  const eventos: EventoSst[] = [
+    { id: 'v1', tipo: 'incidente', fecha: addDays(hoy, -40), trabajadorId: 't7', descripcion: 'Se cayó una plancha del estante sin herir a nadie (casi accidente).', acciones: 'Reubicar planchas pesadas en el nivel inferior y colocar topes.', plazo: addDays(hoy, -10), cerradoEn: addDays(hoy, -12) },
+    { id: 'v2', tipo: 'inspeccion', fecha: addDays(hoy, -15), descripcion: 'Inspección interna de extintores y salidas de emergencia.', acciones: 'Reponer 2 extintores vencidos y despejar el pasadizo del almacén.', plazo: addDays(hoy, 5) },
+  ];
   return {
+    iperc, plan, capacitaciones, epp, eventos,
     v: 1,
     modo: 'demo',
     empresa: { nombre: 'Taller Metálico Andes S.A.C.', ruc: '20512345671', rubro: 'Metalmecánica', regimen: 'pequena', trabajadores: 34, contacto: '' },
@@ -49,7 +88,7 @@ export function estadoDemo(): Estado {
 
 export function estadoVacio(empresa: NonNullable<Estado['empresa']>): Estado {
   return {
-    v: 1, modo: 'propio', empresa, trabajadores: [], documentos: [], avisos: [],
+    v: 1, modo: 'propio', empresa, trabajadores: [], documentos: [], avisos: [], iperc: [], plan: [], capacitaciones: [], epp: [], eventos: [],
     bitacora: [{ id: 'b0', cuando: new Date().toISOString(), accion: 'Empresa creada', detalle: empresa.nombre }],
   };
 }

@@ -34,7 +34,7 @@ export default function Inicio() {
     { id: 'avisos', titulo: 'Avisa un vencimiento', hecho: estado.avisos.length > 0 && estado.modo === 'propio' },
   ];
   const hechos = pasos.filter((p) => p.hecho).length;
-  const cap = estado.modo === 'demo' ? { hechas: 2, minimo: 4 } : { hechas: 0, minimo: 4 };
+  const cap = { hechas: Math.min(4, estado.capacitaciones.filter((c) => c.fecha.startsWith(String(new Date().getFullYear()))).length), minimo: 4 };
   const pct = Math.round((cap.hechas / cap.minimo) * 100);
 
   return (
@@ -107,7 +107,7 @@ export default function Inicio() {
             <div role="progressbar" aria-valuemin={0} aria-valuemax={cap.minimo} aria-valuenow={cap.hechas} aria-label="Capacitaciones realizadas" className="mt-3 h-3 overflow-hidden rounded-pill bg-surface">
               <div className="h-full rounded-pill bg-brand transition-[width] duration-[var(--ss-dur-count)] ease-out" style={{ width: `${pct}%` }} />
             </div>
-            <p className="mt-3 text-sm text-muted">La ley pide un mínimo de 4 al año. El registro llega en la siguiente etapa.</p>
+            <p className="mt-3 text-sm text-muted">La ley pide un mínimo de 4 al año. <Link to="/sst/capacitaciones" className="font-semibold text-brand underline underline-offset-2">Ver y registrar</Link></p>
           </Card>
 
           <Card className="enter lg:col-span-1" style={delay(4)} aria-labelledby="h-pasos">

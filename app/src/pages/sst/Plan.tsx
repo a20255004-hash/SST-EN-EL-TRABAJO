@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { PageHero } from '@/components/ui/PageHero';
 import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { Input, Select } from '@/components/ui/Field';
 import { IconCheck, IconPlus, IconTrash } from '@/components/ui/icons';
@@ -62,16 +63,11 @@ export default function Plan() {
   return (
     <div className="grid gap-5">
       <Volver to="/sst">Seguridad y salud</Volver>
-      <div className="enter flex flex-wrap items-end justify-between gap-4" style={delay(0)}>
-        <div className="grid gap-1">
-          <h1 className="text-s4">Plan anual {anio}</h1>
-          <p className="max-w-prose text-muted">Qué vas a hacer cada mes en seguridad y salud. Marca lo que ya hiciste para ver tu avance.</p>
-        </div>
-        <div className="no-print flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => window.print()} disabled={estado.plan.length === 0}>Descargar PDF</Button>
+      <PageHero tema="plan" title={`Plan anual ${anio}`} action={<><Button variant="secondary" onClick={() => window.print()} disabled={estado.plan.length === 0}>Descargar PDF</Button>
           <Button icon={<IconPlus />} onClick={() => setNuevo(true)}>Agregar actividad</Button>
-        </div>
-      </div>
+        </>}>
+        Qué vas a hacer cada mes en seguridad y salud. Marca lo que ya hiciste para ver tu avance.
+      </PageHero>
 
       {estado.plan.length === 0 ? (
         <EmptyState title="Tu plan anual está vacío" action={<Button icon={<IconPlus />} onClick={() => setNuevo(true)}>Agregar la primera actividad</Button>}>

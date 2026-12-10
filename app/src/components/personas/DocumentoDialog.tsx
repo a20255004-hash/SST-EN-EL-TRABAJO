@@ -50,6 +50,11 @@ export function DocumentoDialog({ open, onClose, onSave, existente, tipoInicial 
             {t.salud ? 'Dato de salud: lo ven solo el administrador y el supervisor SST. ' : 'Solo lo ve la administración. '}{t.nota}
           </p>
         )}
+        {(v.tipo === 'emo_ingreso' || v.tipo === 'emo_periodico') && (
+          <p role="note" className="rounded-lg bg-surface-2 px-4 py-3 text-sm text-muted">
+            El examen médico ocupacional se repite como mínimo <strong>cada 2 años</strong> (más seguido si tu rubro es de alto riesgo, según el estándar del sector). Siempre lo paga la empresa. Guarda solo la aptitud y la fecha: nunca el diagnóstico.
+          </p>
+        )}
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Fecha de emisión" type="date" value={v.emision} onChange={set('emision')} />
           <Input label={t.vence ? 'Vence el' : 'Vence el (si aplica)'} type="date" value={v.vence} onChange={set('vence')} error={e.vence} hint={t.vence ? 'Con esta fecha te avisamos a 30, 15 y 7 días.' : undefined} />

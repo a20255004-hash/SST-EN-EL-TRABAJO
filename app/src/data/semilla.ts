@@ -1,6 +1,8 @@
-// Datos ficticios de demostración (no son personas ni empresas reales; los celulares son de ejemplo).
+// Datos ficticios para «explorar con ejemplos» (no son personas ni empresas reales; los celulares son de ejemplo).
+// La plataforma NO arranca con esto: solo se carga si la persona lo pide.
 import { addDays, todayISO } from '@/lib/format';
-import type { ActividadPlan, Capacitacion, Documento, Estado, EntregaEpp, EventoSst, Peligro, Trabajador } from './modelo';
+import { obligacionesDe } from '@/lib/rrhh';
+import type { ActividadPlan, Capacitacion, CumplimientoRrhh, Documento, Estado, EntregaEpp, EventoSst, MiembroComite, Peligro, Reunion, Trabajador } from './modelo';
 
 type Plan = Record<string, number | null>; // tipo → días hasta vencer (null = sin vencimiento)
 
@@ -74,21 +76,47 @@ export function estadoDemo(): Estado {
     { id: 'v1', tipo: 'incidente', fecha: addDays(hoy, -40), trabajadorId: 't7', descripcion: 'Se cayó una plancha del estante sin herir a nadie (casi accidente).', acciones: 'Reubicar planchas pesadas en el nivel inferior y colocar topes.', plazo: addDays(hoy, -10), cerradoEn: addDays(hoy, -12) },
     { id: 'v2', tipo: 'inspeccion', fecha: addDays(hoy, -15), descripcion: 'Inspección interna de extintores y salidas de emergencia.', acciones: 'Reponer 2 extintores vencidos y despejar el pasadizo del almacén.', plazo: addDays(hoy, 5) },
   ];
+  // Comité paritario (3 por el empleador, 3 por los trabajadores): mandato de 2 años.
+  const desde = `${anio - 1}-03-01`, hasta = `${anio + 1}-02-28`;
+  const miembros: MiembroComite[] = [
+    { id: 'm1', nombre: 'Teresa Gutiérrez Pino', trabajadorId: 't12', representa: 'empleador', rol: 'presidente', titular: true, desde, hasta },
+    { id: 'm2', nombre: 'Jorge Paredes Salas', trabajadorId: 't3', representa: 'empleador', rol: 'miembro', titular: true, desde, hasta },
+    { id: 'm3', nombre: 'Raúl Medina Ochoa (gerencia)', representa: 'empleador', rol: 'miembro', titular: true, desde, hasta },
+    { id: 'm4', nombre: 'Sofía Vargas Núñez', trabajadorId: 't8', representa: 'trabajadores', rol: 'secretario', titular: true, desde, hasta },
+    { id: 'm5', nombre: 'Carlos Huanca Ríos', trabajadorId: 't5', representa: 'trabajadores', rol: 'miembro', titular: true, desde, hasta },
+    { id: 'm6', nombre: 'Rosa Mamani Ccori', trabajadorId: 't2', representa: 'trabajadores', rol: 'miembro', titular: true, desde, hasta },
+  ];
+  const ids = miembros.map((m) => m.id);
+  const sesion = (id: string, dias: number, agenda: string, acuerdos: string, firmados: number): Reunion => {
+    const fecha = addDays(hoy, -dias);
+    return { id, tipo: 'ordinaria', fecha, lugar: 'Sala de reuniones', agenda, acuerdos, asistentes: asis(ids, firmados, fecha).map((a) => ({ miembroId: a.trabajadorId, firma: a.firma, firmadoEn: a.firmadoEn })) };
+  };
+  const reuniones: Reunion[] = [
+    sesion('r1', 24, 'Seguimiento de acciones de la inspección de extintores; uso de EPP en soldadura.', 'Reponer 2 extintores vencidos antes de fin de mes. Reforzar el uso de careta en soldadura.', 6),
+    sesion('r2', 54, 'Revisión de la matriz IPERC del almacén; programa de capacitaciones.', 'Reubicar planchas pesadas en el nivel inferior. Programar capacitación de primeros auxilios.', 6),
+    sesion('r3', 85, 'Plan anual de SST y cronograma de simulacros.', 'Aprobar el cronograma. Simulacro de sismo en el primer semestre.', 4),
+  ];
+  // Obligaciones laborales ya vencidas: se marcan como cumplidas para que el ejemplo no se vea todo en rojo.
+  const rrhh: CumplimientoRrhh[] = obligacionesDe('pequena', anio)
+    .filter((o) => o.fecha < hoy)
+    .map((o) => ({ id: `h-${o.clave}`, clave: o.clave, cumplidoEn: addDays(o.fecha, -2) }));
   return {
-    iperc, plan, capacitaciones, epp, eventos,
+    iperc, plan, capacitaciones, epp, eventos, miembros, reuniones, rrhh,
     v: 1,
     modo: 'demo',
     empresa: { nombre: 'Taller Metálico Andes S.A.C.', ruc: '20512345671', rubro: 'Metalmecánica', regimen: 'pequena', trabajadores: 34, contacto: '' },
     trabajadores,
     documentos,
     avisos: [{ id: 'a1', documentoId: 'd7-7', umbral: 0, enviadoEn: addDays(hoy, -2) }],
-    bitacora: [{ id: 'b1', cuando: new Date().toISOString(), accion: 'Datos de demostración cargados', detalle: 'Puedes probar todo sin miedo: nada sale de tu navegador.' }],
+    bitacora: [{ id: 'b1', cuando: new Date().toISOString(), accion: 'Datos de ejemplo cargados', detalle: 'Es una empresa inventada para explorar. Nada sale de tu navegador.' }],
   };
 }
 
-export function estadoVacio(empresa: NonNullable<Estado['empresa']>): Estado {
+/** Estado inicial: sin empresa (`null`) la app muestra la portada; con empresa, queda todo vacío para cargar datos reales. */
+export function estadoVacio(empresa: Estado['empresa']): Estado {
   return {
     v: 1, modo: 'propio', empresa, trabajadores: [], documentos: [], avisos: [], iperc: [], plan: [], capacitaciones: [], epp: [], eventos: [],
-    bitacora: [{ id: 'b0', cuando: new Date().toISOString(), accion: 'Empresa creada', detalle: empresa.nombre }],
+    miembros: [], reuniones: [], rrhh: [],
+    bitacora: empresa ? [{ id: 'b0', cuando: new Date().toISOString(), accion: 'Empresa creada', detalle: empresa.nombre }] : [],
   };
 }

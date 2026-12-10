@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { PageHero } from '@/components/ui/PageHero';
 import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { Input, Select, Textarea } from '@/components/ui/Field';
 import { IconEdit, IconFile, IconPlus, IconTrash } from '@/components/ui/icons';
@@ -69,16 +70,11 @@ export default function Iperc() {
   return (
     <div className="grid gap-5">
       <Volver to="/sst">Seguridad y salud</Volver>
-      <div className="enter flex flex-wrap items-end justify-between gap-4" style={delay(0)}>
-        <div className="grid gap-1">
-          <h1 className="text-s4">Matriz IPERC</h1>
-          <p className="max-w-prose text-muted">Identificación de peligros, evaluación de riesgos y controles. Nivel = probabilidad × severidad (matriz 4×4 referencial).</p>
-        </div>
-        <div className="no-print flex flex-wrap gap-2">
-          <Button variant="secondary" icon={<IconFile />} onClick={() => window.print()} disabled={filas.length === 0}>Descargar PDF</Button>
+      <PageHero tema="iperc" title="Matriz IPERC" action={<><Button variant="secondary" icon={<IconFile />} onClick={() => window.print()} disabled={filas.length === 0}>Descargar PDF</Button>
           <Button icon={<IconPlus />} onClick={() => setDlg({ p: null })}>Agregar peligro</Button>
-        </div>
-      </div>
+        </>}>
+        Identificación de peligros, evaluación de riesgos y controles. Nivel = probabilidad × severidad (matriz 4×4 referencial).
+      </PageHero>
 
       {estado.iperc.length > 0 && (
         <Card className="enter no-print" style={delay(1)} aria-labelledby="h-mapa">

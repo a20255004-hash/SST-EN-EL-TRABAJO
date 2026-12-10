@@ -21,7 +21,8 @@ type Accion =
   | { t: 'aviso'; aviso: Aviso }
   | { t: 'put'; col: ColKey; item: { id: string }; etiqueta: string }
   | { t: 'del'; col: ColKey; id: string; etiqueta: string }
-  | { t: 'demo' };
+  | { t: 'demo' }
+  | { t: 'salir' };
 
 const evento = (accion: string, detalle: string) => ({ id: uid(), cuando: new Date().toISOString(), accion, detalle });
 export const uid = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`);
@@ -32,8 +33,9 @@ function reducir(e: Estado, a: Accion): Estado {
   switch (a.t) {
     case 'cargar': return a.estado;
     case 'demo': return estadoDemo();
+    case 'salir': return estadoVacio(null);
     case 'empresa': {
-      if (a.vaciar || e.modo === 'demo') return { ...estadoVacio(a.empresa) };
+      if (a.vaciar) return { ...estadoVacio(a.empresa) };
       return { ...e, empresa: a.empresa, bitacora: log('Datos de la empresa actualizados', a.empresa.nombre) };
     }
     case 'trabajador+': return { ...e, trabajadores: [a.trabajador, ...e.trabajadores], bitacora: log('Trabajador agregado', nombre(a.trabajador)) };
@@ -62,7 +64,7 @@ function reducir(e: Estado, a: Accion): Estado {
   }
 }
 
-const vacias = (): ColeccionSst => ({ iperc: [], plan: [], capacitaciones: [], epp: [], eventos: [] });
+const vacias = (): ColeccionSst => ({ iperc: [], plan: [], capacitaciones: [], epp: [], eventos: [], miembros: [], reuniones: [], rrhh: [] });
 
 function leer(): Estado {
   try {
@@ -71,8 +73,9 @@ function leer(): Estado {
       const e = JSON.parse(crudo) as Estado;
       if (e?.v === 1 && Array.isArray(e.trabajadores)) return { ...vacias(), ...e };
     }
-  } catch { /* datos dañados: se vuelve a la demostración */ }
-  return estadoDemo();
+  } catch { /* datos dañados: se empieza de cero */ }
+  // La plataforma arranca vacía: los datos de ejemplo solo se cargan si la persona los pide.
+  return estadoVacio(null);
 }
 
 type Api = {
@@ -85,7 +88,10 @@ type Api = {
   editarDoc: (d: Documento) => void;
   quitarDoc: (id: string) => void;
   registrarAviso: (documentoId: string, umbral: Umbral) => void;
-  reiniciarDemo: () => void;
+  /** Carga la empresa de ejemplo (solo para explorar). */
+  cargarEjemplo: () => void;
+  /** Sale del ejemplo y deja la plataforma vacía. */
+  salirDelEjemplo: () => void;
   /** Crea o actualiza un registro del módulo SST (por `id`). */
   guardar: <K extends ColKey>(col: K, item: ColeccionSst[K][number], etiqueta: string) => void;
   quitar: (col: ColKey, id: string, etiqueta: string) => void;
@@ -107,7 +113,8 @@ export function DatosProvider({ children }: { children: ReactNode }) {
     editarDoc: (doc) => dispatch({ t: 'doc~', doc }),
     quitarDoc: (id) => dispatch({ t: 'doc-', id }),
     registrarAviso: (documentoId, umbral) => dispatch({ t: 'aviso', aviso: { id: uid(), documentoId, umbral, enviadoEn: todayISO() } }),
-    reiniciarDemo: () => dispatch({ t: 'demo' }),
+    cargarEjemplo: () => dispatch({ t: 'demo' }),
+    salirDelEjemplo: () => dispatch({ t: 'salir' }),
     guardar: (col, item, etiqueta) => dispatch({ t: 'put', col, item, etiqueta }),
     quitar: (col, id, etiqueta) => dispatch({ t: 'del', col, id, etiqueta }),
   }), [estado]);

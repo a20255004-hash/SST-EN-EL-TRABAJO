@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { PageHero } from '@/components/ui/PageHero';
 import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { FirmaPad } from '@/components/ui/FirmaPad';
 import { Input, Select } from '@/components/ui/Field';
@@ -146,13 +147,9 @@ export default function Capacitaciones() {
   return (
     <div className="grid gap-5">
       <Volver to="/sst">Seguridad y salud</Volver>
-      <div className="enter flex flex-wrap items-end justify-between gap-4" style={delay(0)}>
-        <div className="grid gap-1">
-          <h1 className="text-s4">Capacitaciones</h1>
-          <p className="max-w-prose text-muted">La norma pide al menos {MINIMAS} capacitaciones al año. Registra cada una y recoge la firma de los asistentes en pantalla.</p>
-        </div>
-        <Button className="no-print" icon={<IconPlus />} onClick={() => setNueva(true)}>Registrar capacitación</Button>
-      </div>
+      <PageHero tema="capacitaciones" title="Capacitaciones" action={<><Button icon={<IconPlus />} onClick={() => setNueva(true)}>Registrar capacitación</Button></>}>
+        La ley pide al menos {MINIMAS} capacitaciones al año. Deben darse en horario de trabajo y sin costo para el trabajador (la inducción al ingresar o al cambiar de puesto, de forma presencial). Registra cada una y recoge la firma en pantalla.
+      </PageHero>
 
       <Card tone={n >= MINIMAS ? 'soft' : 'plain'} className="enter" style={delay(1)}>
         <div className="flex flex-wrap items-baseline justify-between gap-3">

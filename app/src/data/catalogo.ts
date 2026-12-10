@@ -20,10 +20,15 @@ export const TIPOS_DOC: TipoDoc[] = [
 
 export const tipoDoc = (id: string): TipoDoc => TIPOS_DOC.find((t) => t.id === id) ?? TIPOS_DOC[TIPOS_DOC.length - 1];
 
+/** UIT 2026 (S/ 5,500). Los topes de la mype se miden SOLO por ventas anuales, no por número de trabajadores (Ley 30056). */
+export const UIT = 5500;
+export const TOPE_MICRO = 150 * UIT; // S/ 825,000
+export const TOPE_PEQUENA = 1700 * UIT; // S/ 9,350,000
+
 export const REGIMENES: { id: Regimen; nombre: string; detalle: string }[] = [
-  { id: 'micro', nombre: 'Microempresa (REMYPE)', detalle: 'Hasta 10 trabajadores y ventas anuales de hasta 150 UIT.' },
-  { id: 'pequena', nombre: 'Pequeña empresa (REMYPE)', detalle: 'Hasta 100 trabajadores y ventas anuales de hasta 1,700 UIT.' },
-  { id: 'general', nombre: 'Régimen general', detalle: 'Sin acogerse al régimen especial de la mype.' },
+  { id: 'micro', nombre: 'Microempresa (REMYPE)', detalle: 'Ventas anuales de hasta 150 UIT (S/ 825,000). Debes estar inscrito en el REMYPE.' },
+  { id: 'pequena', nombre: 'Pequeña empresa (REMYPE)', detalle: 'Ventas anuales de más de 150 y hasta 1,700 UIT (S/ 9,350,000). Debes estar inscrito en el REMYPE.' },
+  { id: 'general', nombre: 'Régimen general', detalle: 'Si no estás inscrito en el REMYPE, o tus ventas superan los topes, te rige el régimen general.' },
 ];
 
 export const RUBROS = [

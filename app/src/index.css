@@ -62,3 +62,10 @@ html[data-theme='dark'] .iso-brim { fill: #dda828; }
   main { padding: 0 !important; max-width: none !important; }
   * { box-shadow: none !important; }
 }
+
+/* Tarjetas que flotan despacio en las ilustraciones. Sin movimiento si la persona lo prefiere. */
+@keyframes art-flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.art-flota { animation: art-flota 6s var(--ss-ease-in-out) infinite; }
+.art-flota-2 { animation-delay: -2s; }
+.art-flota-3 { animation-delay: -4s; }
+@media (prefers-reduced-motion: reduce) { .art-flota { animation: none; } }

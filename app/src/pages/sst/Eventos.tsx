@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { PageHero } from '@/components/ui/PageHero';
 import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { Input, Select, Textarea } from '@/components/ui/Field';
 import { IconAlert, IconCheck, IconClock, IconLock, IconPlus, IconTrash } from '@/components/ui/icons';
@@ -14,8 +15,25 @@ import { uid, useDatos } from '@/data/store';
 import { daysUntil, formatDate, todayISO } from '@/lib/format';
 
 const delay = (i: number) => ({ '--i': i } as React.CSSProperties);
-const TIPOS: Record<TipoEvento, string> = { accidente: 'Accidente', incidente: 'Incidente', inspeccion: 'Inspección' };
-type Filtro = 'todos' | TipoEvento;
+const TIPOS: Record<TipoEvento, string> = {
+  accidente: 'Accidente de trabajo',
+  'accidente-mortal': 'Accidente mortal',
+  incidente: 'Incidente (casi accidente)',
+  'incidente-peligroso': 'Incidente peligroso',
+  inspeccion: 'Inspección',
+};
+type Filtro = 'todos' | 'accidentes' | 'incidentes' | 'inspecciones';
+const GRUPO: Record<TipoEvento, Exclude<Filtro, 'todos'>> = {
+  accidente: 'accidentes', 'accidente-mortal': 'accidentes', incidente: 'incidentes', 'incidente-peligroso': 'incidentes', inspeccion: 'inspecciones',
+};
+
+/** Qué hacer según el tipo. Solo el accidente mortal y el incidente peligroso los notifica el empleador al MTPE (24 h). */
+const AVISOS: Partial<Record<TipoEvento, { tono: 'alerta' | 'info'; texto: string }>> = {
+  'accidente-mortal': { tono: 'alerta', texto: 'Debes notificarlo al MTPE dentro de las 24 horas (por el SAT, en gob.pe). Además, convoca una sesión extraordinaria del Comité de SST, investiga lo ocurrido y conserva el registro 10 años.' },
+  'incidente-peligroso': { tono: 'alerta', texto: 'Debes notificarlo al MTPE dentro de las 24 horas (por el SAT, en gob.pe). Investiga las causas y conserva el registro 10 años.' },
+  accidente: { tono: 'info', texto: 'Los accidentes no mortales los notifica el centro médico que atiende al trabajador; tú colaboras con la información. Igual regístralo, investígalo y conserva el registro 10 años. Si fue mortal, elige «Accidente mortal».' },
+  incidente: { tono: 'info', texto: 'Un casi accidente no se notifica al MTPE, pero sí se registra, se investiga y se corrige. Si pudo causar un daño grave a varias personas o a la instalación, regístralo como «Incidente peligroso».' },
+};
 
 function EventoDialog({ open, onClose, onSave }: { open: boolean; onClose: () => void; onSave: (e: EventoSst) => void }) {
   const { estado } = useDatos();
@@ -46,10 +64,10 @@ function EventoDialog({ open, onClose, onSave }: { open: boolean; onClose: () =>
           </Select>
           <Input label="Fecha" type="date" value={v.fecha} onChange={(e) => setV({ ...v, fecha: e.target.value })} error={err.fecha} />
         </div>
-        {(v.tipo === 'accidente' || v.tipo === 'incidente') && (
-          <p role="note" className="flex items-start gap-2 rounded-lg bg-warn-soft px-4 py-3 text-sm font-medium text-warn">
+        {AVISOS[v.tipo] && (
+          <p role="note" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm font-medium ${AVISOS[v.tipo]!.tono === 'alerta' ? 'bg-warn-soft text-warn' : 'bg-info-soft text-info'}`}>
             <IconAlert className="mt-0.5 shrink-0" width={18} height={18} />
-            Un accidente mortal o un incidente peligroso debe notificarse al MTPE dentro de 24 horas. Confirma el procedimiento con tu especialista SST.
+            <span>{AVISOS[v.tipo]!.texto} Confirma el procedimiento con tu especialista SST.</span>
           </p>
         )}
         {v.tipo !== 'inspeccion' && (
@@ -73,20 +91,16 @@ export default function Eventos() {
   const [nuevo, setNuevo] = useState(false);
   const [borrar, setBorrar] = useState<EventoSst | null>(null);
   const todos = [...estado.eventos].sort((a, b) => b.fecha.localeCompare(a.fecha));
-  const lista = filtro === 'todos' ? todos : todos.filter((e) => e.tipo === filtro);
-  const conteo = (t: TipoEvento) => estado.eventos.filter((e) => e.tipo === t).length;
+  const lista = filtro === 'todos' ? todos : todos.filter((e) => GRUPO[e.tipo] === filtro);
+  const conteo = (g: Exclude<Filtro, 'todos'>) => estado.eventos.filter((e) => GRUPO[e.tipo] === g).length;
   const nom = (id?: string) => { const t = estado.trabajadores.find((x) => x.id === id); return t ? nombreCompleto(t) : undefined; };
 
   return (
     <div className="grid gap-5">
       <Volver to="/sst">Seguridad y salud</Volver>
-      <div className="enter flex flex-wrap items-end justify-between gap-4" style={delay(0)}>
-        <div className="grid gap-1">
-          <h1 className="text-s4">Accidentes, incidentes e inspecciones</h1>
-          <p className="max-w-prose text-muted">Registra lo ocurrido, las acciones correctivas y ciérralas a tiempo.</p>
-        </div>
-        <Button className="no-print" icon={<IconPlus />} onClick={() => setNuevo(true)}>Registrar evento</Button>
-      </div>
+      <PageHero tema="eventos" title="Accidentes, incidentes e inspecciones" action={<><Button icon={<IconPlus />} onClick={() => setNuevo(true)}>Registrar evento</Button></>}>
+        Registra lo ocurrido, las acciones correctivas y ciérralas a tiempo.
+      </PageHero>
 
       <p role="note" className="flex items-start gap-2 rounded-lg bg-info-soft px-4 py-3 text-sm font-medium text-info">
         <IconLock className="mt-0.5 shrink-0" width={18} height={18} />
@@ -95,9 +109,9 @@ export default function Eventos() {
 
       <Segmented<Filtro> label="Tipo de evento" value={filtro} onChange={setFiltro} options={[
         { id: 'todos', label: 'Todos', count: estado.eventos.length },
-        { id: 'accidente', label: 'Accidentes', count: conteo('accidente') },
-        { id: 'incidente', label: 'Incidentes', count: conteo('incidente') },
-        { id: 'inspeccion', label: 'Inspecciones', count: conteo('inspeccion') },
+        { id: 'accidentes', label: 'Accidentes', count: conteo('accidentes') },
+        { id: 'incidentes', label: 'Incidentes', count: conteo('incidentes') },
+        { id: 'inspecciones', label: 'Inspecciones', count: conteo('inspecciones') },
       ]} />
 
       {lista.length === 0 ? (

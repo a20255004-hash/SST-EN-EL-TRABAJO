@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { PageHero } from '@/components/ui/PageHero';
 import { Estado } from '@/components/ui/Estado';
 import { IconCheck, IconInfo, IconWhatsapp } from '@/components/ui/icons';
 import { Segmented } from '@/components/ui/Segmented';
@@ -37,10 +38,9 @@ export default function Vencimientos() {
 
   return (
     <div className="grid gap-5">
-      <div className="enter grid gap-1" style={delay(0)}>
-        <h1 className="text-s4">Vencimientos</h1>
-        <p className="max-w-prose text-muted">Todo lo que vence, del más urgente al más lejano. Avisamos a 30, 15 y 7 días; tú decides cuándo mandar el mensaje.</p>
-      </div>
+      <PageHero tema="vencimientos" eyebrow="Semáforo" title="Vencimientos">
+        Todo lo que vence, del más urgente al más lejano. Avisamos a 30, 15 y 7 días; tú decides cuándo mandar el mensaje por WhatsApp.
+      </PageHero>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Card tone="plain" className="enter border-l-4 !border-l-bad" style={delay(1)} aria-label="Resumen: vencidos">

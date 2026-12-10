@@ -94,8 +94,41 @@ export type Capacitacion = { id: string; tema: string; fecha: string; horas: num
 
 export type EntregaEpp = { id: string; trabajadorId: string; epp: string; cantidad: number; fecha: string; reposicionMeses: number; firma?: string; firmadoEn?: string };
 
-export type TipoEvento = 'accidente' | 'incidente' | 'inspeccion';
+/**
+ * Tipos de evento. Se distinguen los casos que se notifican al MTPE en 24 horas (accidente mortal e incidente peligroso)
+ * de los que no (accidente no mortal: lo notifica el centro médico; incidente simple: solo se registra e investiga).
+ */
+export type TipoEvento = 'accidente' | 'accidente-mortal' | 'incidente' | 'incidente-peligroso' | 'inspeccion';
 export type EventoSst = { id: string; tipo: TipoEvento; fecha: string; trabajadorId?: string; descripcion: string; acciones: string; plazo?: string; cerradoEn?: string };
 
-export type ColeccionSst = { iperc: Peligro[]; plan: ActividadPlan[]; capacitaciones: Capacitacion[]; epp: EntregaEpp[]; eventos: EventoSst[] };
+// ───────────── Etapa 5: comité / supervisor, actas y RR. HH. ─────────────
+export type RolComite = 'presidente' | 'secretario' | 'miembro' | 'supervisor';
+/** Miembro del Comité de SST (20+ trabajadores) o Supervisor de SST (menos de 20). */
+export type MiembroComite = {
+  id: string;
+  nombre: string;
+  trabajadorId?: string;
+  representa: 'empleador' | 'trabajadores';
+  rol: RolComite;
+  titular: boolean;
+  desde: string; // aaaa-mm-dd (inicio del mandato)
+  hasta: string; // aaaa-mm-dd (fin del mandato: 1 a 2 años)
+};
+export type AsistenteReunion = { miembroId: string; firma?: string; firmadoEn?: string };
+export type Reunion = {
+  id: string;
+  tipo: 'ordinaria' | 'extraordinaria';
+  fecha: string;
+  lugar?: string;
+  agenda: string;
+  acuerdos: string;
+  asistentes: AsistenteReunion[];
+};
+/** Obligación de RR. HH. cumplida (clave p. ej. `cts-2026-05`). */
+export type CumplimientoRrhh = { id: string; clave: string; cumplidoEn: string; nota?: string };
+
+export type ColeccionSst = {
+  iperc: Peligro[]; plan: ActividadPlan[]; capacitaciones: Capacitacion[]; epp: EntregaEpp[]; eventos: EventoSst[];
+  miembros: MiembroComite[]; reuniones: Reunion[]; rrhh: CumplimientoRrhh[];
+};
 export type ColKey = keyof ColeccionSst;

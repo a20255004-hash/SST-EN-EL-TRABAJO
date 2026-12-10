@@ -61,7 +61,7 @@ la **URL del proyecto** y la clave **publishable/anon** (nunca la `service_role`
 | **Roles** | `admin` todo · `supervisor_sst` SST y legajo, sin RR. HH. · `lectura` solo consulta. |
 | **Datos de salud** | EMO, accidentes e investigaciones: solo admin y supervisor SST. En el EMO solo se registra la **aptitud**, nunca diagnósticos. |
 | **RR. HH.** | Contratos, vacaciones y eventos: solo admin. Sin cálculo de planilla. |
-| **Sin borrado físico** | `authenticated` no tiene `DELETE`. Se usa `deleted_at`. Retención mínima referencial: accidentes 10 años, EMO 20, resto 5; un error recién cargado (< 24 h) puede anularse. |
+| **Sin borrado físico** | `authenticated` no tiene `DELETE`. Se usa `deleted_at`. Retención mínima referencial: accidentes e incidentes peligrosos 10 años, resto 5. Para el EMO la base usa 20 años como **criterio conservador de la plataforma** (no es un plazo legal: la ley fija 20 años para enfermedades ocupacionales y 5 para el resto de registros); se puede acortar con una migración si el abogado lo indica; un error recién cargado (< 24 h) puede anularse. |
 | **Bitácora** | `audit_log` se llena por trigger (usuario, tabla, campos cambiados, valor anterior/nuevo). Nadie puede modificarla ni borrarla, ni siquiera con acceso total. Solo la ve el admin. |
 | **Firmas** | Capacitaciones y entregas de EPP firmadas no se pueden alterar ni anular; se guarda hash de la firma. |
 | **Último admin** | Cada empresa conserva siempre al menos un administrador activo; nadie puede cambiar su propio rol. |

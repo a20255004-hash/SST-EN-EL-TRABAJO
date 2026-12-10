@@ -12,15 +12,12 @@ import { validarRuc } from '@/lib/validators';
 
 const PASOS = ['Tu empresa', 'Tu equipo', 'Listo'] as const;
 
-/** Sugerencia de régimen según el tamaño; el usuario puede cambiarla. */
-const sugerirRegimen = (n: number): Regimen => (n <= 10 ? 'micro' : n <= 100 ? 'pequena' : 'general');
-
 export default function Bienvenida() {
   const { guardarEmpresa, estado } = useDatos();
   const toast = useToast();
   const nav = useNavigate();
   const [paso, setPaso] = useState(0);
-  const [v, setV] = useState({ nombre: '', ruc: '', rubro: RUBROS[0], trabajadores: '', regimen: 'pequena' as Regimen, contacto: '' });
+  const [v, setV] = useState({ nombre: '', ruc: '', rubro: RUBROS[0], trabajadores: '', regimen: 'general' as Regimen, contacto: '' });
   const [e, setE] = useState<Partial<Record<'nombre' | 'ruc' | 'trabajadores', string>>>({});
   const set = (k: keyof typeof v) => (ev: { target: { value: string } }) => setV((x) => ({ ...x, [k]: ev.target.value }));
 
@@ -37,7 +34,6 @@ export default function Bienvenida() {
       const n = Number(v.trabajadores);
       if (!Number.isInteger(n) || n < 1 || n > 5000) { setE({ trabajadores: 'Indica cuántas personas trabajan contigo (un número entre 1 y 5,000).' }); return; }
       setE({});
-      setV((x) => ({ ...x, regimen: sugerirRegimen(n) }));
       setPaso(2);
     }
   }
@@ -64,7 +60,7 @@ export default function Bienvenida() {
         </ol>
       </div>
 
-      {enDemo && <p role="note" className="rounded-lg bg-info-soft px-4 py-3 text-sm font-medium text-info">Ahora ves datos de demostración. Al terminar, se reemplazan por los de tu empresa (empiezas con todo vacío).</p>}
+      {enDemo && <p role="note" className="rounded-lg bg-info-soft px-4 py-3 text-sm font-medium text-info">Estás explorando la empresa de ejemplo. Al terminar, se reemplaza por la tuya y empiezas con todo vacío.</p>}
 
       <Card className="enter">
         {paso < 2 ? (
@@ -79,7 +75,7 @@ export default function Bienvenida() {
               <div className="flex items-center gap-3 text-brand"><IconUsers width={28} height={28} /><p className="font-semibold text-ink">Tu equipo</p></div>
               <Input label="Número de trabajadores" inputMode="numeric" value={v.trabajadores} onChange={set('trabajadores')} error={e.trabajadores} hint="Incluye a todos, también a los que están a prueba." />
               <Input label="WhatsApp o correo de contacto (opcional)" value={v.contacto} onChange={set('contacto')} hint="Para ti, no para tu equipo." />
-              <p className="text-sm text-muted">Con esto sabemos qué obligaciones te tocan: a partir de 20 trabajadores se exige un comité de SST; con menos, un supervisor.</p>
+              <p className="text-sm text-muted">Con esto sabemos qué obligaciones te tocan. A partir de 20 trabajadores corresponde un Comité de SST paritario (de 4 a 12 miembros: la mitad elegida por los trabajadores y la mitad designada por la empresa) y el Reglamento Interno de SST. Con menos de 20, basta un Supervisor de SST elegido por los trabajadores.</p>
             </>)}
             <div className="flex flex-wrap justify-between gap-3 pt-2">
               {paso > 0 ? <Button variant="secondary" icon={<IconArrowLeft />} onClick={() => setPaso(paso - 1)}>Atrás</Button> : <span />}
@@ -93,7 +89,7 @@ export default function Bienvenida() {
                 <div key={k} className="rounded-lg bg-surface-2 p-3.5"><dt className="text-sm text-muted">{k}</dt><dd className="m-0 font-semibold">{val}</dd></div>
               ))}
             </dl>
-            <Select label="Régimen laboral" value={v.regimen} onChange={set('regimen')} hint={REGIMENES.find((r) => r.id === v.regimen)?.detalle + ' Confírmalo con tu contador.'}>
+            <Select label="Régimen laboral" value={v.regimen} onChange={set('regimen')} hint={`${REGIMENES.find((r) => r.id === v.regimen)?.detalle} El régimen depende de tus ventas anuales, no de cuántas personas trabajan contigo. Confírmalo con tu contador.`}>
               {REGIMENES.map((r) => <option key={r.id} value={r.id}>{r.nombre}</option>)}
             </Select>
             <ul className="m-0 grid list-none gap-2 p-0 text-sm">

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { PageHero } from '@/components/ui/PageHero';
 import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { Estado } from '@/components/ui/Estado';
 import { FirmaPad } from '@/components/ui/FirmaPad';
@@ -78,16 +79,11 @@ export default function Epp() {
   return (
     <div className="grid gap-5">
       <Volver to="/sst">Seguridad y salud</Volver>
-      <div className="enter flex flex-wrap items-end justify-between gap-4" style={delay(0)}>
-        <div className="grid gap-1">
-          <h1 className="text-s4">Entrega de EPP</h1>
-          <p className="max-w-prose text-muted">Cada entrega queda firmada por quien recibe. Ordenamos por la fecha en que toca reponer.</p>
-        </div>
-        <div className="no-print flex flex-wrap gap-2">
-          <Button variant="secondary" icon={<IconFile />} onClick={() => window.print()} disabled={filas.length === 0}>Descargar PDF</Button>
+      <PageHero tema="epp" title="Entrega de EPP" action={<><Button variant="secondary" icon={<IconFile />} onClick={() => window.print()} disabled={filas.length === 0}>Descargar PDF</Button>
           <Button icon={<IconPlus />} onClick={() => setNueva(true)}>Registrar entrega</Button>
-        </div>
-      </div>
+        </>}>
+        El EPP lo entrega la empresa sin costo y debe ser adecuado al riesgo. Cada entrega queda firmada por quien recibe y se conserva 5 años. Ordenamos por la fecha en que toca reponer.
+      </PageHero>
 
       {filas.length === 0 ? (
         <EmptyState title="Aún no hay entregas de EPP" action={<Button icon={<IconPlus />} onClick={() => setNueva(true)}>Registrar la primera</Button>}>

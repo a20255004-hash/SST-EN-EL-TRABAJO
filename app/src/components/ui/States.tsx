@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
+import { Spot, type TemaArte } from '../art/Spot';
 import { Isotipo } from '../layout/Isotipo';
 import { IconAlert } from './icons';
 
-export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
+export function EmptyState({ title, children, action, tema }: { title: string; children?: ReactNode; action?: ReactNode; tema?: TemaArte }) {
   return (
     <div className="grid justify-items-center gap-3 rounded-xl border-2 border-dashed border-line-strong bg-surface/60 px-6 py-10 text-center">
-      <Isotipo size={56} />
+      {tema ? <Spot tema={tema} className="w-44" /> : <Isotipo size={56} />}
       <h3 className="text-s2">{title}</h3>
       {children && <p className="max-w-prose text-muted">{children}</p>}
       {action}

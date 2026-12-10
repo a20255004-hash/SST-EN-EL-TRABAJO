@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { TrabajadorDialog } from '@/components/personas/TrabajadorDialog';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
+import { PageHero } from '@/components/ui/PageHero';
 import { Estado } from '@/components/ui/Estado';
 import { IconPlus, IconSearch } from '@/components/ui/icons';
 import { Segmented } from '@/components/ui/Segmented';
@@ -31,14 +32,10 @@ export default function Personas() {
   });
 
   return (
-    <div className="grid gap-5">
-      <div className="enter flex flex-wrap items-end justify-between gap-4" style={delay(0)}>
-        <div className="grid gap-1">
-          <h1 className="text-s4">Personas y legajo digital</h1>
-          <p className="max-w-prose text-muted">{filas.length} {filas.length === 1 ? 'trabajador' : 'trabajadores'} activos. Cada uno tiene su legajo con documentos y semáforo.</p>
-        </div>
-        <Button icon={<IconPlus />} onClick={() => setAbierto(true)}>Agregar trabajador</Button>
-      </div>
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
+      <PageHero tema="personas" eyebrow="Legajo digital" title="Personas" action={<Button icon={<IconPlus />} onClick={() => setAbierto(true)}>Agregar trabajador</Button>}>
+        {filas.length === 0 ? 'Aún no agregaste a nadie.' : `${filas.length} ${filas.length === 1 ? 'trabajador activo' : 'trabajadores activos'}.`} Cada persona tiene su legajo con documentos, semáforo de vencimientos y lo que aún falta cargar.
+      </PageHero>
 
       {filas.length > 0 && (
         <div className="enter grid gap-3" style={delay(1)}>
@@ -63,10 +60,10 @@ export default function Personas() {
       ) : visibles.length === 0 ? (
         <EmptyState title="No encontramos coincidencias">Prueba con otro nombre o quita el filtro.</EmptyState>
       ) : (
-        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3" aria-label="Trabajadores">
+        <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3" aria-label="Trabajadores">
           {visibles.map(({ t, c, peor }, i) => (
             <li key={t.id} className="enter min-w-0" style={delay(Math.min(i + 2, 10))}>
-              <Link to={`/personas/${t.id}`} className="group grid h-full min-w-0 gap-3 rounded-xl border border-line bg-surface p-5 shadow-md transition-[transform,box-shadow] duration-[var(--ss-dur-base)] hover:-translate-y-0.5 hover:shadow-lg">
+              <Link to={`/personas/${t.id}`} className="group grid h-full min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3 rounded-xl border border-line bg-surface p-5 shadow-md transition-[transform,box-shadow] duration-[var(--ss-dur-base)] hover:-translate-y-0.5 hover:shadow-lg">
                 <div className="flex items-center gap-3">
                   <Avatar t={t} />
                   <div className="min-w-0">

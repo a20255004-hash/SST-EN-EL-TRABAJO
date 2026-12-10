@@ -19,7 +19,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
   p { text-wrap: pretty; }
   .tnum { font-variant-numeric: tabular-nums; }
 }
@@ -40,3 +40,15 @@
 
 /* Resplandor de "sol" en la esquina de las tarjetas héroe (decorativo; queda lejos del texto). */
 .bg-amanecer::after { content: ''; position: absolute; top: -30%; right: -18%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--ss-sun) 42%, transparent), transparent); pointer-events: none; }
+
+/* Isotipo (casco con huella): colores de marca; el casco se mantiene amarillo en claro y oscuro. */
+.iso-tile { fill: var(--ss-brand); stroke: none; }
+.iso-dome { fill: var(--ss-sun); }
+.iso-ridge { fill: #ffe08a; }
+.iso-brim { fill: #e2a21b; }
+html[data-theme='dark'] .iso-tile { fill: var(--ss-surface); stroke: var(--ss-line); stroke-width: 1.5; }
+html[data-theme='dark'] .iso-brim { fill: #dda828; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) .iso-tile { fill: var(--ss-surface); stroke: var(--ss-line); stroke-width: 1.5; }
+  html:not([data-theme='light']) .iso-brim { fill: #dda828; }
+}

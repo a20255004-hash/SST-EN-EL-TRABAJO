@@ -69,7 +69,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--ss-canvas);color:var(--ss-ink);font:400 var(--ss-text-0)/1.6 var(--ss-font-body);font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;background:var(--ss-gradient-calidez);pointer-events:none;z-index:-1}
-h1,h2,h3{font-family:var(--ss-font-display);font-weight:650;line-height:1.08;letter-spacing:-.015em;margin:0}
+h1,h2,h3{font-family:var(--ss-font-display);font-weight:800;line-height:1.1;letter-spacing:-.025em;margin:0}
 h2{font-size:var(--ss-text-4)}h3{font-size:var(--ss-text-2)}
 h4{font-size:var(--ss-text-m1);letter-spacing:.06em;text-transform:uppercase;color:var(--ss-muted);margin:0 0 var(--ss-space-3);font-weight:650}
 p{margin:0 0 var(--ss-space-4)}
@@ -131,7 +131,7 @@ section{padding-block:clamp(3rem,8vw,6.5rem)}
 /* tipografía */
 .spec{display:grid;gap:.25rem;padding-block:var(--ss-space-4);border-bottom:1px solid var(--ss-line)}
 .spec small{color:var(--ss-muted);font-size:var(--ss-text-m1)}
-.disp{font-family:var(--ss-font-display);font-weight:650;line-height:1.08;letter-spacing:-.015em}
+.disp{font-family:var(--ss-font-display);font-weight:800;line-height:1.1;letter-spacing:-.025em}
 /* voz */
 .micro{display:grid;gap:var(--ss-space-4);grid-template-columns:1fr}
 @media(min-width:48rem){.micro{grid-template-columns:1fr 1fr}}
@@ -150,7 +150,7 @@ section{padding-block:clamp(3rem,8vw,6.5rem)}
 .btn{min-height:var(--ss-hit);padding:0 1.25rem;border-radius:var(--ss-radius-pill);border:0;background:var(--ss-brand);color:var(--ss-on-brand);font:650 var(--ss-text-0) var(--ss-font-body);cursor:pointer;box-shadow:var(--ss-shadow-sm);transition:transform var(--ss-dur-fast) var(--ss-ease-out),box-shadow var(--ss-dur-fast) var(--ss-ease-out)}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--ss-shadow-md)}.btn:active{transform:translateY(0)}
 .arch-gauge{width:min(100%,16rem);margin:auto;display:block}
-.big-num{font:650 var(--ss-text-5)/1 var(--ss-font-display);font-variant-numeric:tabular-nums}
+.big-num{font:800 var(--ss-text-5)/1 var(--ss-font-display);font-variant-numeric:tabular-nums}
 /* scroll storytelling */
 @supports (animation-timeline:view()){
  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
@@ -181,23 +181,24 @@ footer{padding-block:3rem 7rem;color:var(--ss-muted);font-size:var(--ss-text-m1)
 
 <section id="logo"><div class="wrap">
  <div class="eyebrow">01 · Logo</div>
- <h2 class="rv">Una «b» que abriga a una persona</h2>
- <p class="lead rv">Un solo trazo dibuja la «b» de <em>Buen</em>: el tallo es el primer paso y la panza abriga un punto, la persona. Empezar con buen pie es llegar a salvo. Ni casco amarillo ni escudo: la idea es refugio, no vigilancia.</p>
+ <h2 class="rv">Un casco con paso firme</h2>
+ <p class="lead rv">El casco dice «seguridad y salud en el trabajo» sin leer una palabra. La huella estampada en su cresta dice el resto: empezar con buen pie. Amarillo de seguridad sobre verde profundo, una idea por forma y nada de escudos ni candados: la marca acompaña, no vigila.</p>
  <div class="bento" style="margin-top:2rem">
-  <div class="card c4"><span class="tag">Principal · horizontal</span><div class="stage"><img class="logo-l" src="logo/buen-pie-horizontal.svg" alt="Buen Pie" width="420"><img class="logo-d" src="logo/buen-pie-horizontal-oscuro.svg" alt="Buen Pie" width="420"></div><p class="cap">Se adapta al tema. «Buen» en peso ligero y «Pie» en negrita: el paso es lo que se nota.</p></div>
-  <div class="card c2 soft"><span class="tag">Isotipo</span><div class="stage"><img class="logo-l" src="logo/buen-pie-isotipo.svg" alt="" width="120"><img class="logo-d" src="logo/buen-pie-isotipo-oscuro.svg" alt="" width="120"></div><p class="cap">Para avatares, íconos de la app y espacios menores a 120 px de ancho.</p></div>
+  <div class="card c4"><span class="tag">Principal · horizontal</span><div class="stage"><img class="logo-l" src="logo/buen-pie-horizontal.svg" alt="Buen Pie" width="420"><img class="logo-d" src="logo/buen-pie-horizontal-oscuro.svg" alt="Buen Pie" width="420"></div><p class="cap">Se adapta al tema. Con «Buen» en tinta y «Pie» en verde marca, ambos en ExtraBold. Desde 56 px de alto; por debajo, usar el compacto.</p></div>
+  <div class="card c2 soft"><span class="tag">Isotipo</span><div class="stage"><img class="logo-l" src="logo/buen-pie-isotipo.svg" alt="" width="120"><img class="logo-d" src="logo/buen-pie-isotipo-oscuro.svg" alt="" width="120"></div><p class="cap">Casco con huella completa: desde 56 px de alto. Para avatares, portadas y la app instalada.</p></div>
+  <div class="card c2"><span class="tag">Compacto</span><div class="stage" style="display:flex;gap:1rem;align-items:flex-end"><img class="logo-l" src="logo/buen-pie-isotipo-compacto.svg" alt="" width="48"><img class="logo-d" src="logo/buen-pie-isotipo-compacto-oscuro.svg" alt="" width="48"><img class="logo-l" src="logo/buen-pie-isotipo-compacto.svg" alt="" width="24"><img class="logo-d" src="logo/buen-pie-isotipo-compacto-oscuro.svg" alt="" width="24"></div><p class="cap">Sin huella, la cresta lisa. Para navegación, favicon y todo lo menor a 56 px: a ese tamaño la huella se empasta.</p></div>
   <div class="card c3"><span class="tag">Vertical</span><div class="stage"><img class="logo-l" src="logo/buen-pie-vertical.svg" alt="Buen Pie" height="170"><img class="logo-d" src="logo/buen-pie-vertical-oscuro.svg" alt="Buen Pie" height="170"></div></div>
   <div class="card c3 dark"><span class="tag">Sobre fondo oscuro</span><div class="stage"><img src="logo/buen-pie-horizontal-oscuro.svg" alt="Buen Pie" width="260"></div></div>
   <div class="card c3"><span class="tag">Una tinta</span><div class="stage" style="color:var(--ss-brand)"><img src="logo/buen-pie-horizontal-mono.svg" alt="Buen Pie" width="260" style="filter:none"></div><p class="cap">Para sellos, fax, impresión en blanco y negro. El SVG usa <code>currentColor</code>.</p></div>
-  <div class="card c3"><span class="tag">Avatar y favicon</span><div class="stage" style="display:flex;gap:1rem;align-items:flex-end"><img src="logo/buen-pie-avatar.svg" alt="" width="96"><img src="logo/favicon.svg" alt="" width="40"><img src="logo/favicon.svg" alt="" width="20"><img src="logo/favicon.svg" alt="" width="16"></div><p class="cap">Legible hasta 16 px.</p></div>
-  <div class="card c6"><span class="tag">Reglas de uso</span><ul style="margin:1rem 0 0;padding-left:1.1rem"><li>Espacio libre mínimo: <strong>el diámetro del punto</strong> (≈ ⅛ de la altura del isotipo) por cada lado.</li><li>Tamaño mínimo: horizontal 96 px de ancho; isotipo 16 px.</li><li>No estirar, no rotar, no cambiar el color del punto a otro que no sea el acento.</li><li>No usar el logo sobre fondos donde la «b» tenga menos de 3:1 de contraste.</li><li>Siempre «Buen Pie», dos palabras con mayúscula inicial. «Buen» ligero, «Pie» en negrita: el paso es lo que se nota.</li></ul></div>
+  <div class="card c3"><span class="tag">Avatar y favicon</span><div class="stage" style="display:flex;gap:1rem;align-items:flex-end"><img src="logo/buen-pie-avatar.svg" alt="" width="96"><img src="logo/favicon.svg" alt="" width="40"><img src="logo/favicon.svg" alt="" width="20"><img src="logo/favicon.svg" alt="" width="16"></div><p class="cap">El favicon usa el casco compacto: legible hasta 16 px.</p></div>
+  <div class="card c6"><span class="tag">Reglas de uso</span><ul style="margin:1rem 0 0;padding-left:1.1rem"><li>Espacio libre mínimo: <strong>el alto de la visera del casco</strong> (≈ ⅛ de la altura del isotipo) por cada lado.</li><li>Tamaño mínimo: horizontal completo 56 px de alto; por debajo, versión compacta (sin huella). Isotipo compacto desde 16 px.</li><li>No estirar, no rotar y no cambiar el amarillo del casco por otro color.</li><li>No usar el logo sobre fondos donde el verde del isotipo tenga menos de 3:1 de contraste; en esos casos, usar la versión oscura o de una tinta.</li><li>Siempre «Buen Pie», dos palabras con mayúscula inicial, en ExtraBold: «Buen» en tinta y «Pie» en verde marca.</li></ul></div>
  </div>
 </div></section>
 
 <section id="color"><div class="wrap">
  <div class="eyebrow">02 · Color</div>
- <h2 class="rv">Verde profundo, arena cálida y un punto de brasa</h2>
- <p class="lead rv">Calma sin frialdad: un verde azulado profundo para confiar, un fondo arena que se siente a papel y no a hospital, y un acento brasa que se usa poco. Todo cumple WCAG AA en claro y oscuro; los valores de contraste de abajo se calculan con el código, no a ojo.</p>
+ <h2 class="rv">Verde profundo, amarillo de seguridad y un toque de brasa</h2>
+ <p class="lead rv">Calma sin frialdad: un verde azulado profundo para confiar, un fondo arena que se siente a papel y no a hospital, un amarillo de seguridad que vive en el casco y un acento brasa que se usa poco. Todo cumple WCAG AA en claro y oscuro; los valores de contraste de abajo se calculan con el código, no a ojo.</p>
  <div class="tabs" role="group" aria-label="Modo de color"><button type="button" data-mode="light" aria-pressed="true">Claro</button><button type="button" data-mode="dark" aria-pressed="false">Oscuro</button></div>
  ${palette('light').replace('class="pal"', 'class="pal" id="pal-light"')}
  ${palette('dark').replace('class="pal"', 'class="pal" id="pal-dark" hidden')}
@@ -216,12 +217,12 @@ footer{padding-block:3rem 7rem;color:var(--ss-muted);font-size:var(--ss-text-m1)
 
 <section id="tipografia"><div class="wrap">
  <div class="eyebrow">03 · Tipografía</div>
- <h2 class="rv">Una voz con serifa suave y una interfaz clara</h2>
- <p class="lead rv"><strong>Fraunces</strong> para títulos: serifa cálida con carácter, humana, no corporativa. <strong>Figtree</strong> para interfaz y texto: redonda, muy legible en celular y con números tabulares para fechas y montos. Ambas son libres (SIL OFL) y se sirven desde la propia app, sin Google Fonts.</p>
+ <h2 class="rv">Una sola familia: firme para titular, clara para trabajar</h2>
+ <p class="lead rv"><strong>Plus Jakarta Sans</strong> para todo: una sola familia geométrica y amable, con carácter en los títulos (ExtraBold, tracking cerrado) y muy legible en celular para interfaz, formularios y tablas, con números tabulares para fechas y montos. Es libre (SIL OFL) y se sirve desde la propia app, sin Google Fonts.</p>
  <div class="bento" style="margin-top:2rem">
-  <div class="card c2"><div class="disp" style="font-size:var(--ss-text-6)">Aa</div><h3>Fraunces</h3><p class="cap">Títulos y cifras grandes · pesos 600–700.</p></div>
-  <div class="card c2"><div style="font:650 var(--ss-text-6)/1.08 var(--ss-font-body)">Aa</div><h3>Figtree</h3><p class="cap">Interfaz, formularios, tablas · pesos 400–700.</p></div>
-  <div class="card c2 soft"><div class="big-num">S/ 1,250.00</div><p class="cap">Fechas y montos en formato peruano: <strong>09/12/2026</strong> · <strong>S/ 5,500.00</strong>, con números tabulares.</p></div>
+  <div class="card c2"><div class="disp" style="font-size:var(--ss-text-6)">Aa</div><h3>Títulos</h3><p class="cap">Plus Jakarta Sans · ExtraBold 800 · tracking −0.025em.</p></div>
+  <div class="card c2"><div style="font:500 var(--ss-text-6)/1.1 var(--ss-font-body);letter-spacing:-.01em">Aa</div><h3>Interfaz y texto</h3><p class="cap">Plus Jakarta Sans · pesos 400–700 · números tabulares.</p></div>
+  <div class="card c2 soft"><div class="big-num" style="font-size:var(--ss-text-4)">S/ 1,250.00</div><p class="cap">Fechas y montos en formato peruano: <strong>09/12/2026</strong> · <strong>S/ 5,500.00</strong>, con números tabulares.</p></div>
   <div class="card c6" style="grid-column:1/-1">${scale.map((s) => `<div class="spec"><small>${s.label} · <code>--ss-text-${s.k.replace('-', 'm')}</code></small><div class="${Number(s.k) >= 2 ? 'disp' : ''}" style="font-size:${cssVar(s.k)};${Number(s.k) < 2 ? 'font-family:var(--ss-font-body)' : ''}">Tu empresa en orden, sin sustos</div></div>`).join('')}</div>
  </div>
 </div></section>
@@ -244,7 +245,7 @@ footer{padding-block:3rem 7rem;color:var(--ss-muted);font-size:var(--ss-text-m1)
  <h2 class="rv">Formas de refugio, movimiento con propósito</h2>
  <div class="bento" style="margin-top:2rem">
   <div class="card c2"><h3 style="margin-bottom:.75rem">La curva como patrón</h3><p>Una esquina redondeada grande en tarjetas destacadas, portadas con corte en arco y el <strong>índice de orden como medidor en arco</strong>: el punto sube por el arco a medida que la empresa se ordena.</p>
-   <svg class="arch-gauge" viewBox="0 0 200 120" role="img" aria-label="Medidor de ejemplo: índice de orden 72 de 100"><path d="M20 108a80 80 0 0 1 160 0" fill="none" stroke="var(--ss-line)" stroke-width="14" stroke-linecap="round"/><path id="arc" d="M20 108a80 80 0 0 1 160 0" fill="none" stroke="var(--ss-brand)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100"/><text x="100" y="100" text-anchor="middle" font-family="Fraunces Variable,serif" font-weight="650" font-size="40" fill="var(--ss-ink)">72</text></svg></div>
+   <svg class="arch-gauge" viewBox="0 0 200 120" role="img" aria-label="Medidor de ejemplo: índice de orden 72 de 100"><path d="M20 108a80 80 0 0 1 160 0" fill="none" stroke="var(--ss-line)" stroke-width="14" stroke-linecap="round"/><path id="arc" d="M20 108a80 80 0 0 1 160 0" fill="none" stroke="var(--ss-brand)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100"/><text x="100" y="100" text-anchor="middle" font-family="Plus Jakarta Sans Variable,sans-serif" font-weight="800" font-size="40" fill="var(--ss-ink)">72</text></svg></div>
   <div class="card c2"><h3 style="margin-bottom:.75rem">Profundidad en capas</h3><p>Sombras de varias capas, suaves, nunca negras duras. Tres niveles y uno flotante para la navegación.</p>
    <div style="display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)"><div class="card" style="box-shadow:var(--ss-shadow-sm);padding:1rem">sm</div><div class="card" style="box-shadow:var(--ss-shadow-md);padding:1rem">md</div><div class="card" style="box-shadow:var(--ss-shadow-lg);padding:1rem">lg</div><div class="card" style="box-shadow:var(--ss-shadow-float);padding:1rem;border-radius:var(--ss-radius-pill)">float</div></div></div>
   <div class="card c2 soft"><h3 style="margin-bottom:.75rem">Ilustración</h3><p>Geométrica y mínima: arco, círculo, línea. Dos colores de marca más uno de estado. Estados vacíos con una escena corta y un botón claro.</p>
@@ -285,7 +286,7 @@ footer{padding-block:3rem 7rem;color:var(--ss-muted);font-size:var(--ss-text-m1)
 &lt;button class="bg-brand text-on-brand rounded-pill shadow-md hit"&gt;Guardar&lt;/button&gt;</pre></div>
 </div></section>
 </main>
-<footer><div class="wrap"><p>Buen Pie · Guía de marca v1.0 · 09/12/2026. Tipografías Fraunces y Figtree (SIL OFL). Este documento describe la identidad visual; no constituye asesoría legal.</p></div></footer>
+<footer><div class="wrap"><p>Buen Pie · Guía de marca v1.0 · 09/12/2026. Tipografía Plus Jakarta Sans (SIL OFL). Este documento describe la identidad visual; no constituye asesoría legal.</p></div></footer>
 <script>
 (()=>{const r=document.documentElement,b=document.getElementById('theme');
  const isDark=()=>r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);

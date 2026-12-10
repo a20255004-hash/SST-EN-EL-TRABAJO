@@ -2,8 +2,8 @@
 /* Buen Pie · tokens de marca. Modo claro por defecto; oscuro por preferencia del sistema o [data-theme="dark"]. */
 
 :root {
-  --ss-font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
-  --ss-font-body: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ss-font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ss-font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --ss-text-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   --ss-text-1: clamp(1.125rem, 1.07rem + 0.28vw, 1.25rem);
   --ss-text-2: clamp(1.3125rem, 1.2rem + 0.55vw, 1.625rem);

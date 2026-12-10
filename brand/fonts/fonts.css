@@ -1,16 +1,10 @@
-/* Tipografía de Sin Sustos — ambas con licencia SIL OFL 1.1 (uso comercial libre, autoalojadas para PWA y offline).
-   Fraunces (Undercase Type) para títulos · Figtree (Erik Kennedy) para interfaz y texto. Solo subconjunto latino (cubre á é í ó ú ñ ü ¿ ¡). */
+/* Tipografía de Buen Pie — Plus Jakarta Sans (Tokotype), SIL OFL 1.1: uso comercial libre, autoalojada para PWA y offline.
+   Una sola familia variable para todo: títulos en peso 800 con tracking cerrado, interfaz y texto en 400–700.
+   Solo subconjunto latino (cubre á é í ó ú ñ ü ¿ ¡). */
 @font-face {
-  font-family: 'Fraunces Variable';
+  font-family: 'Plus Jakarta Sans Variable';
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('./fraunces-latin-wght-normal.woff2') format('woff2-variations');
-}
-@font-face {
-  font-family: 'Figtree Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 300 900;
-  src: url('./figtree-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  src: url('./plus-jakarta-sans-latin-wght-normal.woff2') format('woff2-variations');
 }

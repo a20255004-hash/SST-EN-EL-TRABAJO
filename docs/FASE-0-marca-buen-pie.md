@@ -21,19 +21,21 @@
 
 ## 2. Logo
 
-**Idea:** un solo trazo dibuja la **«b» de *Buen***. El tallo es el primer paso; la panza abriga un **punto**, la persona. Empezar con buen pie es llegar a salvo. Ni casco amarillo ni escudo: refugio, no vigilancia.
+**Idea:** un **casco de seguridad** (dice «SST» sin leer una palabra) con una **huella estampada en la cresta** (el «buen pie»: paso firme, trabajo en orden). Amarillo de seguridad sobre verde profundo. *Revisión 10/12/2026: la primera versión (una «b» con un punto) no comunicaba SST; se reemplazó por el casco con huella, elegido entre 6 conceptos.*
 
 | Archivo (`brand/logo/`) | Uso |
 |---|---|
 | `buen-pie-horizontal.svg` · `-oscuro.svg` · `-mono.svg` | Versión principal. Claro, sobre fondo oscuro y una tinta (`currentColor`). |
 | `buen-pie-vertical.svg` · `-oscuro.svg` · `-mono.svg` | Portadas, constancias, pantalla de carga. |
-| `buen-pie-isotipo.svg` · `-oscuro.svg` · `-mono.svg` | Íconos y espacios menores a 120 px. |
+| `buen-pie-horizontal-compacto.svg` · `-compacto-oscuro.svg` | Versión sin huella para alturas **menores a 56 px** (navegación, firma de correo, encabezado de PDF). |
+| `buen-pie-isotipo.svg` · `-oscuro.svg` · `-mono.svg` | Casco con huella completa (≥ 56 px). La versión mono recorta la huella. |
+| `buen-pie-isotipo-compacto.svg` · `-compacto-oscuro.svg` | Casco sin huella (cresta lisa) para 16–56 px: a ese tamaño la huella se empasta. |
 | `buen-pie-avatar.svg` / `-avatar-512.png` / `-avatar-cuadrado.svg` | Perfiles (WhatsApp Business, Instagram, LinkedIn). Cuadrado para tiendas. |
 | `favicon.svg` · `pwa-icon-192.png` · `pwa-icon-512.png` · `apple-touch-icon.png` | Pestaña del navegador y PWA. |
 
 - El texto de los logos está **convertido a trazos** (no depende de fuentes instaladas).
-- «Buen» en Fraunces ligero y «Pie» en negrita: el paso es lo que se nota.
-- **Reglas:** espacio libre = diámetro del punto por cada lado · tamaño mínimo horizontal 96 px, isotipo 16 px (legible en favicon) · no estirar ni rotar · el punto siempre es el color de acento · escribir siempre «Buen Pie».
+- Wordmark en **Plus Jakarta Sans ExtraBold**: «Buen» en tinta y «Pie» en verde marca.
+- **Reglas:** espacio libre = alto de la visera del casco por cada lado · horizontal completo desde 56 px de alto, por debajo el compacto; isotipo compacto desde 16 px (favicon) · no estirar ni rotar · el casco siempre es amarillo · escribir siempre «Buen Pie».
 
 ## 3. Color (WCAG AA, claro y oscuro)
 
@@ -97,8 +99,8 @@ Verde azulado profundo (confianza y calma), arena cálida (papel, no hospital), 
 
 | Rol | Fuente | Por qué |
 |---|---|---|
-| Títulos y cifras grandes | **Fraunces** (variable, 600–700) | Serifa suave con carácter, humana, no corporativa. |
-| Interfaz y texto | **Figtree** (variable, 400–700) | Redonda, muy legible en celular, números tabulares para fechas y montos. |
+| Títulos y cifras grandes | **Plus Jakarta Sans** (variable, ExtraBold 800, tracking −0.025em) | Geométrica y amable, con carácter al titular. |
+| Interfaz y texto | **Plus Jakarta Sans** (variable, 400–700) | Una sola familia: legible en celular, números tabulares para fechas y montos. |
 
 Se sirven desde `brand/fonts/` (sin Google Fonts: funciona offline en la PWA y no filtra IP de los usuarios). Subconjunto latino: cubre á é í ó ú ñ ü ¿ ¡. Escala fluida de 8 pasos (`--ss-text-m1` a `--ss-text-6`) con `clamp()`. **Formatos:** fechas `dd/mm/aaaa`, montos `S/ 5,500.00` (estándar peruano).
 

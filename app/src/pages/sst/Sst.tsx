@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/Card';
 import { PageHero } from '@/components/ui/PageHero';
 import { IconArrowRight } from '@/components/ui/icons';
 import { estadoComite } from '@/data/comite';
+import { PLANTILLAS } from '@/data/plantillas';
 import { useDatos } from '@/data/store';
 import { daysUntil, semaforo, todayISO } from '@/lib/format';
 import { nivelRiesgo, valorRiesgo } from '@/lib/riesgo';
@@ -29,6 +30,7 @@ export default function Sst() {
     { to: '/sst/epp', titulo: 'Entrega de EPP', dato: `${estado.epp.length} entregas`, nota: reponer ? `${reponer} por reponer` : 'Reposiciones al día', alerta: reponer > 0, span: 'lg:col-span-2', tema: 'epp' },
     { to: '/sst/eventos', titulo: 'Accidentes e inspecciones', dato: `${abiertos} ${abiertos === 1 ? 'abierto' : 'abiertos'}`, nota: vencidosEv ? `${vencidosEv} con plazo vencido` : 'Acciones en plazo', alerta: vencidosEv > 0, span: 'lg:col-span-2', tema: 'eventos' },
     { to: '/sst/comite', titulo: com.organo === 'comite' ? 'Comité de SST y actas' : 'Supervisor de SST', dato: com.organo === 'comite' ? `${com.vigentes.length} miembros` : (com.vigentes.length ? 'Registrado' : 'Sin registrar'), nota: com.problemas[0] ?? (com.organo === 'comite' ? `${com.reunionesAnio} reuniones este año` : 'Elegido por los trabajadores'), alerta: com.problemas.length > 0, span: 'lg:col-span-3', tema: 'comite' },
+    { to: '/plantillas', titulo: 'Plantillas referenciales', dato: `${PLANTILLAS.length} formatos`, nota: 'Política, actas y registros listos para llenar', alerta: false, span: 'lg:col-span-3', tema: 'plantillas' },
     { to: '/cumplimiento', titulo: 'Índice de orden y mapa de obligaciones', dato: 'Qué te falta ordenar', nota: 'Una guía, no una certificación', alerta: false, span: 'lg:col-span-3', tema: 'cumplimiento' },
   ];
 

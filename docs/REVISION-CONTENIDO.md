@@ -39,11 +39,19 @@
 
 1. **Periodicidad del EMO** por tipo de puesto y riesgo: la app la deja editable, pero el valor por defecto (12 meses) es una convención, no una cifra normativa.
 2. **UIT y topes MYPE** cambian si el MEF actualiza la UIT; se mantienen como constantes en `data/catalogo.ts` y hay que revisarlas cada enero.
-3. **Montos de multas**: la app no calcula ni afirma montos (el plan propone una calculadora «honesta» para la landing, sin construir aún).
+3. **Montos de multas:** la calculadora de `/precios` usa la tabla del art. 48.1 del D.S. 019-2006-TR según el D.S. 008-2020-TR (El Peruano, 10/02/2020), contrastada con el texto oficial y fuentes que lo reproducen (micro, pequeña y no MYPE × leve/grave/muy grave × tramos de trabajadores). Incluye la reducción del 50 % de las tablas MYPE, que exige constancia REMYPE (si no, la tabla general), y un tope de 1 % de los ingresos netos del año anterior por procedimiento. Los casos especiales (art. 48.1-B/C, p. ej. accidente mortal) tienen reglas propias y **no** se calculan. **No se confirmó** si la Ley 32353 modificó estas tablas: validar con abogado antes de producción. Se revisa cada vez que cambie la UIT (`data/catalogo.ts`).
 4. **Procedimiento electoral del comité**: la app registra miembros y actas, pero no sustituye el proceso de elección que exige la norma; la propia pantalla lo dice.
 5. **Retención de documentos** en general: los plazos de 5/10/20 años son referenciales y su forma exacta de contarse debe confirmarla el abogado.
 6. **Datos de salud (Ley 29733):** solo se guarda la aptitud (apto / apto con restricciones / no apto); falta el análisis jurídico formal del tratamiento (consentimiento, base legal, banco de datos personales) antes de producción.
 7. **Firmas en pantalla:** valen como evidencia interna de recepción o asistencia; no son firma electrónica avanzada (queda para V2).
+
+## 4 bis. Plantillas y planes (11/12/2026)
+
+- Las 11 plantillas (`data/plantillas.ts`) siguen la información mínima de la R.M. 050-2013-TR (registros) y la R.M. 245-2021-TR (elección de representantes). Son **referenciales**; cada una muestra su base legal, cuándo se usa y a quién corresponde (Comité desde 20 trabajadores; Supervisor por debajo).
+- Lo que queda vacío se imprime como línea para completar a mano: nunca se inventa un dato.
+- **Pendiente:** la R.M. 085-2013-TR permite a las MYPE llevar registros simplificados (micro: accidentes, EMO, inspecciones internas; pequeña: accidentes, EMO, seguimiento, evaluación, estadísticas) en lugar de los 8 registros del art. 33. La app muestra los 8 completos; el buscador «¿Qué te toca?» lo menciona pero no lo implementa. Confirmar con especialista.
+- **Planes y precios** (`data/planes.ts`) son hipótesis comerciales sin cobro en línea; el límite de plan nunca bloquea registros legales.
+- **Copia de seguridad:** el `.json` contiene datos personales (DNI, celulares, aptitud médica); la pantalla lo advierte. Falta el análisis formal de la Ley 29733 antes de producción.
 
 ## 5. Pendiente para producción
 

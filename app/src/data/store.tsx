@@ -22,7 +22,8 @@ type Accion =
   | { t: 'put'; col: ColKey; item: { id: string }; etiqueta: string }
   | { t: 'del'; col: ColKey; id: string; etiqueta: string }
   | { t: 'demo' }
-  | { t: 'salir' };
+  | { t: 'salir' }
+  | { t: 'restaurar'; estado: Estado };
 
 const evento = (accion: string, detalle: string) => ({ id: uid(), cuando: new Date().toISOString(), accion, detalle });
 export const uid = () => (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`);
@@ -34,8 +35,9 @@ function reducir(e: Estado, a: Accion): Estado {
     case 'cargar': return a.estado;
     case 'demo': return estadoDemo();
     case 'salir': return estadoVacio(null);
+    case 'restaurar': return { ...a.estado, bitacora: [evento('Copia de seguridad restaurada', 'Se cargaron los datos de un archivo guardado'), ...a.estado.bitacora].slice(0, 200) };
     case 'empresa': {
-      if (a.vaciar) return { ...estadoVacio(a.empresa) };
+      if (a.vaciar) return { ...estadoVacio({ ...a.empresa, creadaEn: a.empresa.creadaEn ?? todayISO() }) };
       return { ...e, empresa: a.empresa, bitacora: log('Datos de la empresa actualizados', a.empresa.nombre) };
     }
     case 'trabajador+': return { ...e, trabajadores: [a.trabajador, ...e.trabajadores], bitacora: log('Trabajador agregado', nombre(a.trabajador)) };
@@ -90,6 +92,8 @@ type Api = {
   registrarAviso: (documentoId: string, umbral: Umbral) => void;
   /** Carga la empresa de ejemplo (solo para explorar). */
   cargarEjemplo: () => void;
+  /** Reemplaza todos los datos por los de una copia de seguridad (ya validada). */
+  restaurar: (estado: Estado) => void;
   /** Sale del ejemplo y deja la plataforma vacía. */
   salirDelEjemplo: () => void;
   /** Crea o actualiza un registro del módulo SST (por `id`). */
@@ -115,6 +119,7 @@ export function DatosProvider({ children }: { children: ReactNode }) {
     registrarAviso: (documentoId, umbral) => dispatch({ t: 'aviso', aviso: { id: uid(), documentoId, umbral, enviadoEn: todayISO() } }),
     cargarEjemplo: () => dispatch({ t: 'demo' }),
     salirDelEjemplo: () => dispatch({ t: 'salir' }),
+    restaurar: (e) => dispatch({ t: 'restaurar', estado: { ...vacias(), ...e } as Estado }),
     guardar: (col, item, etiqueta) => dispatch({ t: 'put', col, item, etiqueta }),
     quitar: (col, id, etiqueta) => dispatch({ t: 'del', col, id, etiqueta }),
   }), [estado]);

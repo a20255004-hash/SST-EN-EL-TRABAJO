@@ -6,7 +6,7 @@ import { Donut } from '@/components/charts/Donut';
 import { RadialScore } from '@/components/charts/RadialScore';
 import { Card } from '@/components/ui/Card';
 
-const TEMAS: TemaArte[] = ['personas', 'vencimientos', 'iperc', 'plan', 'capacitaciones', 'epp', 'eventos', 'comite', 'rrhh', 'expediente', 'cumplimiento', 'sst', 'inicio'];
+const TEMAS: TemaArte[] = ['personas', 'vencimientos', 'iperc', 'plan', 'capacitaciones', 'epp', 'eventos', 'comite', 'rrhh', 'expediente', 'cumplimiento', 'sst', 'inicio', 'plantillas', 'actividad', 'cuenta'];
 
 /** Ilustraciones y gráficos del sistema de diseño (referencia visual y prueba de claro/oscuro). */
 export default function Galeria() {

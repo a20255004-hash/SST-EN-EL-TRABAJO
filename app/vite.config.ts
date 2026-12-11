@@ -13,6 +13,8 @@ export default defineConfig({
   base: preview ? './' : '/',
   resolve: { alias: { '@': r('./src'), '@brand': r('../brand') } },
   server: { fs: { allow: ['..'] } },
+  // La vista previa se publica como archivos sueltos: un solo paquete evita cargas adicionales.
+  build: { rollupOptions: { output: { inlineDynamicImports: preview } } },
   plugins: [
     react(),
     tailwindcss(),

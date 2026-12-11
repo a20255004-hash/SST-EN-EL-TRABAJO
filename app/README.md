@@ -21,6 +21,10 @@ npm run preview    # sirve dist/ en http://localhost:4173
 - **SST:** IPERC con mapa de calor, plan anual + cronograma, capacitaciones con firma en pantalla, EPP, accidentes/incidentes/inspecciones, comité y actas.
 - **Índice de orden** (0–100), mapa de obligaciones y **Expediente de inspección** (imprimir como PDF o descargar ZIP con HTML, CSV y firmas).
 - **RR. HH. ligero:** calendario de CTS y gratificaciones según régimen (sin cálculo de montos).
+- **Sitio público:** portada con buscador «¿Qué te toca?», recorrido por módulos y preguntas frecuentes; `/precios` con planes (mensual/anual), comparativa y **calculadora de multas** (tabla oficial, solo referencia).
+- **Plantillas** (`/plantillas`): 11 formatos referenciales que se llenan con los datos de tu empresa; se imprimen o se copian.
+- **Actividad** (`/actividad`): bitácora con búsqueda, filtros y descarga CSV. **Mi empresa** (`/cuenta`): plan que corresponde, prueba, copia de seguridad y borrado.
+- **Buscador** global con Ctrl/⌘ + K.
 - Marca y sistema de diseño: `/marca`, `/componentes`, `/galeria` (ilustraciones y gráficos propios).
 - Modo claro/oscuro, navegación flotante, PWA instalable con modo sin conexión.
 - PDF = impresión del navegador (`window.print()` con estilos de impresión). PDF real en servidor queda para V2.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Button } from './Button';
 import { Input } from './Field';
 import { IconClose, IconTrash } from './icons';
@@ -8,6 +8,7 @@ type DialogProps = { open: boolean; onClose: () => void; title: string; children
 /** Diálogo nativo <dialog>: foco atrapado, Esc cierra y devuelve el foco a quien lo abrió. */
 export function Dialog({ open, onClose, title, children, footer }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const tid = useId();
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -17,14 +18,14 @@ export function Dialog({ open, onClose, title, children, footer }: DialogProps) 
   return (
     <dialog
       ref={ref}
-      aria-labelledby="dlg-title"
+      aria-labelledby={tid}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-0 text-ink shadow-lg backdrop:bg-ink/50 backdrop:backdrop-blur-sm"
     >
       <div className="grid gap-4 p-6">
         <div className="flex items-start justify-between gap-4">
-          <h2 id="dlg-title" className="text-s2">{title}</h2>
+          <h2 id={tid} className="text-s2">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Cerrar" className="hit grid place-items-center rounded-pill text-muted hover:bg-surface-2"><IconClose /></button>
         </div>
         <div>{children}</div>

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { C, Casco, Check, Destello, Escudo, Obrero, PIELES } from './piezas';
 
-export type TemaArte = 'personas' | 'vencimientos' | 'iperc' | 'plan' | 'capacitaciones' | 'epp' | 'eventos' | 'comite' | 'rrhh' | 'expediente' | 'cumplimiento' | 'sst' | 'inicio';
+export type TemaArte = 'personas' | 'vencimientos' | 'iperc' | 'plan' | 'capacitaciones' | 'epp' | 'eventos' | 'comite' | 'rrhh' | 'expediente' | 'cumplimiento' | 'sst' | 'inicio' | 'plantillas' | 'actividad' | 'cuenta';
 
 /** Fondo común: una mancha suave con un destello. */
 function Base({ children }: { children: ReactNode }) {
@@ -111,6 +111,44 @@ const ESCENAS: Record<TemaArte, () => ReactNode> = {
         <Lineas x={12} y={38} n={4} w={64} gap={12} />
       </Hoja>
       <g transform="translate(142 92)">{[0, 1, 2].map((i) => <ellipse key={i} cx="0" cy={-i * 9} rx="22" ry="8" fill={i === 2 ? C.sun : C.cascoBorde} stroke="#B07A12" strokeWidth="1.5" />)}<text y="-14" textAnchor="middle" fontFamily="var(--ss-font-display)" fontWeight="800" fontSize="12" fill="#7A4E00">S/</text></g>
+    </>
+  ),
+  plantillas: () => (
+    <>
+      <Hoja x={32} y={40} w={70} h={86} rot={-8}><rect width="70" height="16" rx="6" fill={C.accentSoft} /><Lineas x={10} y={28} n={4} w={50} gap={11} /></Hoja>
+      <Hoja x={64} y={26} w={74} h={92} rot={3}>
+        <rect width="74" height="18" rx="6" fill={C.brand} /><rect y="10" width="74" height="8" fill={C.brand} />
+        <rect x="10" y="6" width="34" height="5" rx="2.5" fill="#fff" opacity=".9" />
+        <Lineas x={10} y={30} n={5} w={54} gap={11} />
+        <rect x="10" y="80" width="30" height="2.5" rx="1.25" fill={C.ink} opacity=".5" />
+      </Hoja>
+      <g transform="translate(128 96) rotate(38)"><rect x="-5" y="-34" width="10" height="46" rx="3" fill={C.sun} stroke="#B07A12" strokeWidth="1.5" /><path d="M-5 12 L0 24 L5 12Z" fill="#F3D9B1" stroke="#B07A12" strokeWidth="1.5" /><rect x="-5" y="-34" width="10" height="9" rx="3" fill={C.accent} /></g>
+      <g transform="translate(152 56)"><circle r="14" fill={C.okSoft} stroke={C.ok} strokeWidth="2" /><Check x={0} y={0} s={0.9} color={C.ok} /></g>
+    </>
+  ),
+  actividad: () => (
+    <>
+      <rect x="60" y="24" width="4" height="100" rx="2" fill={C.line} />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(0 ${32 + i * 28})`}>
+          <circle cx="62" cy="0" r="8" fill={[C.brand, C.sun, C.accent, C.ok][i]} stroke={C.surface} strokeWidth="3" />
+          <rect x="82" y="-13" width={96 - i * 6} height="26" rx="8" fill={C.surface} stroke={C.line} strokeWidth="1.5" />
+          <rect x="92" y="-6" width={44 - i * 4} height="4.5" rx="2.25" fill={C.ink} opacity=".7" />
+          <rect x="92" y="3" width={64 - i * 6} height="4" rx="2" fill={C.line} />
+        </g>
+      ))}
+    </>
+  ),
+  cuenta: () => (
+    <>
+      <g transform="translate(30 34)">
+        <rect width="104" height="84" rx="12" fill={C.surface} stroke={C.line} strokeWidth="1.5" />
+        <rect width="104" height="26" rx="12" fill={C.brand} /><rect y="14" width="104" height="12" fill={C.brand} />
+        <text x="14" y="18" fontFamily="var(--ss-font-display)" fontWeight="800" fontSize="12" fill="#fff">Plan Crece</text>
+        <text x="14" y="52" fontFamily="var(--ss-font-display)" fontWeight="800" fontSize="22" fill={C.ink}>S/ 149</text>
+        <rect x="14" y="62" width="76" height="8" rx="4" fill={C.surface2} /><rect x="14" y="62" width="46" height="8" rx="4" fill={C.sun} />
+      </g>
+      <g transform="translate(144 96)"><circle r="20" fill={C.brand} /><path d="M0 -10 L-9 -6 V0 C-9 6 -5 10 0 12 C5 10 9 6 9 0 V-6Z" fill="#fff" /></g>
     </>
   ),
   expediente: () => (

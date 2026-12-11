@@ -11,6 +11,8 @@ export type Empresa = {
   regimen: Regimen;
   trabajadores: number;
   contacto?: string;
+  /** aaaa-mm-dd: cuándo se creó la empresa en la plataforma (inicio de la prueba). */
+  creadaEn?: string;
 };
 
 export type Trabajador = {

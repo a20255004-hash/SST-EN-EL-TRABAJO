@@ -20,6 +20,7 @@ import { useDatos } from '@/data/store';
 import { addDays, daysUntil, describeDays, formatDate, todayISO } from '@/lib/format';
 import { obligacionesDe } from '@/lib/rrhh';
 import { enlaceWhatsApp } from '@/lib/validators';
+import { CATEGORIAS_ACTIVIDAD, movimientos } from '@/lib/actividad';
 
 const delay = (i: number) => ({ '--i': i } as React.CSSProperties);
 const ATAJOS: { to: string; titulo: string; tema: TemaArte }[] = [
@@ -29,6 +30,8 @@ const ATAJOS: { to: string; titulo: string; tema: TemaArte }[] = [
   { to: '/sst/comite', titulo: 'Comité y actas', tema: 'comite' },
   { to: '/rrhh', titulo: 'CTS y gratificaciones', tema: 'rrhh' },
   { to: '/cumplimiento/expediente', titulo: 'Expediente de inspección', tema: 'expediente' },
+  { to: '/plantillas', titulo: 'Plantillas', tema: 'plantillas' },
+  { to: '/actividad', titulo: 'Actividad', tema: 'actividad' },
 ];
 
 export default function Inicio() {
@@ -44,6 +47,7 @@ export default function Inicio() {
   const anio = Number(hoy.slice(0, 4));
   const caps = Math.min(4, estado.capacitaciones.filter((c) => c.fecha.startsWith(String(anio))).length);
   const regimen = REGIMENES.find((x) => x.id === empresa?.regimen)?.nombre ?? '';
+  const reciente = useMemo(() => movimientos(estado).slice(0, 5), [estado]);
   const proximaRrhh = obligacionesDe(empresa?.regimen ?? 'general', anio).find((o) => o.aplica && !estado.rrhh.some((h) => h.clave === o.clave) && o.fecha >= hoy);
 
   const barras = useMemo(() => {
@@ -181,11 +185,26 @@ export default function Inicio() {
               : <><p className="mt-2 text-sm">{empresa?.regimen === 'micro' ? 'Como microempresa REMYPE no te corresponden CTS ni gratificaciones.' : 'No hay fechas pendientes este año.'}</p><Link to="/rrhh" className="mt-3 inline-flex font-semibold text-brand underline underline-offset-2">Ver calendario</Link></>}
           </Card>
 
+          <Card className="enter lg:col-span-6" style={delay(8)} aria-labelledby="h-act">
+            <div className="flex items-start justify-between gap-3"><h2 id="h-act" className="text-s2">Actividad reciente</h2><Link to="/actividad" className="hit inline-flex shrink-0 items-center rounded-pill px-3 font-semibold text-brand hover:bg-brand-soft">Ver todo</Link></div>
+            {reciente.length === 0 ? <p className="mt-2 text-muted">Aún no hay movimientos.</p> : (
+              <ul className="m-0 mt-3 grid list-none gap-2 p-0">
+                {reciente.map((m) => (
+                  <li key={m.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-surface-2 px-3.5 py-2.5 text-sm">
+                    <time dateTime={m.cuando} className="tnum font-semibold text-muted">{m.dia === hoy ? 'Hoy' : formatDate(m.dia)} · {m.hora}</time>
+                    <span className="font-semibold">{m.accion}</span>
+                    <span className="text-muted">{CATEGORIAS_ACTIVIDAD[m.categoria]}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+
           <section aria-labelledby="h-ir" className="lg:col-span-6">
             <h2 id="h-ir" className="mb-3 text-s2">Ir a</h2>
-            <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3 lg:grid-cols-6">
+            <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3 lg:grid-cols-4">
               {ATAJOS.map((a, i) => (
-                <li key={a.to} className="enter" style={delay(8 + i)}>
+                <li key={a.to} className="enter" style={delay(9 + i)}>
                   <Link to={a.to} className="group grid h-full justify-items-center gap-1 rounded-xl border border-line bg-surface p-3 text-center shadow-sm transition-[transform,box-shadow] duration-[var(--ss-dur-base)] hover:-translate-y-1 hover:shadow-lg">
                     <Spot tema={a.tema} className="w-full max-w-36 transition-transform duration-[var(--ss-dur-slow)] group-hover:scale-105" />
                     <span className="text-sm font-semibold">{a.titulo}</span>

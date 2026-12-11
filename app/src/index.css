@@ -59,6 +59,10 @@ html[data-theme='dark'] .iso-brim { fill: #dda828; }
   html, body { background: #fff !important; color: #000 !important; }
   body { background-image: none !important; font-size: 11pt; }
   .enter { animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .hoja { border: none !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; background: #fff !important; color: #000 !important; }
+  .hoja * { color: #000 !important; }
+  .hoja mark { background: none !important; }
   main { padding: 0 !important; max-width: none !important; }
   * { box-shadow: none !important; }
 }
@@ -69,3 +73,33 @@ html[data-theme='dark'] .iso-brim { fill: #dda828; }
 .art-flota-2 { animation-delay: -2s; }
 .art-flota-3 { animation-delay: -4s; }
 @media (prefers-reduced-motion: reduce) { .art-flota { animation: none; } }
+
+/* Aparición al desplazarse: las secciones entran cuando llegan a la pantalla (sin JS o con movimiento reducido, ya visibles). */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity var(--ss-dur-slow) var(--ss-ease-out), transform var(--ss-dur-slow) var(--ss-ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* Hoja de papel (vista previa de plantillas): siempre clara, como se imprimiría. */
+.hoja { background: #ffffff; color: #10231F; }
+.hoja table { border-collapse: collapse; }
+.hoja th, .hoja td { border: 1px solid #b9c4c0; padding: .4rem .55rem; text-align: left; vertical-align: top; }
+.hoja th { background: #eef3f2; font-weight: 700; }
+.hoja td { height: 2rem; }
+.hoja mark { background: #fff2c2; color: #5a3b00; border-radius: 3px; padding: 0 .15em; }
+
+/* Tarjeta de vidrio sobre fondos con color. */
+.vidrio { background: color-mix(in srgb, var(--ss-surface) 72%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border: 1px solid color-mix(in srgb, var(--ss-line) 70%, transparent); }
+
+/* Brillo que recorre un borde (detalle de la tarjeta destacada de precios). */
+@keyframes borde-gira { to { --giro: 360deg; } }
+@property --giro { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.borde-vivo { border: 2px solid transparent; background: linear-gradient(var(--ss-surface), var(--ss-surface)) padding-box, conic-gradient(from var(--giro), var(--ss-brand), var(--ss-sun), var(--ss-accent), var(--ss-brand)) border-box; animation: borde-gira 8s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .borde-vivo { animation: none; } }
+
+/* Chips de vidrio que flotan sobre la escena del héroe. */
+.float-a { animation: art-flota 6s ease-in-out infinite; }
+.float-b { animation: art-flota 7.5s ease-in-out -2s infinite; }
+@media (prefers-reduced-motion: reduce) { .float-a, .float-b { animation: none; } }
+
+/* Al imprimir una plantilla no sale el aviso general de la app (la hoja ya es el documento). */
+@media print { body:has(.hoja) main > p[role='note'] { display: none !important; } }

@@ -7,9 +7,9 @@ function Tarjeta({ p, ciclo, recomendado, i }: { p: Plan; ciclo: Ciclo; recomend
   const mes = ciclo === 'mensual' ? p.mensual : p.anual / 12;
   const rango = p.hasta === Infinity ? `${p.desde} trabajadores o más` : `${p.desde} a ${p.hasta} trabajadores`;
   return (
-    <article className={`enter relative flex h-full flex-col gap-4 rounded-xl p-6 shadow-md ${p.destacado ? 'borde-vivo shadow-lg' : 'border border-line bg-surface'}`} style={{ '--i': i } as React.CSSProperties} aria-labelledby={`plan-${p.id}`}>
+    <article className={`relative flex h-full flex-col gap-4 rounded-xl bg-surface p-6 ${p.destacado ? 'border-2 border-brand' : 'border border-line'}`} style={{ '--i': i } as React.CSSProperties} aria-labelledby={`plan-${p.id}`}>
       <div className="flex min-h-7 flex-wrap items-center gap-2">
-        {p.destacado && <span className="rounded-pill bg-sun px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider text-[#3d2a00]">Incluye Comité de SST</span>}
+        {p.destacado && <span className="rounded-md bg-sun px-2.5 py-0.5 text-xs font-extrabold text-[#3d2a00]">Incluye Comité de SST</span>}
         {recomendado && <span className="rounded-pill bg-brand px-3 py-0.5 text-xs font-bold text-on-brand">Te corresponde</span>}
       </div>
       <div>

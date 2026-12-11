@@ -19,13 +19,13 @@ const SECCIONES: Record<'inicio' | 'precios', { id: string; label: string }[]> =
   precios: [{ id: 'planes', label: 'Planes' }, { id: 'multas', label: 'Multas' }, { id: 'comparar', label: 'Comparar' }, { id: 'preguntas', label: 'Preguntas' }],
 };
 
-/** Cabecera del sitio público: vidrio fijo arriba, navegación por secciones y un único llamado a la acción. */
+/** Cabecera del sitio público: fija arriba, navegación por secciones y un único llamado a la acción. */
 export function SitioHeader({ pagina }: { pagina: 'inicio' | 'precios' }) {
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-surface/75 backdrop-blur-xl">
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-canvas">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-4 sm:px-6">
         <Link to="/" className="hit flex shrink-0 items-center gap-2 rounded-pill pr-1 font-display sm:gap-2.5 sm:pr-3 text-s1 font-bold">
-          <Isotipo size={34} className="shrink-0" /><span className="whitespace-nowrap">{brand.name}</span>
+          <Isotipo size={42} className="h-auto w-9 shrink-0 sm:w-[42px]" /><span className="whitespace-nowrap">{brand.name}</span>
         </Link>
         <nav aria-label="Secciones" className="hidden items-center gap-1 lg:flex">
           {pagina === 'precios' && <Link to="/" className="hit inline-flex items-center rounded-pill px-3 text-sm font-semibold hover:bg-surface-2">Inicio</Link>}

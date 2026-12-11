@@ -31,10 +31,12 @@ export function AppShell() {
   if (sitio) {
     return (
       <ToastProvider>
+        <div className="sitio">
         <a href="#principal" className="skip-link">Saltar al contenido</a>
         <SitioHeader pagina={pathname === '/precios' ? 'precios' : 'inicio'} />
         <main id="principal" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12"><Suspense fallback={<LoadingList rows={4} />}><Outlet /></Suspense></main>
         <SitioFooter />
+        </div>
         <UpdatePrompt />
       </ToastProvider>
     );
@@ -45,7 +47,7 @@ export function AppShell() {
       <a href="#principal" className="skip-link">Saltar al contenido</a>
       <header className="no-print mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 pt-5 sm:px-6">
         <Link to="/" className="hit flex items-center gap-2.5 rounded-pill pr-3 font-display text-s1 font-bold">
-          <Isotipo size={36} />
+          <Isotipo size={44} />
           <span>{brand.name}</span>
         </Link>
         <div className="flex items-center gap-2">

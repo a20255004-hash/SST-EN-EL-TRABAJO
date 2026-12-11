@@ -75,7 +75,7 @@ export function CalculadoraMultas({ trabajadoresIniciales = 12, tamanoInicial = 
 
       <div className="grid content-start gap-4">
         <div className="bg-amanecer on-amanecer relative overflow-hidden rounded-xl p-6 shadow-lg" aria-live="polite">
-          <p className="text-sm font-bold uppercase tracking-widest opacity-90">Una infracción {GRAVEDADES.find((g) => g.id === gravedad)!.nombre.toLowerCase()}</p>
+          <p className="text-sm font-bold opacity-90">Una infracción {GRAVEDADES.find((g) => g.id === gravedad)!.nombre.toLowerCase()}</p>
           <p className="tnum mt-1 font-display text-s5 font-extrabold leading-none">{formatSoles(soles)}</p>
           <p className="mt-2 opacity-95"><span className="tnum font-bold">{m.uit.toFixed(m.uit < 0.1 ? 3 : 2)} UIT</span> × S/ {UIT.toLocaleString('en-US')} · tramo de {m.etiquetaTramo} {aplicado === 'micro' && n < 10 ? (n === 1 ? 'trabajador' : 'trabajadores') : 'trabajadores'}</p>
           <p className="mt-4 rounded-lg bg-[#ffffff1f] px-3 py-2 text-sm font-medium">

@@ -44,7 +44,7 @@ export function ComparaPlanes({ recomendado }: { recomendado?: string }) {
         </thead>
         {FILAS.map((g) => (
           <tbody key={g.grupo}>
-            <tr><th colSpan={4} scope="colgroup" className="bg-brand-soft px-4 py-2 text-sm font-bold uppercase tracking-widest text-brand">{g.grupo}</th></tr>
+            <tr><th colSpan={4} scope="colgroup" className="bg-brand-soft px-4 py-2 text-sm font-bold text-brand">{g.grupo}</th></tr>
             {g.filas.map((f) => (
               <tr key={f.fila} className="border-t border-line">
                 <th scope="row" className="px-4 py-3 font-medium">{f.fila}</th>

@@ -36,12 +36,12 @@
   --ss-ease-out: cubic-bezier(.2, .8, .2, 1);
   --ss-ease-in-out: cubic-bezier(.65, 0, .35, 1);
   --ss-ease-spring: linear(0, 0.18 6%, 0.52 14%, 0.86 24%, 1.04 34%, 1.07 42%, 1.03 54%, 0.995 68%, 1);
-  --ss-canvas: #FAF7F0;
+  --ss-canvas: #F4F5F2;
   --ss-surface: #FFFFFF;
-  --ss-surface-2: #F0EADC;
+  --ss-surface-2: #E9ECE6;
   --ss-ink: #10231F;
   --ss-muted: #44554F;
-  --ss-line: #E2D9C7;
+  --ss-line: #D5DAD2;
   --ss-line-strong: #738680;
   --ss-brand: #0A6E78;
   --ss-brand-strong: #064F57;
@@ -61,8 +61,8 @@
   --ss-focus: #1558B0;
   --ss-sun: #F5B82E;
   --ss-sun-soft: #FFF1CC;
-  --ss-gradient-amanecer: linear-gradient(135deg, #053F46 0%, #0A6E78 55%, #187F84 100%);
-  --ss-gradient-calidez: radial-gradient(60% 70% at 15% 0%, #FFE4D1 0%, rgb(255 228 209 / 0) 70%), radial-gradient(55% 65% at 95% 8%, #D3EEEF 0%, rgb(211 238 239 / 0) 72%);
+  --ss-gradient-amanecer: linear-gradient(#064F57, #064F57);
+  --ss-gradient-calidez: none;
   --ss-gradient-brillo: linear-gradient(180deg, rgb(255 255 255 / .85) 0%, rgb(255 255 255 / 0) 100%);
   --ss-shadow-sm: 0 1px 1px rgb(16 35 31 / .04), 0 2px 4px rgb(16 35 31 / .04);
   --ss-shadow-md: 0 1px 1px rgb(16 35 31 / .04), 0 4px 8px rgb(16 35 31 / .05), 0 12px 24px rgb(16 35 31 / .06);
@@ -98,8 +98,8 @@
     --ss-focus: #8DB8FF;
     --ss-sun: #F7C548;
     --ss-sun-soft: #3A2F12;
-    --ss-gradient-amanecer: linear-gradient(135deg, #06282C 0%, #0B3F45 55%, #14575C 100%);
-    --ss-gradient-calidez: radial-gradient(60% 70% at 15% 0%, #3A2113 0%, rgb(58 33 19 / 0) 70%), radial-gradient(55% 65% at 95% 8%, #123A40 0%, rgb(18 58 64 / 0) 72%);
+    --ss-gradient-amanecer: linear-gradient(#0B3F45, #0B3F45);
+    --ss-gradient-calidez: none;
     --ss-gradient-brillo: linear-gradient(180deg, rgb(255 255 255 / .08) 0%, rgb(255 255 255 / 0) 100%);
     --ss-shadow-sm: 0 1px 1px rgb(0 0 0 / .25), 0 2px 4px rgb(0 0 0 / .2);
     --ss-shadow-md: 0 1px 1px rgb(0 0 0 / .25), 0 4px 8px rgb(0 0 0 / .25), 0 12px 24px rgb(0 0 0 / .3);
@@ -135,8 +135,8 @@
   --ss-focus: #8DB8FF;
   --ss-sun: #F7C548;
   --ss-sun-soft: #3A2F12;
-  --ss-gradient-amanecer: linear-gradient(135deg, #06282C 0%, #0B3F45 55%, #14575C 100%);
-  --ss-gradient-calidez: radial-gradient(60% 70% at 15% 0%, #3A2113 0%, rgb(58 33 19 / 0) 70%), radial-gradient(55% 65% at 95% 8%, #123A40 0%, rgb(18 58 64 / 0) 72%);
+  --ss-gradient-amanecer: linear-gradient(#0B3F45, #0B3F45);
+  --ss-gradient-calidez: none;
   --ss-gradient-brillo: linear-gradient(180deg, rgb(255 255 255 / .08) 0%, rgb(255 255 255 / 0) 100%);
   --ss-shadow-sm: 0 1px 1px rgb(0 0 0 / .25), 0 2px 4px rgb(0 0 0 / .2);
   --ss-shadow-md: 0 1px 1px rgb(0 0 0 / .25), 0 4px 8px rgb(0 0 0 / .25), 0 12px 24px rgb(0 0 0 / .3);

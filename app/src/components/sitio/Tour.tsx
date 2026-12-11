@@ -84,12 +84,12 @@ export function Tour() {
             className={`hit rounded-pill border-2 px-5 font-semibold transition-[background,color,border-color] ${k === i ? 'border-brand bg-brand text-on-brand shadow-md' : 'border-line-strong bg-surface hover:border-brand'}`}>{x.titulo}</button>
         ))}
       </div>
-      <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} tabIndex={0} className="grid items-center gap-6 rounded-xl border border-line bg-surface p-5 shadow-lg sm:p-8 lg:grid-cols-2">
+      <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} tabIndex={0} className="grid items-center gap-6 rounded-xl border border-line bg-surface p-5 sm:p-8 lg:grid-cols-2">
         <div className="grid content-center gap-3">
           <h3 className="text-s3">{t.lema}</h3>
           <p className="text-muted">{t.texto}</p>
         </div>
-        <div key={t.id} aria-hidden className="enter rounded-xl bg-[linear-gradient(160deg,var(--ss-brand-soft),var(--ss-sun-soft))] p-4 shadow-inner sm:p-5">
+        <div key={t.id} aria-hidden className="rounded-lg bg-brand-soft p-4 sm:p-5">
           <div className="rounded-lg bg-surface p-4 shadow-md"><t.Mock /></div>
         </div>
       </div>

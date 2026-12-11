@@ -6,7 +6,7 @@ import { Faq } from '@/components/sitio/Faq';
 import { PlanCards } from '@/components/sitio/PlanCards';
 import { Reveal } from '@/components/sitio/Reveal';
 import { Segmented } from '@/components/ui/Segmented';
-import { IconArrowRight, IconCheck, IconInfo, IconLock } from '@/components/ui/icons';
+import { IconArrowRight } from '@/components/ui/icons';
 import { totalTrabajadores } from '@/data/comite';
 import { ADICIONAL_POR_TRABAJADOR, DIAS_DE_PRUEBA, INCLUIDOS_EMPRESA, PLANES, ahorroAnual, planPara, precioMensual, type Ciclo } from '@/data/planes';
 import { useDatos } from '@/data/store';
@@ -35,14 +35,13 @@ export default function Precios() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-20 sm:gap-24">
       <section id="planes" aria-labelledby="h-precios" className="grid scroll-mt-24 gap-8">
-        <div className="enter grid max-w-3xl gap-3">
-          <p className="text-sm font-bold uppercase tracking-widest text-brand">Precios</p>
+        <div className="grid max-w-3xl gap-3">
           <h1 id="h-precios" className="text-s5">Precios claros, según el tamaño de tu equipo</h1>
           <p className="text-s1 text-muted">Pagas por la cantidad de trabajadores que registras, no por cada módulo. Pruébalo {DIAS_DE_PRUEBA} días sin tarjeta.</p>
         </div>
 
-        <div className="enter grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end" style={{ '--i': 1 } as React.CSSProperties}>
-          <div className="vidrio grid gap-4 rounded-xl p-5 shadow-md sm:grid-cols-[auto_1fr] sm:items-center sm:gap-6 sm:p-6">
+        <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="grid gap-4 rounded-xl border border-line bg-surface p-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-6 sm:p-6">
             <div className="grid gap-1.5">
               <label htmlFor={id} className="font-semibold">¿Cuántas personas trabajan contigo?</label>
               <input id={id} inputMode="numeric" value={valor} onChange={(e) => setValor(e.target.value.replace(/\D/g, '').slice(0, 4))} className="hit tnum w-40 rounded-md border-2 border-line-strong bg-surface px-4 py-2.5 font-display text-s3 font-extrabold hover:border-brand" />
@@ -59,18 +58,16 @@ export default function Precios() {
 
         <PlanCards ciclo={ciclo} recomendado={plan.id} />
 
-        <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
-          {[[IconCheck, 'Sin tarjeta para probar', `${DIAS_DE_PRUEBA} días con todo incluido.`], [IconLock, 'Tus registros siempre son tuyos', 'Podrás verlos y descargarlos aunque dejes de pagar.'], [IconInfo, 'Precios referenciales', 'El cobro en línea llegará más adelante; hoy nada se cobra.']].map(([Icon, t, x]) => {
-            const I = Icon as typeof IconCheck;
-            return <li key={t as string} className="flex items-start gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm"><I width={22} height={22} className="mt-0.5 shrink-0 text-brand" /><div><p className="font-bold">{t as string}</p><p className="text-sm text-muted">{x as string}</p></div></li>;
-          })}
+        <ul className="m-0 grid list-none gap-x-8 gap-y-0 border-t border-line p-0 sm:grid-cols-3">
+          {[['Sin tarjeta para probar', `${DIAS_DE_PRUEBA} días con todo incluido.`], ['Tus registros siempre son tuyos', 'Podrás verlos y descargarlos aunque dejes de pagar.'], ['Precios referenciales', 'El cobro en línea llegará más adelante; hoy nada se cobra.']].map(([t, x]) => (
+            <li key={t} className="border-b border-line py-4 sm:border-b-0 sm:pt-4"><p className="font-bold">{t}</p><p className="text-sm text-muted">{x}</p></li>
+          ))}
         </ul>
         <p className="text-sm text-muted">Ahorro con el pago anual: {PLANES.map((p) => `${p.nombre} ${formatSoles(ahorroAnual(p))}`).join(' · ')}.</p>
       </section>
 
       <Reveal as="section" className="grid grid-cols-[minmax(0,1fr)] scroll-mt-24 gap-8">
         <div id="multas" className="grid max-w-3xl scroll-mt-24 gap-2">
-          <p className="text-sm font-bold uppercase tracking-widest text-brand">Calculadora de multas</p>
           <h2 className="text-s4">¿Cuánto podría costar un incumplimiento?</h2>
           <p className="text-muted">Con la tabla oficial del art. 48.1 del Reglamento de la Ley General de Inspección del Trabajo. Compara qué cambia según tu tamaño, la gravedad y a cuántas personas afecta.</p>
         </div>
@@ -78,19 +75,19 @@ export default function Precios() {
       </Reveal>
 
       <Reveal as="section" className="grid grid-cols-[minmax(0,1fr)] scroll-mt-24 gap-6">
-        <div id="comparar" className="grid max-w-3xl scroll-mt-24 gap-2"><p className="text-sm font-bold uppercase tracking-widest text-brand">Comparar</p><h2 className="text-s4">Qué incluye cada plan</h2></div>
+        <div id="comparar" className="grid max-w-3xl scroll-mt-24 gap-2"><h2 className="text-s4">Qué incluye cada plan</h2></div>
         <ComparaPlanes recomendado={plan.id} />
       </Reveal>
 
       <section id="preguntas" aria-labelledby="h-faq-p" className="grid scroll-mt-24 gap-8 lg:grid-cols-[1fr_1.6fr]">
-        <Reveal className="grid content-start gap-2"><p className="text-sm font-bold uppercase tracking-widest text-brand">Preguntas frecuentes</p><h2 id="h-faq-p" className="text-s4">Sobre precios y planes</h2></Reveal>
+        <Reveal className="grid content-start gap-2"><h2 id="h-faq-p" className="text-s4">Sobre precios y planes</h2></Reveal>
         <Reveal i={1}><Faq items={PREGUNTAS} /></Reveal>
       </section>
 
-      <Reveal as="section" className="bg-amanecer on-amanecer relative overflow-hidden rounded-xl p-8 text-center shadow-lg sm:p-14">
+      <Reveal as="section" className="bg-amanecer on-amanecer relative overflow-hidden rounded-xl p-8 sm:p-12">
         <h2 className="text-s4">Pruébalo {DIAS_DE_PRUEBA} días, sin tarjeta</h2>
-        <p className="mx-auto mt-2 max-w-prose opacity-95">Crea tu empresa y empieza por lo que más te preocupa: los vencimientos.</p>
-        <div className="mt-6 flex justify-center"><Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-7 py-3 font-bold text-[#064F57] shadow-lg hover:-translate-y-0.5">Crear mi empresa<IconArrowRight /></Link></div>
+        <p className="mt-2 max-w-prose opacity-95">Crea tu empresa y empieza por lo que más te preocupa: los vencimientos.</p>
+        <div className="mt-6 flex"><Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-7 py-3 font-bold text-[#064F57] hover:bg-[#eef3f2]">Crear mi empresa<IconArrowRight /></Link></div>
       </Reveal>
     </div>
   );

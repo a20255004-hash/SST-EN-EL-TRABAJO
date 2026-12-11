@@ -53,23 +53,20 @@ export function Finder() {
       </div>
 
       <div className="grid min-w-0 gap-4">
-        <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2" aria-live="polite" aria-label={`Lo que te toca con ${n} trabajadores`}>
+        <ul className="m-0 grid list-none gap-x-8 gap-y-7 p-0 sm:grid-cols-2" aria-live="polite" aria-label={`Lo que te toca con ${n} trabajadores`}>
           {tiles.map((t) => (
-            <li key={t.titulo} className={`rounded-xl border border-line bg-surface p-5 shadow-md ${t.ancho ?? ''}`}>
-              <div className="flex items-start gap-3">
-                <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-lg bg-brand-soft text-brand"><t.Icon width={24} height={24} /></span>
-                <div className="min-w-0">
-                  <h3 className="text-s1">{t.titulo}</h3>
-                  <p className="mt-1 text-muted">{t.texto}</p>
-                  {t.nota && <p className="mt-2 text-xs font-medium text-muted">{t.nota}</p>}
-                </div>
+            <li key={t.titulo} className={`border-t-2 border-ink pt-3 ${t.ancho ?? ''}`}>
+              <div className="min-w-0">
+                <h3 className="text-s1">{t.titulo}</h3>
+                <p className="mt-1 text-muted">{t.texto}</p>
+                {t.nota && <p className="mt-2 text-xs font-medium text-muted">{t.nota}</p>}
               </div>
             </li>
           ))}
         </ul>
         <div className="bg-amanecer on-amanecer relative isolate grid gap-4 overflow-hidden rounded-xl p-5 shadow-lg sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-6">
           <div>
-            <p className="text-sm font-bold uppercase tracking-widest opacity-90">Plan que te corresponde</p>
+            <p className="text-sm font-bold opacity-90">Plan que te corresponde</p>
             <p className="font-display text-s3 font-extrabold">{plan.nombre} · {formatSoles(precioMensual(n))} al mes</p>
             <p className="mt-1 opacity-95">Precio sin IGV. Probar {DIAS_DE_PRUEBA} días no necesita tarjeta.</p>
             <p className="mt-2 text-sm opacity-95">Referencia: la tabla oficial de multas señala {formatSoles(multa.soles)} para una infracción grave que afecte a {multa.afectados} {multa.afectados === 1 ? 'trabajador' : 'trabajadores'} en tu tamaño de empresa. La califica la autoridad; no es una predicción.</p>

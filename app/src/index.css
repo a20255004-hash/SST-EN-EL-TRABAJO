@@ -39,10 +39,12 @@
 .on-amanecer { color: var(--ss-on-amanecer); }
 
 /* Resplandor de "sol" en la esquina de las tarjetas héroe (decorativo; queda lejos del texto). */
-.bg-amanecer::after { content: ''; position: absolute; top: -30%; right: -18%; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--ss-sun) 42%, transparent), transparent); pointer-events: none; }
 
 /* Isotipo (casco con huella): colores de marca; el casco se mantiene amarillo en claro y oscuro. */
 .iso-tile { fill: var(--ss-brand); stroke: none; }
+.iso-line { stroke: #0A3D44; stroke-width: 2.6; stroke-linejoin: round; }
+html[data-theme='dark'] .iso-line { stroke: none; }
+@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .iso-line { stroke: none; } }
 .iso-dome { fill: var(--ss-sun); }
 .iso-ridge { fill: #ffe08a; }
 .iso-brim { fill: #e2a21b; }
@@ -75,7 +77,7 @@ html[data-theme='dark'] .iso-brim { fill: #dda828; }
 @media (prefers-reduced-motion: reduce) { .art-flota { animation: none; } }
 
 /* Aparición al desplazarse: las secciones entran cuando llegan a la pantalla (sin JS o con movimiento reducido, ya visibles). */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity var(--ss-dur-slow) var(--ss-ease-out), transform var(--ss-dur-slow) var(--ss-ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+.reveal { opacity: 1; transform: none; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
@@ -103,3 +105,13 @@ html[data-theme='dark'] .iso-brim { fill: #dda828; }
 
 /* Al imprimir una plantilla no sale el aviso general de la app (la hoja ya es el documento). */
 @media print { body:has(.hoja) main > p[role='note'] { display: none !important; } }
+
+/* Sitio público: superficies planas, esquinas más contenidas y sin efectos de vidrio ni sombras grandes.
+   (Las esquinas, sombras y vidrio de la app interna no cambian.) */
+.sitio { --ss-radius-md: .5rem; --ss-radius-lg: .5rem; --ss-radius-xl: .625rem; --ss-radius-pill: .5rem; }
+.sitio .size-8.rounded-pill, .sitio .size-10.rounded-pill { border-radius: 999px; }
+.sitio .shadow-sm, .sitio .shadow-md, .sitio .shadow-lg, .sitio .shadow-float { box-shadow: none; }
+.sitio .vidrio { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--ss-surface); border-color: var(--ss-line); }
+.sitio .uppercase { text-transform: none; }
+.sitio [class*='tracking-wid'] { letter-spacing: normal; }
+.foto { overflow: hidden; border-radius: .375rem; background: var(--ss-surface-2); }

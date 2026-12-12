@@ -143,7 +143,7 @@ function Acta({ r, onBack }: { r: Reunion; onBack: () => void }) {
         <Button variant="secondary" onClick={onBack}>Volver a la lista</Button>
         <Button icon={<IconFile />} onClick={() => window.print()}>Imprimir o guardar como PDF</Button>
       </div>
-      <article className="rounded-xl border border-line bg-[#ffffff] p-6 text-[#10231F] shadow-md sm:p-10" aria-label="Acta de reunión del comité">
+      <article className="rounded-xl border border-line bg-[#ffffff] p-6 text-[#1A1B18] shadow-md sm:p-10" aria-label="Acta de reunión del comité">
         <p className="text-sm font-semibold uppercase tracking-wide">{estado.empresa?.nombre}{estado.empresa ? ` · RUC ${estado.empresa.ruc}` : ''}</p>
         <h2 className="mt-2 text-s3">Acta de reunión {r.tipo === 'ordinaria' ? 'ordinaria' : 'extraordinaria'} del Comité de Seguridad y Salud en el Trabajo</h2>
         <p className="mt-2"><strong>Fecha:</strong> {formatDate(r.fecha)}{r.lugar ? ` · ${r.lugar}` : ''}</p>
@@ -152,12 +152,12 @@ function Acta({ r, onBack }: { r: Reunion; onBack: () => void }) {
         <h3 className="mt-5 text-s1">Acuerdos</h3><p className="whitespace-pre-line">{r.acuerdos}</p>
         <table className="mt-6 w-full border-collapse text-left text-sm">
           <caption className="sr-only">Asistentes y firmas</caption>
-          <thead><tr className="border-b-2 border-[#10231F]"><th scope="col" className="py-2 pr-3">Miembro</th><th scope="col" className="py-2 pr-3">Cargo</th><th scope="col" className="py-2">Firma</th></tr></thead>
+          <thead><tr className="border-b-2 border-[#1A1B18]"><th scope="col" className="py-2 pr-3">Miembro</th><th scope="col" className="py-2 pr-3">Cargo</th><th scope="col" className="py-2">Firma</th></tr></thead>
           <tbody>
             {r.asistentes.map((a) => {
               const m = estado.miembros.find((x) => x.id === a.miembroId);
               return (
-                <tr key={a.miembroId} className="border-b border-[#c9d3d0]">
+                <tr key={a.miembroId} className="border-b border-[#d6d3ca]">
                   <td className="py-2 pr-3">{m?.nombre ?? 'Miembro eliminado'}</td><td className="py-2 pr-3">{m ? ROL[m.rol] : '—'}</td>
                   <td className="py-2">{a.firma ? <img src={a.firma} alt={`Firma de ${m?.nombre ?? 'miembro'}`} className="h-10 w-40 object-contain object-left" /> : <span className="text-[#5b6b67]">Sin firmar</span>}</td>
                 </tr>

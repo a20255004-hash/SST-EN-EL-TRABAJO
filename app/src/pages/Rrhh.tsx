@@ -61,7 +61,7 @@ export default function Rrhh() {
           <h2 id="h-prox" className="mt-1 text-s3">{proxima.titulo}</h2>
           <p className="mt-1 text-s1 font-semibold">{formatDate(proxima.fecha)} · {(() => { const d = daysUntil(proxima.fecha, hoy); return d === 0 ? 'es hoy' : d === 1 ? 'falta 1 día' : `faltan ${d} días`; })()}</p>
           {proxima.diaNoLaborable && <p className="mt-2 max-w-prose text-sm">{proxima.diaNoLaborable}</p>}
-          <Button variant="secondary" className="mt-4 !border-[#ffffff] !bg-[#ffffff] !text-[#064F57]" onClick={() => { setMarcando(proxima); setFecha(hoy); setNota(''); }}>Marcar como cumplida</Button>
+          <Button variant="secondary" className="mt-4 !border-[#ffffff] !bg-[#ffffff] !text-[#1A1B18]" onClick={() => { setMarcando(proxima); setFecha(hoy); setNota(''); }}>Marcar como cumplida</Button>
         </Card>
       )}
 

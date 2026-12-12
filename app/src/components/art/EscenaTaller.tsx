@@ -10,7 +10,7 @@ export function EscenaTaller({ className = '' }: { className?: string }) {
       <defs>
         <radialGradient id="et-sol" cx=".5" cy=".5" r=".5"><stop offset="0" stopColor={C.sun} stopOpacity=".95" /><stop offset=".62" stopColor={C.sun} stopOpacity=".35" /><stop offset="1" stopColor={C.sun} stopOpacity="0" /></radialGradient>
         <linearGradient id="et-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.soft} /><stop offset="1" stopColor={C.sunSoft} /></linearGradient>
-        <linearGradient id="et-escudo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#12909A" /><stop offset="1" stopColor={C.strong} /></linearGradient>
+        <linearGradient id="et-escudo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#4B4C46" /><stop offset="1" stopColor={C.strong} /></linearGradient>
         <clipPath id="et-marco"><rect width="560" height="460" rx="40" /></clipPath>
       </defs>
       <g clipPath="url(#et-marco)">
@@ -28,7 +28,7 @@ export function EscenaTaller({ className = '' }: { className?: string }) {
           <rect x="248" y="150" width="26" height="100" fill={C.strong} /><rect x="244" y="144" width="34" height="12" rx="3" fill={C.brand} />
           <circle cx="262" cy="128" r="9" fill="#fff" opacity=".55" /><circle cx="276" cy="106" r="12" fill="#fff" opacity=".35" /><circle cx="296" cy="82" r="14" fill="#fff" opacity=".2" />
           {[0, 1, 2, 3].map((i) => <rect key={i} x={50 + i * 56} y="282" width="38" height="30" rx="4" fill={C.sunSoft} opacity={i === 1 ? 1 : .85} />)}
-          <rect x="118" y="332" width="64" height="68" rx="6" fill="#0a3f46" />
+          <rect x="118" y="332" width="64" height="68" rx="6" fill="#1F211B" />
           <rect x="126" y="340" width="48" height="60" rx="3" fill={C.brand} opacity=".8" />
           <path d="M30 258 H300" stroke="#fff" strokeOpacity=".18" strokeWidth="3" />
         </g>
@@ -37,8 +37,8 @@ export function EscenaTaller({ className = '' }: { className?: string }) {
         <path d="M0 412 H560" stroke={C.sun} strokeWidth="3" strokeDasharray="22 18" opacity=".8" />
         {/* escudo */}
         <g transform="translate(402 205)">
-          <ellipse cx="0" cy="70" rx="62" ry="10" fill="#0a3f46" opacity=".25" />
-          <Escudo x={0} y={0} s={1.55} relleno="url(#et-escudo)" borde="#06484f" />
+          <ellipse cx="0" cy="70" rx="62" ry="10" fill="#1F211B" opacity=".25" />
+          <Escudo x={0} y={0} s={1.55} relleno="url(#et-escudo)" borde="#121310" />
         </g>
         {/* trabajador */}
         <Obrero x={268} y={352} s={1.75} piel={PIELES[1]} />

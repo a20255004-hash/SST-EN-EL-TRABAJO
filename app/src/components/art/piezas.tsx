@@ -62,7 +62,7 @@ export function Destello({ x, y, s = 1, color = C.sun }: { x: number; y: number;
 export function Tarjeta({ x, y, w, h, r = 14, children, id }: { x: number; y: number; w: number; h: number; r?: number; children?: ReactNode; id: string }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <defs><filter id={`sombra-${id}`} x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#10231F" floodOpacity=".16" /></filter></defs>
+      <defs><filter id={`sombra-${id}`} x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#1A1B18" floodOpacity=".16" /></filter></defs>
       <rect width={w} height={h} rx={r} fill={C.surface} stroke={C.line} filter={`url(#sombra-${id})`} />
       {children}
     </g>

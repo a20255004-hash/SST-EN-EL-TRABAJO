@@ -142,7 +142,7 @@ out('logo/buen-pie-vertical-mono.svg', vertical({ mono: true, cSin: 'currentColo
 // El avatar lleva el casco directamente sobre el degradado «amanecer» (sin segunda caja).
 const avatar = (rx) =>
   svg(512, 512, 'Buen Pie',
-    `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#053F46"/><stop offset=".55" stop-color="#0A6E78"/><stop offset="1" stop-color="#187F84"/></linearGradient></defs>` +
+    `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F211B"/><stop offset="1" stop-color="#1F211B"/></linearGradient></defs>` +
     `<rect width="512" height="512" rx="${rx}" fill="url(#g)"/>` +
     iso({ c: LIGHT, tile: false, x: 256 - 32 * 6.4, y: 256 - 31.25 * 6.4, s: 6.4 }));
 out('logo/buen-pie-avatar.svg', avatar(112));

@@ -71,7 +71,7 @@ export function Finder() {
             <p className="mt-1 opacity-95">Precio sin IGV. Probar {DIAS_DE_PRUEBA} días no necesita tarjeta.</p>
             <p className="mt-2 text-sm opacity-95">Referencia: la tabla oficial de multas señala {formatSoles(multa.soles)} para una infracción grave que afecte a {multa.afectados} {multa.afectados === 1 ? 'trabajador' : 'trabajadores'} en tu tamaño de empresa. La califica la autoridad; no es una predicción.</p>
           </div>
-          <Link to="/bienvenida" className="hit inline-flex items-center justify-center gap-2 rounded-pill bg-[#ffffff] px-6 py-3 font-bold text-[#064F57] shadow-lg transition-transform hover:-translate-y-0.5">Crear mi empresa<IconArrowRight /></Link>
+          <Link to="/bienvenida" className="hit inline-flex items-center justify-center gap-2 rounded-pill bg-[#ffffff] px-6 py-3 font-bold text-[#1A1B18] shadow-lg transition-transform hover:-translate-y-0.5">Crear mi empresa<IconArrowRight /></Link>
         </div>
       </div>
     </div>

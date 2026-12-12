@@ -117,7 +117,7 @@ export default function Cuenta() {
             <div className="flex items-baseline justify-between text-sm font-semibold"><span>Trabajadores activos</span><span className="tnum">{activa}{limite ? ` de ${limite}` : ''}</span></div>
             <div className="h-3 overflow-hidden rounded-pill bg-[#ffffff33]" role="img" aria-label={limite ? `${activa} de ${limite} trabajadores del plan` : `${activa} trabajadores`}><div className="h-full rounded-pill bg-[#ffffff] transition-[width] duration-[var(--ss-dur-slow)]" style={{ width: `${limite ? Math.max(activa ? 4 : 0, uso) : 100}%` }} /></div>
           </div>
-          <Link to="/precios" className="hit mt-4 inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-5 font-bold text-[#064F57] shadow-lg hover:-translate-y-0.5">Ver planes y precios<IconArrowRight /></Link>
+          <Link to="/precios" className="hit mt-4 inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-5 font-bold text-[#1A1B18] shadow-lg hover:-translate-y-0.5">Ver planes y precios<IconArrowRight /></Link>
         </Card>
 
         <Card className="enter lg:col-span-2" style={{ '--i': 3 } as React.CSSProperties}>

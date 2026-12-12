@@ -30,8 +30,8 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        background_color: '#FBF8F3',
-        theme_color: '#0E5A5F',
+        background_color: '#F6F5F1',
+        theme_color: '#1F211B',
         icons: [
           { src: 'icons/pwa-icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/pwa-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },

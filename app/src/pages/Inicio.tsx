@@ -85,7 +85,7 @@ export default function Inicio() {
               <div key={t} className="rounded-lg border border-[#ffffff33] bg-[#ffffff1a] p-3 backdrop-blur"><p className="tnum font-display text-s3 font-extrabold leading-none">{n}</p><p className="mt-1 text-sm opacity-95">{t}</p></div>
             ))}
           </div>
-          <Link to="/cumplimiento" className="hit mt-1 inline-flex w-fit items-center gap-2 rounded-pill bg-[#ffffff] px-6 font-bold text-[#064F57] shadow-md hover:shadow-lg">Ver mi índice de orden<IconArrowRight width={18} height={18} /></Link>
+          <Link to="/cumplimiento" className="hit mt-1 inline-flex w-fit items-center gap-2 rounded-pill bg-[#ffffff] px-6 font-bold text-[#1A1B18] shadow-md hover:shadow-lg">Ver mi índice de orden<IconArrowRight width={18} height={18} /></Link>
         </div>
         <div className="relative z-10 mx-auto w-full max-w-[16rem]"><RadialScore value={idx.total} banda={idx.banda.nombre} sobreOscuro /></div>
       </section>

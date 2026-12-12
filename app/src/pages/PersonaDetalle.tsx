@@ -66,7 +66,7 @@ export default function PersonaDetalle() {
           <div className="flex flex-wrap gap-2">
             {conCel && (
               <a href={enlaceWhatsApp(t.celular, `Hola ${t.nombres.split(' ')[0]}, te escribimos de ${estado.empresa?.nombre ?? 'tu empresa'}.`)} target="_blank" rel="noopener"
-                className="hit inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-4 font-semibold text-[#064F57] shadow-md hover:shadow-lg"><IconWhatsapp />WhatsApp</a>
+                className="hit inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-4 font-semibold text-[#1A1B18] shadow-md hover:shadow-lg"><IconWhatsapp />WhatsApp</a>
             )}
             <button type="button" onClick={() => setEditando(true)} className="hit inline-flex items-center gap-2 rounded-pill border-2 border-[rgb(255_255_255/0.7)] px-4 font-semibold hover:bg-[#ffffff]/15"><IconEdit />Editar</button>
           </div>

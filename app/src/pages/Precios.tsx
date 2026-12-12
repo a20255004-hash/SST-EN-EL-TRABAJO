@@ -87,7 +87,7 @@ export default function Precios() {
       <Reveal as="section" className="bg-amanecer on-amanecer relative overflow-hidden rounded-xl p-8 sm:p-12">
         <h2 className="text-s4">Pruébalo {DIAS_DE_PRUEBA} días, sin tarjeta</h2>
         <p className="mt-2 max-w-prose opacity-95">Crea tu empresa y empieza por lo que más te preocupa: los vencimientos.</p>
-        <div className="mt-6 flex"><Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-7 py-3 font-bold text-[#064F57] hover:bg-[#eef3f2]">Crear mi empresa<IconArrowRight /></Link></div>
+        <div className="mt-6 flex"><Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-7 py-3 font-bold text-[#1A1B18] hover:bg-[#ecebe5]">Crear mi empresa<IconArrowRight /></Link></div>
       </Reveal>
     </div>
   );

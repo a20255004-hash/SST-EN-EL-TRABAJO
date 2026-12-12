@@ -5,7 +5,7 @@ import { Input } from './Field';
 /** Convierte un nombre escrito en una firma SVG (alternativa a dibujar, para quien no puede o no quiere usar el dedo). */
 export function firmaDesdeTexto(nombre: string): string {
   const t = nombre.replace(/[<>&]/g, '');
-  return `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 70"><text x="10" y="46" font-family="cursive, 'Segoe Script', 'Brush Script MT'" font-size="34" font-style="italic" fill="#10231F">${t}</text></svg>`)}`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 70"><text x="10" y="46" font-family="cursive, 'Segoe Script', 'Brush Script MT'" font-size="34" font-style="italic" fill="#1A1B18">${t}</text></svg>`)}`;
 }
 
 /**
@@ -26,7 +26,7 @@ export function FirmaPad({ onChange, nombre }: { onChange: (firma: string | null
     if (c.width === w && c.height === h) return;
     c.width = w; c.height = h;
     const ctx = c.getContext('2d');
-    if (ctx) { ctx.scale(ratio, ratio); ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#10231F'; }
+    if (ctx) { ctx.scale(ratio, ratio); ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1A1B18'; }
   };
 
   const punto = (e: React.PointerEvent<HTMLCanvasElement>) => {

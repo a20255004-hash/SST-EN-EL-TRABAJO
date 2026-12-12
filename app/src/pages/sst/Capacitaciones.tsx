@@ -95,7 +95,7 @@ function Constancia({ cap, onBack }: { cap: Capacitacion; onBack: () => void }) 
         <Button variant="secondary" onClick={onBack}>Volver a la lista</Button>
         <Button icon={<IconFile />} onClick={() => window.print()}>Imprimir o guardar como PDF</Button>
       </div>
-      <article className="rounded-xl border border-line bg-[#ffffff] p-6 text-[#10231F] shadow-md sm:p-10" aria-label="Constancia de capacitación">
+      <article className="rounded-xl border border-line bg-[#ffffff] p-6 text-[#1A1B18] shadow-md sm:p-10" aria-label="Constancia de capacitación">
         <p className="text-sm font-semibold uppercase tracking-wide">{estado.empresa?.nombre ?? "Mi empresa"}{estado.empresa ? ` · RUC ${estado.empresa.ruc}` : ""}</p>
         <h2 className="mt-2 text-s3">Constancia de capacitación en seguridad y salud en el trabajo</h2>
         <dl className="mt-4 grid gap-1 sm:grid-cols-2">
@@ -106,10 +106,10 @@ function Constancia({ cap, onBack }: { cap: Capacitacion; onBack: () => void }) 
         </dl>
         <table className="mt-5 w-full border-collapse text-left text-sm">
           <caption className="sr-only">Asistentes y firmas</caption>
-          <thead><tr className="border-b-2 border-[#10231F]"><th scope="col" className="py-2 pr-3">Asistente</th><th scope="col" className="py-2 pr-3">DNI</th><th scope="col" className="py-2">Firma</th></tr></thead>
+          <thead><tr className="border-b-2 border-[#1A1B18]"><th scope="col" className="py-2 pr-3">Asistente</th><th scope="col" className="py-2 pr-3">DNI</th><th scope="col" className="py-2">Firma</th></tr></thead>
           <tbody>
             {filas.map(({ a, t }) => (
-              <tr key={a.trabajadorId} className="border-b border-[#c9d3d0]">
+              <tr key={a.trabajadorId} className="border-b border-[#d6d3ca]">
                 <td className="py-2 pr-3">{t ? nombreCompleto(t) : 'Persona eliminada'}</td>
                 <td className="tnum py-2 pr-3">{t?.dni ?? '—'}</td>
                 <td className="py-2">{a.firma ? <img src={a.firma} alt={`Firma de ${t ? nombreCompleto(t) : 'asistente'}`} className="h-10 w-40 object-contain object-left" /> : <span className="text-[#5b6b67]">Sin firmar</span>}</td>

@@ -144,10 +144,10 @@ export function expedienteHtml(x: Expediente): string {
 <html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Expediente de inspección · ${esc(x.empresa)}</title>
 <style>
-  body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#10231F;margin:2rem auto;max-width:1100px;padding:0 1rem}
-  h1{font-size:1.7rem;margin:.2rem 0}h2{font-size:1.1rem;margin:2rem 0 .3rem;border-bottom:2px solid #0A6E78;padding-bottom:.2rem}
-  table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{border:1px solid #c9d3d0;padding:.35rem .5rem;text-align:left;vertical-align:top}
-  th{background:#eaf4f4}.nota{color:#44554F;font-size:12.5px;margin:.2rem 0 .6rem}.vacio{color:#44554F;font-style:italic}
+  body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1A1B18;margin:2rem auto;max-width:1100px;padding:0 1rem}
+  h1{font-size:1.7rem;margin:.2rem 0}h2{font-size:1.1rem;margin:2rem 0 .3rem;border-bottom:2px solid #26281F;padding-bottom:.2rem}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{border:1px solid #d6d3ca;padding:.35rem .5rem;text-align:left;vertical-align:top}
+  th{background:#ecebe5}.nota{color:#4B4C46;font-size:12.5px;margin:.2rem 0 .6rem}.vacio{color:#4B4C46;font-style:italic}
   .aviso{background:#FFEFC9;color:#7A4E00;padding:.6rem .9rem;border-radius:8px;margin:1rem 0}
   @media print{body{margin:0}section{break-inside:avoid-page}thead{display:table-header-group}}
 </style></head><body>

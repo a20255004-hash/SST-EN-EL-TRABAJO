@@ -70,7 +70,7 @@ export default function Expediente() {
             {s.nota && <p className="mt-1 text-xs">{s.nota}</p>}
             {s.filas.length ? (
               <table className="mt-2 w-full border-collapse text-left text-[8.5pt]">
-                <thead><tr>{s.columnas.map((c) => <th key={c} scope="col" className="border border-black bg-[#eaf4f4] p-1">{c}</th>)}</tr></thead>
+                <thead><tr>{s.columnas.map((c) => <th key={c} scope="col" className="border border-black bg-[#ecebe5] p-1">{c}</th>)}</tr></thead>
                 <tbody>{s.filas.map((f, i) => <tr key={i}>{f.map((c, j) => <td key={j} className="border border-black p-1 align-top">{c}</td>)}</tr>)}</tbody>
               </table>
             ) : <p className="mt-2 text-sm italic">Sin registros.</p>}

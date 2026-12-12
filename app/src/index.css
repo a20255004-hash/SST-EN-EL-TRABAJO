@@ -37,12 +37,14 @@
 /* Texto sobre el degradado "amanecer" (blanco en claro y oscuro; contraste ≥ 5:1 verificado en la guía de marca). */
 :root { --ss-on-amanecer: #ffffff; }
 .on-amanecer { color: var(--ss-on-amanecer); }
+/* El anillo de foco oscuro no se vería sobre paneles grafito: ahí va en amarillo. */
+.bg-amanecer :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-color: var(--ss-sun); }
 
 /* Resplandor de "sol" en la esquina de las tarjetas héroe (decorativo; queda lejos del texto). */
 
 /* Isotipo (casco con huella): colores de marca; el casco se mantiene amarillo en claro y oscuro. */
 .iso-tile { fill: var(--ss-brand); stroke: none; }
-.iso-line { stroke: #0A3D44; stroke-width: 2.6; stroke-linejoin: round; }
+.iso-line { stroke: #1F211B; stroke-width: 2.6; stroke-linejoin: round; }
 html[data-theme='dark'] .iso-line { stroke: none; }
 @media (prefers-color-scheme: dark) { html:not([data-theme='light']) .iso-line { stroke: none; } }
 .iso-dome { fill: var(--ss-sun); }
@@ -82,10 +84,10 @@ html[data-theme='dark'] .iso-brim { fill: #dda828; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
 /* Hoja de papel (vista previa de plantillas): siempre clara, como se imprimiría. */
-.hoja { background: #ffffff; color: #10231F; }
+.hoja { background: #ffffff; color: #1A1B18; }
 .hoja table { border-collapse: collapse; }
-.hoja th, .hoja td { border: 1px solid #b9c4c0; padding: .4rem .55rem; text-align: left; vertical-align: top; }
-.hoja th { background: #eef3f2; font-weight: 700; }
+.hoja th, .hoja td { border: 1px solid #cfccc2; padding: .4rem .55rem; text-align: left; vertical-align: top; }
+.hoja th { background: #ecebe5; font-weight: 700; }
 .hoja td { height: 2rem; }
 .hoja mark { background: #fff2c2; color: #5a3b00; border-radius: 3px; padding: 0 .15em; }
 

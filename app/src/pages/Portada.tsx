@@ -215,7 +215,7 @@ export default function Portada() {
           <h2 id="h-cierre" className="text-s4">Empieza hoy y ordena a tu ritmo</h2>
           <p className="max-w-prose opacity-95">Crea tu empresa en dos minutos, o recórrela primero con datos de ejemplo.</p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-7 py-3 font-bold text-[#064F57] hover:bg-[#eef3f2]">Crear mi empresa<IconArrowRight /></Link>
+            <Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-7 py-3 font-bold text-[#1A1B18] hover:bg-[#ecebe5]">Crear mi empresa<IconArrowRight /></Link>
             <button type="button" onClick={probar} className="hit inline-flex items-center rounded-pill border-2 border-[#ffffff] px-6 py-3 font-bold text-[#ffffff] hover:bg-[#ffffff22]">Explorar con ejemplos</button>
           </div>
         </div>

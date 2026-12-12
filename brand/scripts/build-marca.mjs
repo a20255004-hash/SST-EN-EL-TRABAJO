@@ -198,7 +198,7 @@ footer{padding-block:3rem 7rem;color:var(--ss-muted);font-size:var(--ss-text-m1)
 <section id="color"><div class="wrap">
  <div class="eyebrow">02 · Color</div>
  <h2 class="rv">Verde profundo, amarillo de seguridad y un toque de brasa</h2>
- <p class="lead rv">Calma sin frialdad: un verde azulado profundo para confiar, un fondo arena que se siente a papel y no a hospital, un amarillo de seguridad que vive en el casco y un acento brasa que se usa poco. Todo cumple WCAG AA en claro y oscuro; los valores de contraste de abajo se calculan con el código, no a ojo.</p>
+ <p class="lead rv">Sobria y de obra: un grafito cálido para confiar, un fondo piedra que se siente a papel y no a hospital, un amarillo de seguridad que vive en el casco y un acento brasa que se usa poco. Sin azules ni turquesas. Todo cumple WCAG AA en claro y oscuro; los valores de contraste de abajo se calculan con el código, no a ojo.</p>
  <div class="tabs" role="group" aria-label="Modo de color"><button type="button" data-mode="light" aria-pressed="true">Claro</button><button type="button" data-mode="dark" aria-pressed="false">Oscuro</button></div>
  ${palette('light').replace('class="pal"', 'class="pal" id="pal-light"')}
  ${palette('dark').replace('class="pal"', 'class="pal" id="pal-dark" hidden')}
@@ -208,9 +208,9 @@ footer{padding-block:3rem 7rem;color:var(--ss-muted);font-size:var(--ss-text-m1)
    <div class="scroll-x" id="tb-dark" hidden tabindex="0" role="region" aria-label="Contraste de pares de color en modo oscuro"><table class="tbl"><thead><tr><th>Uso</th><th>Par</th><th>Razón</th><th>Nivel</th></tr></thead><tbody>${pairRows('dark')}</tbody></table></div>
    <p class="cap">Texto normal ≥ 4.5:1 (AA). Bordes de controles y foco ≥ 3:1 (WCAG 1.4.11). El anillo de foco se dibuja con separación, por eso se mide contra el fondo y no contra el botón.</p></div>
   <div class="card c2"><h3 style="margin-bottom:1rem">Degradados</h3>
-   <div class="grad" style="background:var(--ss-gradient-amanecer);color:#fff">amanecer · botones y héroes</div><div style="height:.75rem"></div>
-   <div class="grad" style="background:var(--ss-gradient-calidez),var(--ss-canvas)">calidez · fondos de página</div>
-   <p class="cap">El texto sobre «amanecer» siempre es blanco (mín. 5.07:1 en su tramo más claro).</p></div>
+   <div class="grad" style="background:var(--ss-gradient-amanecer);color:#fff">grafito · paneles y héroes</div><div style="height:.75rem"></div>
+   <div class="grad" style="background:var(--ss-gradient-calidez),var(--ss-canvas)">calidez · sin uso (fondo plano)</div>
+   <p class="cap">El texto sobre el panel grafito siempre es blanco (más de 14:1).</p></div>
  </div>
  <div class="card soft" style="margin-top:var(--ss-space-4)"><h3 style="margin-bottom:.5rem">Semáforo de vencimientos</h3><p style="margin:0">Verde = <strong>al día</strong> · ámbar = <strong>vence en 30 días o menos</strong> · rojo = <strong>vencido</strong>. Nunca se comunica solo con color: va siempre con ícono y texto («Al día», «Vence en 12 días», «Venció el 28/11/2026»).</p></div>
 </div></section>

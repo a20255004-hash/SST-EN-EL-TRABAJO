@@ -40,7 +40,7 @@ function Cuerpo({ bloques, v }: { bloques: Bloque[]; v: Valores }) {
           case 'tabla': return (
             <div key={i} role="region" aria-label="Tabla de la plantilla" tabIndex={0} className="relative overflow-x-auto"><table className="w-full text-sm"><thead><tr>{b.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
               <tbody>{b.filas.map((f, r) => <tr key={r}>{f.map((c, k) => <td key={k}>{c ? <Texto s={c} v={v} /> : ' '}</td>)}</tr>)}</tbody></table></div>);
-          case 'firmas': return <div key={i} className="mt-8 grid gap-8 sm:grid-cols-2">{b.x.map((x, k) => <div key={k} className="grid gap-1 pt-10"><div className="border-t border-[#10231F]" /><p className="whitespace-pre-line text-sm"><Texto s={x} v={v} /></p></div>)}</div>;
+          case 'firmas': return <div key={i} className="mt-8 grid gap-8 sm:grid-cols-2">{b.x.map((x, k) => <div key={k} className="grid gap-1 pt-10"><div className="border-t border-[#1A1B18]" /><p className="whitespace-pre-line text-sm"><Texto s={x} v={v} /></p></div>)}</div>;
           case 'aviso': return <p key={i} role="note" className="no-print mt-2 flex items-start gap-2 rounded-lg border border-[#e6c36a] bg-[#fff8e0] px-3 py-2 text-sm text-[#5a3b00]"><IconInfo width={16} height={16} className="mt-0.5 shrink-0" /><span><Texto s={b.x} v={v} /></span></p>;
         }
       })}
@@ -117,7 +117,7 @@ export default function PlantillaDetalle() {
         </aside>
 
         <article className="hoja rounded-xl border border-line-strong p-6 shadow-lg sm:p-10" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }} aria-label={`Vista previa: ${p.titulo}`}>
-          <header className="mb-5 flex items-end justify-between gap-4 border-b-2 border-[#10231F] pb-3">
+          <header className="mb-5 flex items-end justify-between gap-4 border-b-2 border-[#1A1B18] pb-3">
             <div><p className="font-display text-base font-extrabold">{emp?.nombre}</p><p className="text-xs">RUC {emp?.ruc}</p></div>
             <p className="text-xs">{v.fecha}</p>
           </header>

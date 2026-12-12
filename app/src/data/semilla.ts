@@ -59,7 +59,7 @@ export function estadoDemo(): Estado {
     { id: 'a8', titulo: 'Inspección de extintores y botiquines', categoria: 'inspeccion', mes: 12, responsable: 'Carlos Huanca' },
   ];
   // Firma de ejemplo (garabato SVG) para que la demo muestre constancias ya firmadas.
-  const garabato = (n: number) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 60"><path d="M8 40 C 20 ${10 + n} 28 52 40 30 S 62 ${14 + n} 70 38 S 96 44 104 24 S 130 ${40 - n} 152 26" fill="none" stroke="#10231F" stroke-width="3" stroke-linecap="round"/></svg>`)}`;
+  const garabato = (n: number) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 60"><path d="M8 40 C 20 ${10 + n} 28 52 40 30 S 62 ${14 + n} 70 38 S 96 44 104 24 S 130 ${40 - n} 152 26" fill="none" stroke="#1A1B18" stroke-width="3" stroke-linecap="round"/></svg>`)}`;
   const asis = (ids: string[], firmados: number, fecha: string) => ids.map((id, i) => (i < firmados ? { trabajadorId: id, firma: garabato(i * 3), firmadoEn: fecha } : { trabajadorId: id }));
   const capacitaciones: Capacitacion[] = [
     { id: 'c1', tema: 'Inducción en seguridad y salud', fecha: f(1, 22), horas: 2, capacitador: 'Sofía Vargas', asistentes: asis(['t1', 't2', 't3', 't4', 't5'], 5, f(1, 22)) },

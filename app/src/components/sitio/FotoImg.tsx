@@ -10,7 +10,7 @@ export function FotoImg({ id, className = '', prioridad = false, sizes = '(min-w
       width={f.w}
       height={f.h}
       sizes={sizes}
-      loading={prioridad ? 'eager' : 'lazy'}
+      loading="eager"
       decoding="async"
       {...(prioridad ? { fetchPriority: 'high' as const } : {})}
       className={`block h-full w-full object-cover ${className}`}

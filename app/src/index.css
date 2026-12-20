@@ -10,8 +10,6 @@
   body {
     margin: 0;
     background: var(--color-canvas);
-    background-image: var(--ss-gradient-calidez);
-    background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: var(--text-s0);
@@ -112,8 +110,56 @@ html[data-theme='dark'] .iso-brim { fill: #dda828; }
    (Las esquinas, sombras y vidrio de la app interna no cambian.) */
 .sitio { --ss-radius-md: .5rem; --ss-radius-lg: .5rem; --ss-radius-xl: .625rem; --ss-radius-pill: .5rem; }
 .sitio .size-8.rounded-pill, .sitio .size-10.rounded-pill { border-radius: 999px; }
-.sitio .shadow-sm, .sitio .shadow-md, .sitio .shadow-lg, .sitio .shadow-float { box-shadow: none; }
-.sitio .vidrio { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--ss-surface); border-color: var(--ss-line); }
 .sitio .uppercase { text-transform: none; }
 .sitio [class*='tracking-wid'] { letter-spacing: normal; }
-.foto { overflow: hidden; border-radius: .375rem; background: var(--ss-surface-2); }
+.foto { overflow: hidden; border-radius: .75rem; background: linear-gradient(135deg, var(--ss-sun-soft), var(--ss-accent-soft)); box-shadow: 0 2px 4px rgb(26 27 24 / .06), 0 14px 28px rgb(26 27 24 / .12), 0 36px 64px rgb(26 27 24 / .10); }
+
+
+/* ───────── Fondo vivo: malla de degradados cálidos + manchas desenfocadas (sin azules) ───────── */
+:root {
+  --fv-a: rgb(245 184 46 / .55);   /* amarillo casco */
+  --fv-b: rgb(240 112 30 / .30);   /* naranja chaleco */
+  --fv-c: rgb(233 150 110 / .32);  /* durazno */
+  --fv-d: rgb(255 226 150 / .6);   /* luz de arena */
+  --fv-base: #FBF4E4;
+}
+html[data-theme='dark'] { --fv-a: rgb(245 184 46 / .16); --fv-b: rgb(240 112 30 / .14); --fv-c: rgb(200 110 70 / .12); --fv-d: rgb(245 184 46 / .08); --fv-base: #141512; }
+@media (prefers-color-scheme: dark) { html:not([data-theme='light']) { --fv-a: rgb(245 184 46 / .16); --fv-b: rgb(240 112 30 / .14); --fv-c: rgb(200 110 70 / .12); --fv-d: rgb(245 184 46 / .08); --fv-base: #141512; } }
+html { background: var(--fv-base); }
+body { background: transparent; }
+.fondo-vivo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background:
+  radial-gradient(80% 60% at 8% 0%, var(--fv-d) 0%, transparent 70%),
+  linear-gradient(180deg, var(--fv-base) 0%, color-mix(in srgb, var(--fv-base) 88%, var(--fv-c)) 100%); }
+.fondo-vivo i { position: absolute; border-radius: 999px; filter: blur(70px); will-change: transform; }
+.fondo-vivo i:nth-child(1) { width: 46vw; height: 46vw; left: -12vw; top: -14vw; background: var(--fv-a); animation: fv-a 22s ease-in-out infinite alternate; }
+.fondo-vivo i:nth-child(2) { width: 40vw; height: 40vw; right: -10vw; top: 8vh; background: var(--fv-b); animation: fv-b 26s ease-in-out infinite alternate; }
+.fondo-vivo i:nth-child(3) { width: 38vw; height: 38vw; left: 28vw; bottom: -18vw; background: var(--fv-c); animation: fv-c 30s ease-in-out infinite alternate; }
+/* Trama de puntos tipo plano de obra, muy tenue */
+.fondo-vivo::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--ss-ink) 14%, transparent) 1px, transparent 1.2px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%); mask-image: linear-gradient(180deg, #000 0%, transparent 55%); opacity: .55; }
+@keyframes fv-a { to { transform: translate3d(8vw, 6vw, 0) scale(1.1); } }
+@keyframes fv-b { to { transform: translate3d(-8vw, 8vw, 0) scale(.92); } }
+@keyframes fv-c { to { transform: translate3d(-10vw, -5vw, 0) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .fondo-vivo i { animation: none; } }
+@media print { .fondo-vivo { display: none; } }
+
+/* Cristal esmerilado para superficies sobre el fondo vivo */
+.cristal { background: color-mix(in srgb, var(--ss-surface) 74%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); border: 1px solid color-mix(in srgb, #fff 60%, var(--ss-line)); box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 2px 4px rgb(26 27 24 / .05), 0 12px 24px rgb(26 27 24 / .07), 0 32px 56px rgb(26 27 24 / .08); }
+html[data-theme='dark'] .cristal { border-color: color-mix(in srgb, #fff 12%, var(--ss-line)); box-shadow: 0 1px 0 rgb(255 255 255 / .06) inset, 0 12px 24px rgb(0 0 0 / .35), 0 32px 56px rgb(0 0 0 / .35); }
+@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .cristal { border-color: color-mix(in srgb, #fff 12%, var(--ss-line)); box-shadow: 0 1px 0 rgb(255 255 255 / .06) inset, 0 12px 24px rgb(0 0 0 / .35), 0 32px 56px rgb(0 0 0 / .35); } }
+
+/* Tarjetas de módulo: se elevan un poco y se ilumina un borde cálido al pasar el cursor */
+.modulo { position: relative; transition: transform var(--ss-dur-base) var(--ss-ease-out), box-shadow var(--ss-dur-base) var(--ss-ease-out); }
+.modulo::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgb(245 184 46 / .0), rgb(245 184 46 / .85), rgb(240 112 30 / .0)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity var(--ss-dur-base); pointer-events: none; }
+.modulo:hover { transform: translateY(-4px); }
+.modulo:hover::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .modulo:hover { transform: none; } }
+
+/* Cinta de normas que se desplaza; con movimiento reducido se muestra como lista que se ajusta */
+@keyframes cinta { to { transform: translateX(-50%); } }
+.cinta { display: flex; width: max-content; gap: .75rem; animation: cinta 46s linear infinite; }
+.cinta-wrap:hover .cinta { animation-play-state: paused; }
+.cinta-wrap { -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .cinta { animation: none; flex-wrap: wrap; width: auto; } .cinta-wrap { -webkit-mask: none; mask: none; } .cinta [data-dup] { display: none; } }
+
+/* Panel grafito con luz cálida (reemplaza el fondo plano) */
+.bg-amanecer { background-image: radial-gradient(60% 90% at 100% 0%, rgb(245 184 46 / .26), transparent 70%), radial-gradient(50% 70% at 0% 100%, rgb(240 112 30 / .18), transparent 70%), var(--ss-gradient-amanecer); }

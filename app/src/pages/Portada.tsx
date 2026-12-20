@@ -3,12 +3,13 @@ import { Barras } from '@/components/charts/Barras';
 import { Donut } from '@/components/charts/Donut';
 import { RadialScore } from '@/components/charts/RadialScore';
 import { Button } from '@/components/ui/Button';
-import { IconAlert, IconArrowRight } from '@/components/ui/icons';
+import { IconArrowRight, IconBell, IconBox, IconChart, IconClipboard, IconFile, IconHelmet, IconPen, IconUsers, IconShield, IconCalendar } from '@/components/ui/icons';
 import { Faq } from '@/components/sitio/Faq';
 import { Finder } from '@/components/sitio/Finder';
 import { PlanCards } from '@/components/sitio/PlanCards';
 import { FotoImg } from '@/components/sitio/FotoImg';
 import { Tour } from '@/components/sitio/Tour';
+import { AntesDespues, CintaNormas, MiniActa, MiniCalendario, MiniEpp, MiniExpediente, MiniFirma, MiniLegajo, MiniMatriz, MiniPlantillas, ModuloCard, TelefonoAviso, VentanaPanel } from '@/components/sitio/Visuales';
 import { irA } from '@/components/layout/SitioHeader';
 import { calcularMulta } from '@/data/multas';
 import { PLANTILLAS } from '@/data/plantillas';
@@ -21,19 +22,6 @@ import { useDatos } from '@/data/store';
 import { MESES } from '@/data/catalogo';
 import { addDays } from '@/lib/format';
 import { useMemo } from 'react';
-
-/** Módulos como índice: nombre, qué hace y, cuando existe, la norma en la que se apoya. */
-const MODULOS: { titulo: string; texto: string; norma?: string }[] = [
-  { titulo: 'Legajo digital de cada trabajador', texto: 'Contrato, DNI, EMO, SCTR y lo demás en un solo lugar, con lo que falta marcado en rojo.' },
-  { titulo: 'Semáforo de vencimientos', texto: 'Aviso a los 30, 15 y 7 días, con el mensaje de WhatsApp ya escrito.' },
-  { titulo: 'Matriz IPERC', texto: 'Peligros, riesgos y medidas de control, con matriz de 4×4.', norma: 'Ley 29783' },
-  { titulo: 'Capacitaciones con firma', texto: 'Constancia lista para imprimir, firmada en pantalla o en papel.', norma: 'R.M. 050-2013-TR' },
-  { titulo: 'Entrega de EPP', texto: 'Quién recibió qué, cuándo, y cuándo toca reponerlo.', norma: 'R.M. 050-2013-TR' },
-  { titulo: 'Comité de SST y actas', texto: 'Miembros, mandato, quórum y reuniones mensuales con su acta.', norma: 'R.M. 245-2021-TR' },
-  { titulo: `${PLANTILLAS.length} plantillas referenciales`, texto: 'Política, actas y registros que se llenan solos con los datos de tu empresa.' },
-  { titulo: 'CTS y gratificaciones', texto: 'Las fechas que te tocan según tu régimen. Sin planilla ni cálculo de montos.', norma: 'D.S. 001-97-TR · Ley 27735' },
-  { titulo: 'Expediente de inspección', texto: 'Todo junto, en PDF o ZIP, para el día en que te visiten.' },
-];
 
 const PASOS = [
   { n: '1', titulo: 'Cuéntanos de tu empresa', texto: 'Razón social, RUC y cuántas personas trabajan contigo. Con eso sabemos qué obligaciones te tocan.' },
@@ -71,32 +59,36 @@ export default function Portada() {
   const probar = () => { cargarEjemplo(); nav('/'); };
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-20 sm:gap-28">
-      {/* Portada: titular específico, foto real y un ejemplo de aviso del producto */}
-      <section aria-labelledby="h-hero" className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-14">
+      {/* Portada: titular específico, foto real y el producto a la vista */}
+      <section aria-labelledby="h-hero" className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-16">
         <div className="grid gap-6">
-          <h1 id="h-hero" className="text-[clamp(2.25rem,4.4vw,3.6rem)]">Que la inspección te encuentre con todo en orden.</h1>
+          <h1 id="h-hero" className="text-[clamp(2.25rem,4.4vw,3.6rem)]">Que la inspección te encuentre con <span className="rounded-lg bg-sun px-2 text-[#2b1d00] [box-decoration-break:clone]">todo en orden.</span></h1>
           <p className="max-w-prose text-s1 text-muted">
             Buen Pie lleva el legajo de cada trabajador, te avisa 30, 15 y 7 días antes de que venza un EMO, un SCTR o un contrato, y arma el expediente que te piden en una visita de SUNAFIL. Para empresas peruanas de 10 a 100 trabajadores o más.
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-brand px-7 py-3 text-s0 font-bold text-on-brand transition-colors hover:bg-brand-strong">
+            <Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-brand px-7 py-3 text-s0 font-bold text-on-brand shadow-[0_10px_24px_rgb(26_27_24/.25)] transition-[transform,background] hover:-translate-y-0.5 hover:bg-brand-strong">
               Crear mi empresa<IconArrowRight />
             </Link>
             <Button variant="secondary" onClick={probar}>Explorar con datos de ejemplo</Button>
           </div>
-          <p className="max-w-prose text-sm text-muted">No pide tarjeta, funciona en el celular y tus datos se quedan en tu navegador.</p>
+          <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-sm font-semibold text-muted">
+            <li className="flex items-center gap-1.5"><IconShield width={16} height={16} className="text-ok" />Sin tarjeta</li>
+            <li className="flex items-center gap-1.5"><IconHelmet width={16} height={16} className="text-warn" />Hecho para el celular</li>
+            <li className="flex items-center gap-1.5"><IconBell width={16} height={16} className="text-accent" />Avisos por WhatsApp</li>
+          </ul>
         </div>
-        <div className="relative pb-10 lg:pb-0">
-          <div className="foto aspect-[3/2]"><FotoImg id="almacen" prioridad sizes="(min-width: 1024px) 55vw, 100vw" /></div>
-          <aside aria-label="Ejemplo de aviso" className="absolute bottom-0 left-4 right-4 flex items-center gap-3 rounded-lg border border-line bg-surface p-3.5 sm:right-auto sm:max-w-sm lg:-bottom-6 lg:-left-6">
-            <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-md bg-warn-soft text-warn"><IconAlert width={20} height={20} /></span>
-            <div className="min-w-0">
-              <p className="text-sm font-bold">EMO por vencer en 12 días</p>
-              <p className="text-sm text-muted">Pedro R. · Almacén · <span className="font-semibold">Avisar por WhatsApp</span></p>
-            </div>
-            <span className="ml-auto self-start text-xs text-muted">Ejemplo</span>
-          </aside>
+        <div className="relative pb-6 lg:pb-14 lg:pr-6">
+          <div className="foto aspect-[4/3] lg:aspect-[5/4]"><FotoImg id="almacen" prioridad sizes="(min-width: 1024px) 55vw, 100vw" /></div>
+          <VentanaPanel className="float-a relative z-10 mx-3 -mt-14 lg:absolute lg:-bottom-2 lg:-left-12 lg:mx-0 lg:mt-0 lg:w-[74%]" />
+          <TelefonoAviso className="float-b absolute right-2 top-4 z-10 hidden w-[34%] max-w-[190px] sm:block lg:-right-2 lg:-top-6" />
         </div>
+      </section>
+
+      {/* Normas */}
+      <section aria-label="Normas" className="-mt-8 grid gap-4 sm:-mt-14">
+        <p className="text-center text-sm font-semibold text-muted">Construido sobre lo que dice la norma peruana</p>
+        <CintaNormas />
       </section>
 
       {/* ¿Qué te toca? */}
@@ -121,21 +113,25 @@ export default function Portada() {
         </div>
       </section>
 
-      {/* Módulos: índice, no tarjetas */}
-      <section id="modulos" aria-labelledby="h-mod" className="grid scroll-mt-24 gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
-        <div className="grid content-start gap-5 lg:sticky lg:top-28 lg:self-start">
-          <h2 id="h-mod" className="text-s4">Lo que hoy vive en carpetas y WhatsApp, en un solo lugar</h2>
-          <p className="text-muted">Cada pieza está pensada para lo que de verdad te piden: tener el papel, con fecha y firma, cuando alguien lo pregunta.</p>
-          <div className="foto hidden aspect-[3/2] lg:block"><FotoImg id="taller" sizes="35vw" /></div>
+      {/* Antes / con Buen Pie */}
+      <section aria-labelledby="h-antes" className="grid gap-8">
+        <div className="grid max-w-prose gap-2"><h2 id="h-antes" className="text-s4">El mismo trabajo, sin perseguir papeles</h2><p className="text-muted">Lo que hoy se reparte entre carpetas, Excel y WhatsApp queda en un solo lugar, con fecha y con aviso.</p></div>
+        <AntesDespues />
+      </section>
+
+      {/* Módulos: bento con la interfaz real de cada pieza */}
+      <section id="modulos" aria-labelledby="h-mod" className="grid scroll-mt-24 gap-8">
+        <div className="grid max-w-prose gap-2"><h2 id="h-mod" className="text-s4">Cada pieza, a la vista</h2><p className="text-muted">Lo que de verdad te piden: tener el papel, con fecha y firma, cuando alguien lo pregunta.</p></div>
+        <div className="grid gap-4 md:grid-cols-6 lg:grid-cols-12">
+          <ModuloCard className="md:col-span-6 lg:col-span-7" Icon={IconUsers} titulo="Legajo digital de cada trabajador" texto="Contrato, DNI, EMO, SCTR y lo demás en un solo lugar, con lo que falta marcado en rojo."><MiniLegajo /></ModuloCard>
+          <ModuloCard className="md:col-span-6 lg:col-span-5" Icon={IconCalendar} tono="bad" titulo="Semáforo de vencimientos" texto="Aviso a los 30, 15 y 7 días con el mensaje de WhatsApp ya escrito. Incluye CTS y gratificaciones."><MiniCalendario /></ModuloCard>
+          <ModuloCard className="md:col-span-3 lg:col-span-4" Icon={IconChart} tono="accent" titulo="Matriz IPERC" norma="Ley 29783" texto="Peligros, riesgos y medidas de control, con matriz de 4×4."><MiniMatriz /></ModuloCard>
+          <ModuloCard className="md:col-span-3 lg:col-span-4" Icon={IconPen} tono="ok" titulo="Capacitaciones con firma" norma="R.M. 050-2013-TR" texto="Constancia lista para imprimir, firmada en pantalla o en papel."><MiniFirma /></ModuloCard>
+          <ModuloCard className="md:col-span-3 lg:col-span-4" Icon={IconHelmet} titulo="Entrega de EPP" norma="R.M. 050-2013-TR" texto="Quién recibió qué, cuándo, y cuándo toca reponerlo."><MiniEpp /></ModuloCard>
+          <ModuloCard className="md:col-span-3 lg:col-span-4" Icon={IconClipboard} tono="ink" titulo="Comité de SST y actas" norma="R.M. 245-2021-TR" texto="Miembros, mandato, quórum y reuniones mensuales con su acta."><MiniActa /></ModuloCard>
+          <ModuloCard className="md:col-span-3 lg:col-span-4" Icon={IconFile} tono="sun" titulo={`${PLANTILLAS.length} plantillas referenciales`} texto="Política, actas y registros que se llenan solos con los datos de tu empresa."><MiniPlantillas /></ModuloCard>
+          <ModuloCard className="md:col-span-6 lg:col-span-4" Icon={IconBox} tono="ok" titulo="Expediente de inspección" texto="Todo junto, en PDF o ZIP, para el día en que te visiten."><MiniExpediente /></ModuloCard>
         </div>
-        <ul className="m-0 grid list-none p-0">
-          {MODULOS.map((m) => (
-            <li key={m.titulo} className="grid gap-x-6 gap-y-1 border-t border-line py-4 last:border-b sm:grid-cols-[minmax(0,1fr)_auto]">
-              <div><h3 className="text-s1">{m.titulo}</h3><p className="mt-0.5 text-muted">{m.texto}</p></div>
-              {m.norma && <p className="text-sm font-semibold text-muted sm:pt-1 sm:text-right">{m.norma}</p>}
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* Recorrido */}

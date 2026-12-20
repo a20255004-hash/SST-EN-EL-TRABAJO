@@ -14,6 +14,9 @@ import { ToastProvider } from '../ui/Toast';
 import { Disclaimer } from '../ui/Disclaimer';
 import { LoadingList } from '../ui/States';
 
+/** Fondo de degradados cálidos con manchas desenfocadas; decorativo. */
+function FondoVivo() { return <div aria-hidden className="fondo-vivo"><i /><i /><i /></div>; }
+
 /** Rutas que se pueden ver sin haber creado una empresa. */
 const PUBLICAS = ['/', '/bienvenida', '/precios', '/marca', '/componentes', '/galeria'];
 
@@ -31,6 +34,7 @@ export function AppShell() {
   if (sitio) {
     return (
       <ToastProvider>
+        <FondoVivo />
         <div className="sitio">
         <a href="#principal" className="skip-link">Saltar al contenido</a>
         <SitioHeader pagina={pathname === '/precios' ? 'precios' : 'inicio'} />
@@ -44,6 +48,7 @@ export function AppShell() {
 
   return (
     <ToastProvider>
+      <FondoVivo />
       <a href="#principal" className="skip-link">Saltar al contenido</a>
       <header className="no-print mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 pt-5 sm:px-6">
         <Link to="/" className="hit flex items-center gap-2.5 rounded-pill pr-3 font-display text-s1 font-bold">

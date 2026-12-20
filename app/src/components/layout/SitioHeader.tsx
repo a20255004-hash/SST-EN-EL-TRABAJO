@@ -22,7 +22,7 @@ const SECCIONES: Record<'inicio' | 'precios', { id: string; label: string }[]> =
 /** Cabecera del sitio público: fija arriba, navegación por secciones y un único llamado a la acción. */
 export function SitioHeader({ pagina }: { pagina: 'inicio' | 'precios' }) {
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-canvas">
+    <header className="no-print sticky top-0 z-40 border-b border-line/70 bg-canvas/70 backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-4 sm:px-6">
         <Link to="/" className="hit flex shrink-0 items-center gap-2 rounded-pill pr-1 font-display sm:gap-2.5 sm:pr-3 text-s1 font-bold">
           <Isotipo size={42} className="h-auto w-9 shrink-0 sm:w-[42px]" /><span className="whitespace-nowrap">{brand.name}</span>

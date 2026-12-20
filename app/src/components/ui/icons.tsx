@@ -25,3 +25,15 @@ export const IconArrowLeft = (p: P) => (<svg {...base} {...p}><path d="M19 12H5M
 export const IconArrowRight = (p: P) => (<svg {...base} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
 export const IconBuilding = (p: P) => (<svg {...base} {...p}><path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h7A1.5 1.5 0 0 1 15 5.5V20M15 9h3.5A1.5 1.5 0 0 1 20 10.5V20M3.5 20h17M8.5 8h3M8.5 12h3M8.5 16h3" /></svg>);
 export const IconLock = (p: P) => (<svg {...base} {...p}><rect x="5" y="10.5" width="14" height="9.5" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>);
+
+export const IconBell = (p: P) => (<svg {...base} {...p}><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15L6 16.5Z" /><path d="M10 20.5a2.2 2.2 0 0 0 4 0" /></svg>);
+export const IconHelmet = (p: P) => (<svg {...base} {...p}><path d="M4.5 16.5C4.5 10.5 7.7 6.5 12 6.5s7.5 4 7.5 10" /><path d="M10.5 6.5v5M13.5 6.5v5M3 16.5h18v2.5H3z" /></svg>);
+export const IconChart = (p: P) => (<svg {...base} {...p}><path d="M4 20V4M4 20h16" /><path d="M8 16v-4M12.5 16V8M17 16v-6.5" /></svg>);
+export const IconClipboard = (p: P) => (<svg {...base} {...p}><rect x="5" y="4.5" width="14" height="16" rx="2.5" /><path d="M9 4.5h6v2.5H9zM8.5 12l1.8 1.8L14 10M8.5 17h7" /></svg>);
+export const IconPen = (p: P) => (<svg {...base} {...p}><path d="M3.5 18.5c2.5 0 3-5 5-5.5s1.5 3 3.5 2.5 2-6 4.5-6" /><path d="M3.5 21h17" /></svg>);
+export const IconPulse = (p: P) => (<svg {...base} {...p}><path d="M3 12h4l2.2-5 4 11 2.3-6H21" /></svg>);
+export const IconGrid = (p: P) => (<svg {...base} {...p}><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></svg>);
+export const IconBox = (p: P) => (<svg {...base} {...p}><path d="M12 3.5 20 7.5v9L12 20.5 4 16.5v-9l8-4Z" /><path d="m4 7.5 8 4 8-4M12 11.5v9" /></svg>);
+export const IconStamp = (p: P) => (<svg {...base} {...p}><path d="M9 4.5h6l-.8 6H9.8L9 4.5Z" /><path d="M6 13.5h12a1.5 1.5 0 0 1 1.5 1.5v1.5h-15V15A1.5 1.5 0 0 1 6 13.5ZM5 20h14" /></svg>);
+export const IconPhone = (p: P) => (<svg {...base} {...p}><rect x="7" y="3" width="10" height="18" rx="2.5" /><path d="M11 18h2" /></svg>);
+export const IconX = (p: P) => (<svg {...base} {...p}><path d="m7 7 10 10M17 7 7 17" /></svg>);

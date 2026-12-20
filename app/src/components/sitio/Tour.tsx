@@ -12,7 +12,7 @@ const Chip = ({ tono, children }: { tono: 'ok' | 'warn' | 'bad'; children: React
 /** Maquetas pequeñas de cada módulo. Son decorativas (aria-hidden): el texto de al lado dice lo mismo. */
 const Legajo = () => (
   <div className="grid gap-3">
-    <div className="flex items-center gap-3"><span className="grid size-12 place-items-center rounded-pill bg-brand-soft font-display font-extrabold text-brand">RQ</span><div><p className="font-bold">{NOMBRES[0]}</p><p className="text-sm text-muted">Operaria · Producción</p></div></div>
+    <div className="flex items-center gap-3"><span className="grid size-12 place-items-center rounded-pill bg-[linear-gradient(135deg,var(--ss-sun-soft),var(--ss-accent-soft))] font-display font-extrabold text-brand">RQ</span><div><p className="font-bold">{NOMBRES[0]}</p><p className="text-sm text-muted">Operaria · Producción</p></div></div>
     <div className="h-2 rounded-pill bg-line"><div className="h-2 w-3/4 rounded-pill bg-brand" /></div>
     <ul className="m-0 grid list-none gap-2 p-0 text-sm">
       {[['DNI', 'ok', 'Al día'], ['Contrato', 'ok', 'Al día'], ['EMO (aptitud)', 'warn', 'Vence en 12 días'], ['SCTR', 'bad', 'Falta']].map(([d, t, l]) => (
@@ -89,7 +89,7 @@ export function Tour() {
           <h3 className="text-s3">{t.lema}</h3>
           <p className="text-muted">{t.texto}</p>
         </div>
-        <div key={t.id} aria-hidden className="rounded-lg bg-brand-soft p-4 sm:p-5">
+        <div key={t.id} aria-hidden className="rounded-lg bg-[linear-gradient(135deg,var(--ss-sun-soft),var(--ss-accent-soft))] p-4 sm:p-5">
           <div className="rounded-lg bg-surface p-4 shadow-md"><t.Mock /></div>
         </div>
       </div>

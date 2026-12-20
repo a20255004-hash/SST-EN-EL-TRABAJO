@@ -4,7 +4,8 @@ import { Donut } from '@/components/charts/Donut';
 import { RadialScore } from '@/components/charts/RadialScore';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { IconArrowRight, IconCheck, IconFile } from '@/components/ui/icons';
+import { IconAlert, IconArrowRight, IconCheck, IconClipboard, IconClock, IconFile, IconShield } from '@/components/ui/icons';
+import { Seccion, filaCls } from '@/components/ui/Panel';
 import { PageHero } from '@/components/ui/PageHero';
 import { calcularIndice } from '@/data/indice';
 import { COBERTURA, mapaDeObligaciones, resumenMapa } from '@/data/obligaciones';
@@ -54,14 +55,13 @@ export default function Cumplimiento() {
         </Card>
       </div>
 
-      <Card className="enter" style={delay(3)} aria-labelledby="h-falta">
-        <h2 id="h-falta" className="text-s2">Qué conviene hacer primero</h2>
+      <Seccion Icon={IconClipboard} tono="accent" titulo="Qué conviene hacer primero" nota="Ordenado de lo que más pesa en tu índice" id="h-falta" style={delay(3)}>
         {idx.pendientes.length === 0 ? (
-          <p className="mt-3 flex items-center gap-2 rounded-lg bg-ok-soft p-4 font-medium text-ok"><IconCheck />No hay pendientes en lo que mide el índice. Sigue revisándolo con tu especialista.</p>
+          <p className="flex items-center gap-2 rounded-lg bg-ok-soft p-4 font-medium text-ok"><IconCheck />No hay pendientes en lo que mide el índice. Sigue revisándolo con tu especialista.</p>
         ) : (
-          <ol className="m-0 mt-3 grid list-none gap-2 p-0">
+          <ol className="m-0 grid list-none gap-2.5 p-0">
             {idx.pendientes.slice(0, 6).map((c, i) => (
-              <li key={c.id} className="flex flex-wrap items-center gap-3 rounded-lg bg-surface-2 p-3">
+              <li key={c.id} className={`flex flex-wrap items-center gap-3 p-3 pl-5 ${filaCls(i < 2 ? 'bad' : 'sun')}`}>
                 <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-pill bg-brand font-display text-sm font-extrabold text-on-brand">{i + 1}</span>
                 <span className="min-w-[14rem] flex-1"><span className="font-semibold">{c.nombre}: </span>{c.falta}</span>
                 <Link to={c.enlace} className="hit inline-flex items-center gap-1.5 rounded-pill px-3 font-semibold text-brand hover:bg-brand-soft">Ir<IconArrowRight width={18} height={18} /></Link>
@@ -69,7 +69,7 @@ export default function Cumplimiento() {
             ))}
           </ol>
         )}
-      </Card>
+      </Seccion>
 
       <section aria-labelledby="h-mapa" className="grid gap-4">
         <div className="enter flex flex-wrap items-end justify-between gap-4" style={delay(4)}>
@@ -77,27 +77,36 @@ export default function Cumplimiento() {
             <h2 id="h-mapa" className="text-s3">Mapa de obligaciones</h2>
             <p className="max-w-prose text-muted">Lo que la Ley 29783 y su Reglamento piden tener, y cuánto de eso ya está cubierto con lo que cargaste aquí. Somos claros con lo que la plataforma todavía no genera.</p>
           </div>
-          <Donut titulo="Cobertura del mapa de obligaciones" centro={`${rm.si}/${rm.total}`} etiquetaCentro="cubiertas" partes={[
+          <div className="cristal rounded-xl p-4"><Donut titulo="Cobertura del mapa de obligaciones" centro={`${rm.si}/${rm.total}`} etiquetaCentro="cubiertas" partes={[
             { id: 'si', etiqueta: 'Cubiertas', valor: rm.si, color: 'var(--ss-ok)' }, { id: 'parcial', etiqueta: 'Parciales', valor: rm.parcial, color: 'var(--ss-sun)' }, { id: 'no', etiqueta: 'Faltan', valor: rm.no, color: 'var(--ss-bad)' },
-          ]} />
+          ]} /></div>
         </div>
-        {grupos.map((g, gi) => (
-          <Card key={g} className="enter" style={delay(5 + gi)} aria-labelledby={`g-${gi}`}>
-            <h3 id={`g-${gi}`} className="text-s1">{g}</h3>
-            <ul className="m-0 mt-3 grid list-none gap-2 p-0">
-              {mapa.filter((m) => m.grupo === g).map((m) => (
-                <li key={m.id} className="grid gap-1 rounded-lg bg-surface-2/70 p-3 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-4">
-                  <div className="min-w-0">
-                    <p className="font-semibold leading-snug">{m.titulo}</p>
-                    <p className="text-sm text-muted">{m.nota}</p>
-                    <p className="mt-0.5 text-xs text-muted">{m.base}{m.enlace && m.cobertura !== 'na' ? <> · <Link to={m.enlace} className="font-semibold text-brand underline underline-offset-2">Abrir</Link></> : null}</p>
-                  </div>
-                  <span className={`inline-flex w-fit items-center rounded-pill px-3 py-1 text-sm font-semibold ${COBERTURA[m.cobertura].cls}`}>{COBERTURA[m.cobertura].label}</span>
-                </li>
-              ))}
-            </ul>
-          </Card>
-        ))}
+        {grupos.map((g, gi) => {
+          const items = mapa.filter((m) => m.grupo === g);
+          const ok = items.filter((m) => m.cobertura === 'si').length;
+          return (
+            <Seccion key={g} Icon={IconShield} tono={ok === items.length ? 'ok' : 'ink'} titulo={g} nota={`${ok} de ${items.length} cubiertas`} id={`g-${gi}`} style={delay(5 + gi)}>
+              <ul className="m-0 grid list-none gap-2.5 p-0">
+                {items.map((m) => {
+                  const tono = m.cobertura === 'si' ? 'ok' : m.cobertura === 'parcial' ? 'sun' : m.cobertura === 'no' ? 'bad' : 'ink';
+                  const Ic = m.cobertura === 'si' ? IconCheck : m.cobertura === 'parcial' ? IconClock : m.cobertura === 'no' ? IconAlert : IconShield;
+                  const bg = { ok: 'bg-ok-soft text-ok', sun: 'bg-sun-soft text-warn', bad: 'bg-bad-soft text-bad', ink: 'bg-surface-2 text-muted' }[tono];
+                  return (
+                    <li key={m.id} className={`grid gap-1 p-3 pl-5 sm:grid-cols-[auto_1fr_auto] sm:items-start sm:gap-4 ${filaCls(tono === 'sun' ? 'warn' : tono)}`}>
+                      <span aria-hidden className={`hidden size-9 place-items-center rounded-lg sm:grid ${bg}`}><Ic width={20} height={20} /></span>
+                      <div className="min-w-0">
+                        <p className="font-semibold leading-snug">{m.titulo}</p>
+                        <p className="text-sm text-muted">{m.nota}</p>
+                        <p className="mt-0.5 text-xs text-muted">{m.base}{m.enlace && m.cobertura !== 'na' ? <> · <Link to={m.enlace} className="font-semibold text-brand underline underline-offset-2">Abrir</Link></> : null}</p>
+                      </div>
+                      <span className={`inline-flex w-fit items-center rounded-pill px-3 py-1 text-sm font-semibold ${COBERTURA[m.cobertura].cls}`}>{COBERTURA[m.cobertura].label}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Seccion>
+          );
+        })}
         <p className="text-sm text-muted">Lectura orientativa, no una auditoría legal. «Falta» significa que la plataforma aún no lo genera o no tiene el dato; no es una conclusión sobre tu empresa.</p>
         <div className="no-print"><Link to="/cumplimiento/expediente"><Button icon={<IconFile />}>Armar el expediente de inspección</Button></Link></div>
       </section>

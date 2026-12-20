@@ -64,7 +64,7 @@ export function AppShell() {
       {enDemo && (
         <div className="no-print mx-auto mt-4 max-w-6xl px-4 sm:px-6"><div role="status" className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-sun-soft px-4 py-2.5 text-sm font-semibold text-warn shadow-sm">
           <span className="flex-1">Estás explorando una empresa de ejemplo con datos inventados.</span>
-          <Link to="/bienvenida" className="hit inline-flex items-center rounded-pill bg-brand px-4 text-on-brand shadow-md hover:bg-brand-strong">Empezar con mi empresa</Link>
+          <Link to="/bienvenida" className="hit inline-flex items-center rounded-pill bg-brand px-4 text-on-brand shadow-md hover:bg-brand-strong">Empezar con mis datos</Link>
           <button type="button" onClick={() => { salirDelEjemplo(); nav('/'); }} className="hit inline-flex items-center rounded-pill px-3 underline underline-offset-2 hover:bg-[#ffffff80]">Salir del ejemplo</button>
         </div></div>
       )}

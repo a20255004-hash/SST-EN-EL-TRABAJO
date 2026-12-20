@@ -24,7 +24,7 @@ export function SitioFooter() {
           <li><Link to="/precios" className={li}>Precios</Link></li>
         </Col>
         <Col titulo="Para empezar">
-          <li><Link to="/bienvenida" className={li}>Crear mi empresa</Link></li>
+          <li><Link to="/bienvenida" className={li}>Empezar gratis</Link></li>
           <li><button type="button" className={li} onClick={() => irA('preguntas')}>Preguntas frecuentes</button></li>
           <li><Link to="/precios" className={li}>Calculadora de multas</Link></li>
         </Col>

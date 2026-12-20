@@ -5,11 +5,13 @@ import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { PageHero } from '@/components/ui/PageHero';
 import { Estado } from '@/components/ui/Estado';
-import { IconPlus, IconSearch } from '@/components/ui/icons';
+import { IconAlert, IconCheck, IconFile, IconPlus, IconSearch, IconUsers } from '@/components/ui/icons';
+import { Anillo } from '@/components/charts/Anillo';
+import { Apilada, Kpi, Progreso, Seccion, filaCls } from '@/components/ui/Panel';
 import { Segmented } from '@/components/ui/Segmented';
 import { EmptyState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
-import { activos, completitud, nombreCompleto, peorEstado } from '@/data/selectores';
+import { activos, completitud, resumen, nombreCompleto, peorEstado } from '@/data/selectores';
 import { useDatos } from '@/data/store';
 import { formatDate } from '@/lib/format';
 
@@ -37,8 +39,11 @@ export default function Personas() {
         {filas.length === 0 ? 'Aún no agregaste a nadie.' : `${filas.length} ${filas.length === 1 ? 'trabajador activo' : 'trabajadores activos'}.`} Cada persona tiene su legajo con documentos, semáforo de vencimientos y lo que aún falta cargar.
       </PageHero>
 
+
+      {filas.length > 0 && <Resumen filas={filas} r={resumen(estado)} />}
+
       {filas.length > 0 && (
-        <div className="enter grid gap-3" style={delay(1)}>
+        <div className="enter grid gap-3" style={delay(3)}>
           <div className="relative max-w-md">
             <label htmlFor="buscar" className="sr-only">Buscar trabajador por nombre, DNI o cargo</label>
             <IconSearch aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
@@ -63,23 +68,17 @@ export default function Personas() {
         <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3" aria-label="Trabajadores">
           {visibles.map(({ t, c, peor }, i) => (
             <li key={t.id} className="enter min-w-0" style={delay(Math.min(i + 2, 10))}>
-              <Link to={`/personas/${t.id}`} className="group grid h-full min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3 rounded-xl border border-line bg-surface p-5 shadow-md transition-[transform,box-shadow] duration-[var(--ss-dur-base)] hover:-translate-y-0.5 hover:shadow-lg">
+              <Link to={`/personas/${t.id}`} className={`modulo group grid h-full min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3 p-5 pl-6 ${filaCls(peor === 'vencido' ? 'bad' : peor === 'por-vencer' ? 'warn' : 'ok')}`}>
                 <div className="flex items-center gap-3">
-                  <Avatar t={t} />
-                  <div className="min-w-0">
+                  <Avatar t={t} size={48} />
+                  <div className="min-w-0 flex-1">
                     <p className="truncate font-display font-extrabold tracking-tight">{nombreCompleto(t)}</p>
                     <p className="truncate text-sm text-muted">{t.cargo} · {t.area}</p>
                   </div>
+                  <span className={c.pct === 100 ? 'text-ok' : 'text-ink'}><Anillo valor={c.hechos} max={c.total} tam={56} etiqueta={`Legajo de ${nombreCompleto(t)}`} centro={`${c.pct}`} color={c.pct === 100 ? 'var(--ss-ok)' : 'var(--ss-sun)'} /></span>
                 </div>
-                <div>
-                  <div className="mb-1.5 flex items-center justify-between text-sm">
-                    <span className="font-semibold">Legajo mínimo</span>
-                    <span className="tnum text-muted">{c.hechos} de {c.total}</span>
-                  </div>
-                  <div role="progressbar" aria-label={`Legajo de ${nombreCompleto(t)}`} aria-valuemin={0} aria-valuemax={c.total} aria-valuenow={c.hechos} className="h-2.5 overflow-hidden rounded-pill bg-surface-2">
-                    <div className={`h-full rounded-pill transition-[width] duration-[var(--ss-dur-count)] ease-out ${c.pct === 100 ? 'bg-ok' : 'bg-brand'}`} style={{ width: `${c.pct}%` }} />
-                  </div>
-                </div>
+                <div className="flex items-center justify-between gap-2 text-sm"><span className="font-semibold">Legajo mínimo</span><span className="tnum text-muted">{c.hechos} de {c.total}</span></div>
+                <Progreso valor={c.hechos} max={c.total} etiqueta={`Legajo mínimo de ${nombreCompleto(t)}`} color={c.pct === 100 ? 'var(--ss-ok)' : 'var(--ss-sun)'} />
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Estado estado={peor} />
                   <span className="text-sm text-muted">DNI {t.dni} · ingresó {formatDate(t.ingreso)}</span>
@@ -92,6 +91,43 @@ export default function Personas() {
 
       <TrabajadorDialog open={abierto} onClose={() => setAbierto(false)} dnis={estado.trabajadores.filter((t) => !t.eliminadoEn).map((t) => t.dni)}
         onSave={(t) => { const id = agregarTrabajador(t); toast(`${t.nombres} se agregó al equipo. Ahora carga su legajo.`); nav(`/personas/${id}`); }} />
+    </div>
+  );
+}
+
+type FilaP = { t: ReturnType<typeof activos>[number]; c: ReturnType<typeof completitud>; peor: ReturnType<typeof peorEstado> };
+
+/** Panorama del equipo: cifras y gráficos antes de la lista. */
+function Resumen({ filas, r }: { filas: FilaP[]; r: ReturnType<typeof resumen> }) {
+  const completos = filas.filter((f) => f.c.pct === 100).length;
+  const porArea = [...filas.reduce((m, f) => m.set(f.t.area, (m.get(f.t.area) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const conVenc = filas.filter((f) => f.peor === 'vencido').length;
+  return (
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-2 gap-4">
+        <Kpi Icon={IconUsers} tono="ink" valor={filas.length} etiqueta="Trabajadores activos" nota={`${porArea.length} ${porArea.length === 1 ? 'área' : 'áreas'}`} style={delay(1)} destacado />
+        <Kpi Icon={IconCheck} tono="ok" valor={`${completos}/${filas.length}`} etiqueta="Legajos completos" style={delay(2)}><Progreso valor={completos} max={filas.length} etiqueta="Legajos completos" color="var(--ss-ok)" /></Kpi>
+        <Kpi Icon={IconAlert} tono="bad" valor={conVenc} etiqueta="Con documentos vencidos" nota={conVenc ? 'Renueva primero a ellos' : 'Nadie con vencidos'} style={delay(2)} />
+        <Kpi Icon={IconFile} tono="sun" valor={r.total} etiqueta="Documentos con vencimiento" nota={`${r.porVencer} por vencer`} style={delay(3)} />
+      </div>
+      <Seccion Icon={IconUsers} tono="accent" titulo="Tu equipo de un vistazo" nota="Personas por área y estado de sus documentos" id="h-equipo" style={delay(3)}>
+        <div className="grid gap-5">
+          <ul className="m-0 grid list-none gap-2.5 p-0" aria-label="Trabajadores por área">
+            {porArea.map(([a, n], i) => (
+              <li key={a} className="grid grid-cols-[minmax(0,8rem)_1fr_auto] items-center gap-3 text-sm">
+                <span className="truncate font-semibold">{a}</span>
+                <Progreso valor={n} max={porArea[0][1]} etiqueta={`${a}: ${n} trabajadores`} color={i === 0 ? 'var(--ss-brand)' : 'var(--ss-sun)'} alto={12} />
+                <span className="tnum w-6 text-right font-display font-extrabold">{n}</span>
+              </li>
+            ))}
+          </ul>
+          <Apilada titulo="Estado de los documentos del equipo" partes={[
+            { id: 'ok', etiqueta: 'Al día', valor: r.alDia, color: 'var(--ss-ok)' },
+            { id: 'pv', etiqueta: 'Por vencer', valor: r.porVencer, color: 'var(--ss-sun)' },
+            { id: 'v', etiqueta: 'Vencidos', valor: r.vencidos, color: 'var(--ss-bad)' },
+          ]} />
+        </div>
+      </Seccion>
     </div>
   );
 }

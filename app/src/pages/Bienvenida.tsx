@@ -99,7 +99,7 @@ export default function Bienvenida() {
             </ul>
             <div className="flex flex-wrap justify-between gap-3 pt-2">
               <Button variant="secondary" icon={<IconArrowLeft />} onClick={() => setPaso(1)}>Atrás</Button>
-              <Button onClick={terminar}>Crear mi empresa</Button>
+              <Button onClick={terminar}>Empezar con mis datos</Button>
             </div>
           </div>
         )}

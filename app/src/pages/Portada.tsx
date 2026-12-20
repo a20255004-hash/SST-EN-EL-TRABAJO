@@ -68,7 +68,7 @@ export default function Portada() {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-brand px-7 py-3 text-s0 font-bold text-on-brand shadow-[0_10px_24px_rgb(26_27_24/.25)] transition-[transform,background] hover:-translate-y-0.5 hover:bg-brand-strong">
-              Crear mi empresa<IconArrowRight />
+              Empezar gratis<IconArrowRight />
             </Link>
             <Button variant="secondary" onClick={probar}>Explorar con datos de ejemplo</Button>
           </div>
@@ -209,9 +209,9 @@ export default function Portada() {
       <section aria-labelledby="h-cierre" className="bg-amanecer on-amanecer grid overflow-hidden rounded-xl lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
         <div className="grid content-center gap-5 p-8 sm:p-12">
           <h2 id="h-cierre" className="text-s4">Empieza hoy y ordena a tu ritmo</h2>
-          <p className="max-w-prose opacity-95">Crea tu empresa en dos minutos, o recórrela primero con datos de ejemplo.</p>
+          <p className="max-w-prose opacity-95">Arma tu panel en dos minutos, o recórrelo primero con datos de ejemplo.</p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-7 py-3 font-bold text-[#1A1B18] hover:bg-[#ecebe5]">Crear mi empresa<IconArrowRight /></Link>
+            <Link to="/bienvenida" className="hit inline-flex items-center gap-2 rounded-pill bg-[#ffffff] px-7 py-3 font-bold text-[#1A1B18] hover:bg-[#ecebe5]">Empezar gratis<IconArrowRight /></Link>
             <button type="button" onClick={probar} className="hit inline-flex items-center rounded-pill border-2 border-[#ffffff] px-6 py-3 font-bold text-[#ffffff] hover:bg-[#ffffff22]">Explorar con ejemplos</button>
           </div>
         </div>

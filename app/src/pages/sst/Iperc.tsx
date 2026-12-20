@@ -4,7 +4,9 @@ import { Card } from '@/components/ui/Card';
 import { PageHero } from '@/components/ui/PageHero';
 import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { Input, Select, Textarea } from '@/components/ui/Field';
-import { IconEdit, IconFile, IconPlus, IconTrash } from '@/components/ui/icons';
+import { IconAlert, IconCheck, IconEdit, IconFile, IconGrid, IconPlus, IconShield, IconTrash } from '@/components/ui/icons';
+import { Donut } from '@/components/charts/Donut';
+import { Kpi, Seccion } from '@/components/ui/Panel';
 import { EmptyState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
 import { Volver } from '@/components/ui/Volver';
@@ -65,6 +67,9 @@ export default function Iperc() {
   const [dlg, setDlg] = useState<{ p: Peligro | null } | null>(null);
   const [borrar, setBorrar] = useState<Peligro | null>(null);
   const filas = [...estado.iperc].sort((a, b) => valorRiesgo(b.probabilidad, b.severidad) - valorRiesgo(a.probabilidad, a.severidad));
+  const porNivel = (n: string[]) => estado.iperc.filter((x) => n.includes(nivelRiesgo(valorRiesgo(x.probabilidad, x.severidad)))).length;
+  const criticos = porNivel(['importante', 'intolerable']);
+  const controlados = estado.iperc.filter((x) => x.estado === 'controlado').length;
   const celda = (p: number, s: number) => estado.iperc.filter((x) => x.probabilidad === p && x.severidad === s).length;
 
   return (
@@ -77,22 +82,36 @@ export default function Iperc() {
       </PageHero>
 
       {estado.iperc.length > 0 && (
-        <Card className="enter no-print" style={delay(1)} aria-labelledby="h-mapa">
-          <h2 id="h-mapa" className="text-s1">Mapa de calor</h2>
-          <p className="mb-3 text-sm text-muted">Cuántos peligros hay en cada combinación. Arriba a la derecha es lo más urgente.</p>
-          <div className="grid max-w-md grid-cols-[auto_repeat(4,1fr)] gap-1.5 text-center text-sm" role="table" aria-label="Mapa de calor de riesgos">
-            {[4, 3, 2, 1].map((pr) => (
-              <div key={pr} role="row" className="contents">
-                <span role="rowheader" className="grid place-items-center pr-2 text-xs text-muted">{PROBABILIDAD[pr]}</span>
-                {[1, 2, 3, 4].map((sv) => {
-                  const n = celda(pr, sv); const nv = NIVELES[nivelRiesgo(pr * sv)];
-                  return <span key={sv} role="cell" aria-label={`Probabilidad ${PROBABILIDAD[pr]}, severidad ${SEVERIDAD[sv]}: ${n}`} className={`grid aspect-square place-items-center rounded-md font-bold ${nv.cls} ${n ? '' : 'opacity-45'}`}>{n || ''}</span>;
-                })}
-              </div>
-            ))}
-            <span />{[1, 2, 3, 4].map((sv) => <span key={sv} className="pt-1 text-xs text-muted">{SEVERIDAD[sv]}</span>)}
+        <div className="no-print grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <Seccion Icon={IconGrid} tono="accent" titulo="Mapa de calor" nota="Cuántos peligros hay en cada combinación. Arriba a la derecha es lo más urgente." id="h-mapa" style={delay(1)}>
+            <div className="mx-auto grid max-w-md grid-cols-[auto_repeat(4,1fr)] gap-1.5 text-center text-sm" role="table" aria-label="Mapa de calor de riesgos">
+              {[4, 3, 2, 1].map((pr) => (
+                <div key={pr} role="row" className="contents">
+                  <span role="rowheader" className="grid place-items-center pr-2 text-xs text-muted">{PROBABILIDAD[pr]}</span>
+                  {[1, 2, 3, 4].map((sv) => {
+                    const n = celda(pr, sv); const nv = NIVELES[nivelRiesgo(pr * sv)];
+                    return <span key={sv} role="cell" aria-label={`Probabilidad ${PROBABILIDAD[pr]}, severidad ${SEVERIDAD[sv]}: ${n}`} className={`grid aspect-square place-items-center rounded-lg font-display text-lg font-extrabold ${nv.cls} ${n ? 'shadow-md ring-2 ring-[color:var(--ss-surface)]' : 'opacity-45'}`}>{n || ''}</span>;
+                  })}
+                </div>
+              ))}
+              <span />{[1, 2, 3, 4].map((sv) => <span key={sv} className="pt-1 text-xs text-muted">{SEVERIDAD[sv]}</span>)}
+            </div>
+          </Seccion>
+          <div className="grid gap-4">
+            <div className="grid grid-cols-2 gap-4">
+              <Kpi Icon={IconAlert} tono="bad" valor={criticos} etiqueta="Importantes o intolerables" nota={criticos ? 'Actúa primero aquí' : 'Ninguno pendiente'} style={delay(2)} />
+              <Kpi Icon={IconCheck} tono="ok" valor={`${controlados}/${estado.iperc.length}`} etiqueta="Con control aplicado" nota="Estado «Controlado»" style={delay(2)} />
+            </div>
+            <Seccion Icon={IconShield} tono="ink" titulo="Peligros por nivel" id="h-niveles" style={delay(3)}>
+              <Donut titulo="Peligros por nivel de riesgo" etiquetaCentro="peligros" partes={[
+                { id: 'ok', etiqueta: 'Trivial o tolerable', valor: porNivel(['trivial', 'tolerable']), color: 'var(--ss-ok)' },
+                { id: 'mod', etiqueta: 'Moderado', valor: porNivel(['moderado']), color: 'var(--ss-sun)' },
+                { id: 'imp', etiqueta: 'Importante', valor: porNivel(['importante']), color: 'var(--ss-accent)' },
+                { id: 'int', etiqueta: 'Intolerable', valor: porNivel(['intolerable']), color: 'var(--ss-bad)' },
+              ]} />
+            </Seccion>
           </div>
-        </Card>
+        </div>
       )}
 
       {filas.length === 0 ? (
@@ -103,13 +122,13 @@ export default function Iperc() {
         <Card className="enter hidden overflow-x-auto md:block print:block" style={delay(2)}>
           <table className="w-full min-w-[56rem] border-collapse text-left text-sm">
             <caption className="sr-only">Matriz IPERC, ordenada del riesgo más alto al más bajo</caption>
-            <thead><tr className="border-b-2 border-line text-muted">
+            <thead><tr className="border-b-2 border-line bg-surface-2/70 text-muted">
               {['Nivel', 'Área y actividad', 'Peligro → riesgo', 'Medidas de control', 'Responsable', 'Estado'].map((h) => <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>)}
               <th scope="col" className="no-print px-3 py-2"><span className="sr-only">Acciones</span></th>
             </tr></thead>
             <tbody>
               {filas.map((p) => (
-                <tr key={p.id} className="border-b border-line align-top">
+                <tr key={p.id} className="border-b border-line align-top transition-colors hover:bg-sun-soft/40">
                   <td className="px-3 py-3"><Nivel p={p.probabilidad} s={p.severidad} /></td>
                   <td className="px-3 py-3"><strong>{p.actividad}</strong><br /><span className="text-muted">{p.area}</span></td>
                   <td className="px-3 py-3">{p.peligro}<br /><span className="text-muted">→ {p.riesgo}</span></td>

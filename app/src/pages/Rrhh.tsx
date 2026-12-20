@@ -3,7 +3,9 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Dialog } from '@/components/ui/Dialog';
 import { Input, Select, Textarea } from '@/components/ui/Field';
-import { IconAlert, IconCalendar, IconCheck, IconClock, IconInfo } from '@/components/ui/icons';
+import { IconAlert, IconBriefcase, IconCalendar, IconCheck, IconClock, IconInfo } from '@/components/ui/icons';
+import { Kpi, Seccion, filaCls } from '@/components/ui/Panel';
+import { MESES } from '@/data/catalogo';
 import { PageHero } from '@/components/ui/PageHero';
 import { useToast } from '@/components/ui/Toast';
 import { REGIMENES } from '@/data/catalogo';
@@ -26,6 +28,8 @@ export default function Rrhh() {
   const [marcando, setMarcando] = useState<ObligacionRrhh | null>(null);
   const [fecha, setFecha] = useState(hoy);
   const [nota, setNota] = useState('');
+  const aplican = lista.filter((o) => o.aplica);
+  const cumplidas = aplican.filter((o) => hecho(o)).length;
   const regInfo = REGIMENES.find((r) => r.id === regimen)!;
 
   return (
@@ -65,6 +69,31 @@ export default function Rrhh() {
         </Card>
       )}
 
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <div className="grid grid-cols-2 gap-4">
+          <Kpi Icon={IconBriefcase} tono="ink" valor={aplican.length} etiqueta="Fechas que te tocan" nota={`Régimen ${regInfo.nombre.toLowerCase()}`} destacado style={delay(2)} />
+          <Kpi Icon={IconCheck} tono="ok" valor={cumplidas} etiqueta="Cumplidas" nota={`${aplican.length - cumplidas} pendientes`} style={delay(3)} />
+        </div>
+        <Seccion Icon={IconCalendar} tono="accent" titulo={`Tu año ${anio} de un vistazo`} nota="CTS en amarillo, gratificaciones en naranja" id="h-linea" style={delay(3)}>
+          <ol aria-label="Fechas por mes" className="m-0 grid list-none grid-cols-6 gap-1.5 p-0 sm:grid-cols-12">
+            {MESES.map((m, i) => {
+              const aqui = lista.filter((o) => o.aplica && Number(o.fecha.slice(5, 7)) - 1 === i);
+              const mesHoy = Number(hoy.slice(5, 7)) - 1 === i;
+              return (
+                <li key={m} aria-label={`${m}: ${aqui.length ? aqui.map((o) => o.titulo).join(', ') : 'sin fechas'}`} className={`grid min-w-0 content-start justify-items-center gap-1.5 rounded-lg px-1 pb-2 pt-1.5 ${mesHoy ? 'bg-sun-soft ring-2 ring-sun' : 'bg-surface-2/60'}`}>
+                  <span className={`text-[11px] font-bold uppercase ${mesHoy ? 'text-ink' : 'text-muted'}`}>{m.slice(0, 3)}</span>
+                  <span className="grid min-h-[2.5rem] content-end justify-items-center gap-1">
+                    {aqui.length === 0 ? <span aria-hidden className="size-1.5 rounded-full bg-line-strong/50" /> : aqui.map((o) => (
+                      <span key={o.clave} aria-hidden className={`grid size-6 place-items-center rounded-full text-[#ffffff] ${hecho(o) ? 'bg-ok' : o.tipo === 'cts' ? 'bg-sun !text-[#3d2a00]' : 'bg-accent'}`}>{hecho(o) ? <IconCheck width={13} height={13} /> : <IconCalendar width={13} height={13} />}</span>
+                    ))}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        </Seccion>
+      </div>
+
       <section aria-labelledby="h-cal" className="grid gap-3">
         <h2 id="h-cal" className="text-s2">Calendario {anio}</h2>
         <ol className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
@@ -74,7 +103,7 @@ export default function Rrhh() {
             const vencida = o.aplica && !h && dias < 0;
             return (
               <li key={o.clave} className="enter" style={delay(i + 3)}>
-                <Card as="article" aria-labelledby={`o-${o.clave}`} className={`h-full ${!o.aplica ? 'opacity-80' : ''}`}>
+                <Card as="article" aria-labelledby={`o-${o.clave}`} className={`h-full !pl-7 ${filaCls(!o.aplica ? 'ink' : h ? 'ok' : vencida ? 'bad' : 'sun')} ${!o.aplica ? 'opacity-80' : ''}`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
                       <span aria-hidden className={`grid size-12 shrink-0 place-items-center rounded-lg font-display font-extrabold ${o.tipo === 'cts' ? 'bg-brand-soft text-brand' : 'bg-accent-soft text-accent'}`}><IconCalendar width={24} height={24} /></span>

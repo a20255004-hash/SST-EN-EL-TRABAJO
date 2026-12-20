@@ -5,7 +5,9 @@ import { PageHero } from '@/components/ui/PageHero';
 import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { FirmaPad } from '@/components/ui/FirmaPad';
 import { Input, Select } from '@/components/ui/Field';
-import { IconCheck, IconFile, IconPlus, IconTrash } from '@/components/ui/icons';
+import { IconCheck, IconClock, IconFile, IconPen, IconPlus, IconTrash, IconUsers } from '@/components/ui/icons';
+import { Anillo } from '@/components/charts/Anillo';
+import { Kpi, Seccion, filaCls } from '@/components/ui/Panel';
 import { EmptyState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
 import { Volver } from '@/components/ui/Volver';
@@ -134,7 +136,9 @@ export default function Capacitaciones() {
   const delAnio = estado.capacitaciones.filter((c) => c.fecha.startsWith(String(anio))).sort((a, b) => b.fecha.localeCompare(a.fecha));
   const todas = [...estado.capacitaciones].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const n = delAnio.length;
-  const pct = Math.min(100, Math.round((n / MINIMAS) * 100));
+  const horas = Math.round(delAnio.reduce((a, c) => a + (Number(c.horas) || 0), 0) * 10) / 10;
+  const asistencias = todas.reduce((a, c) => a + c.asistentes.length, 0);
+  const pendientes = todas.reduce((a, c) => a + c.asistentes.filter((x) => !x.firma).length, 0);
   const ver = verId ? estado.capacitaciones.find((c) => c.id === verId) : undefined;
 
   if (ver) return <div className="grid gap-5"><Constancia cap={ver} onBack={() => setVerId(null)} /></div>;
@@ -151,18 +155,24 @@ export default function Capacitaciones() {
         La ley pide al menos {MINIMAS} capacitaciones al año. Deben darse en horario de trabajo y sin costo para el trabajador (la inducción al ingresar o al cambiar de puesto, de forma presencial). Registra cada una y recoge la firma en pantalla.
       </PageHero>
 
-      <Card tone={n >= MINIMAS ? 'soft' : 'plain'} className="enter" style={delay(1)}>
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="text-s1">Mínimo del {anio}</h2>
-          <p className="tnum font-display text-s3 font-extrabold">{n} de {MINIMAS}</p>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <Seccion Icon={IconCheck} tono={n >= MINIMAS ? 'ok' : 'sun'} titulo={`Mínimo del ${anio}`} nota={n >= MINIMAS ? 'Ya cumples el mínimo este año.' : `Te faltan ${MINIMAS - n} para llegar al mínimo.`} id="h-min" style={delay(1)}>
+          <div className="flex flex-wrap items-center gap-5">
+            <Anillo valor={Math.min(n, MINIMAS)} max={MINIMAS} tam={104} etiqueta="Capacitaciones del año frente al mínimo" centro={`${n}/${MINIMAS}`} color={n >= MINIMAS ? 'var(--ss-ok)' : 'var(--ss-sun)'} />
+            <ol aria-label="Casillas del mínimo anual" className="m-0 flex min-w-0 flex-1 list-none gap-2 p-0">
+              {Array.from({ length: MINIMAS }, (_, i) => (
+                <li key={i} aria-label={i < n ? `Capacitación ${i + 1}: hecha` : `Capacitación ${i + 1}: pendiente`} className={`grid h-16 min-w-0 flex-1 place-items-center rounded-xl border-2 ${i < n ? 'border-transparent bg-ok text-[#ffffff] shadow-md' : 'border-dashed border-line-strong text-muted'}`}>
+                  {i < n ? <IconCheck width={26} height={26} /> : <span className="font-display text-lg font-extrabold">{i + 1}</span>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Seccion>
+        <div className="grid grid-cols-2 gap-4">
+          <Kpi Icon={IconClock} tono="accent" valor={`${horas} h`} etiqueta="Horas de formación" nota={`${todas.length} registradas`} style={delay(2)} />
+          <Kpi Icon={IconPen} tono={pendientes ? 'bad' : 'ok'} valor={pendientes} etiqueta="Firmas pendientes" nota={`${asistencias} asistencias`} style={delay(3)} />
         </div>
-        <div role="progressbar" aria-label="Capacitaciones del año frente al mínimo" aria-valuenow={Math.min(n, MINIMAS)} aria-valuemin={0} aria-valuemax={MINIMAS} className="mt-3 h-3 overflow-hidden rounded-pill bg-surface-2">
-          <div className={`h-full rounded-pill transition-[width] duration-[var(--ss-dur-slow)] ${n >= MINIMAS ? 'bg-ok' : 'bg-brand'}`} style={{ width: `${pct}%` }} />
-        </div>
-        <p className="mt-2 flex items-center gap-2 text-sm font-medium">
-          {n >= MINIMAS ? <><IconCheck width={18} height={18} className="text-ok" /> Ya cumples el mínimo este año.</> : `Te faltan ${MINIMAS - n} para llegar al mínimo.`}
-        </p>
-      </Card>
+      </div>
 
       {todas.length === 0 ? (
         <EmptyState title="Aún no registras capacitaciones" action={<Button icon={<IconPlus />} onClick={() => setNueva(true)}>Registrar la primera</Button>}>
@@ -174,7 +184,7 @@ export default function Capacitaciones() {
             const firmados = c.asistentes.filter((a) => a.firma).length;
             return (
               <li key={c.id} className="enter" style={delay(Math.min(i + 2, 8))}>
-                <Card as="article" aria-labelledby={`cap-${c.id}`}>
+                <Card as="article" aria-labelledby={`cap-${c.id}`} className={`!pl-7 ${filaCls(firmados === c.asistentes.length ? 'ok' : 'sun')}`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <h2 id={`cap-${c.id}`} className="text-s1">{c.tema}</h2>
@@ -187,8 +197,8 @@ export default function Capacitaciones() {
                       const t = estado.trabajadores.find((x) => x.id === a.trabajadorId);
                       const nom = t ? nombreCompleto(t) : 'Persona eliminada';
                       return (
-                        <li key={a.trabajadorId} className="flex items-center justify-between gap-2 rounded-lg bg-surface-2 px-3 py-2">
-                          <span className="min-w-0 truncate font-medium">{nom}</span>
+                        <li key={a.trabajadorId} className="flex items-center justify-between gap-2 rounded-lg border border-line bg-surface/60 px-3 py-2"><IconUsers aria-hidden width={18} height={18} className="shrink-0 text-muted" />
+                          <span className="min-w-0 flex-1 truncate font-medium">{nom}</span>
                           {a.firma ? (
                             <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-ok"><IconCheck width={16} height={16} /> Firmó {a.firmadoEn ? formatDate(a.firmadoEn) : ''}</span>
                           ) : (

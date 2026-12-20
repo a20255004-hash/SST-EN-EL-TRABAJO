@@ -3,8 +3,8 @@ import type { HTMLAttributes } from 'react';
 type Props = HTMLAttributes<HTMLElement> & { as?: 'section' | 'article' | 'div'; tone?: 'plain' | 'soft' | 'hero' };
 
 const tones = {
-  plain: 'bg-surface border border-line shadow-md',
-  soft: 'bg-brand-soft border border-line shadow-sm',
+  plain: 'cristal',
+  soft: 'border border-line shadow-sm bg-[linear-gradient(135deg,var(--ss-sun-soft),var(--ss-surface)_60%,var(--ss-accent-soft))]',
   hero: 'bg-amanecer on-amanecer shadow-lg',
 };
 

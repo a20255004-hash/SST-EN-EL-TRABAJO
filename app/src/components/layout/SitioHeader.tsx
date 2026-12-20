@@ -37,7 +37,7 @@ export function SitioHeader({ pagina }: { pagina: 'inicio' | 'precios' }) {
         <div className="flex items-center gap-1.5 sm:gap-2">
           {pagina === 'inicio' && <Link to="/precios" className="hit inline-flex items-center rounded-pill px-2 text-sm font-semibold hover:bg-surface-2 sm:px-2.5 lg:hidden">Precios</Link>}
           <Link to="/bienvenida" className="hit inline-flex items-center gap-1.5 rounded-pill bg-brand px-3.5 text-sm font-bold text-on-brand shadow-md transition-[background,transform] hover:-translate-y-px hover:bg-brand-strong sm:px-5">
-            <span className="sm:hidden">Empezar</span><span className="hidden sm:inline">Crear mi empresa</span><IconArrowRight width={16} height={16} className="hidden sm:block" />
+            <span className="sm:hidden">Empezar</span><span className="hidden sm:inline">Empezar gratis</span><IconArrowRight width={16} height={16} className="hidden sm:block" />
           </Link>
           <ThemeToggle />
         </div>

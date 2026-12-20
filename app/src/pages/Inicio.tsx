@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Spot, type TemaArte } from '@/components/art/Spot';
 import { Anillo } from '@/components/charts/Anillo';
 import { Barras } from '@/components/charts/Barras';
+import { filaCls } from '@/components/ui/Panel';
 import { Donut } from '@/components/charts/Donut';
 import { RadialScore } from '@/components/charts/RadialScore';
 import { Avatar } from '@/components/ui/Avatar';
@@ -130,7 +131,7 @@ export default function Inicio() {
             ) : (
               <ul className="m-0 grid list-none gap-3 p-0">
                 {proximos.slice(0, 3).map((v) => (
-                  <li key={v.doc.id} className="grid gap-2 rounded-lg bg-surface-2 p-3.5">
+                  <li key={v.doc.id} className={`grid gap-2 p-3.5 pl-5 ${filaCls(v.estado === 'vencido' ? 'bad' : 'warn')}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-semibold">{v.tipo.nombre}</p><Estado estado={v.estado} /></div>
                     <p className="flex items-center gap-2 text-sm text-muted">
                       <Avatar t={v.trabajador} size={24} />
@@ -156,7 +157,7 @@ export default function Inicio() {
               <ol className="m-0 grid list-none gap-2 p-0">
                 {idx.pendientes.slice(0, 5).map((c, i) => (
                   <li key={c.id}>
-                    <Link to={c.enlace} className="group flex items-center gap-3 rounded-lg bg-surface-2 p-3 transition-[transform,box-shadow] duration-[var(--ss-dur-base)] hover:-translate-y-0.5 hover:shadow-md">
+                    <Link to={c.enlace} className={`modulo group flex items-center gap-3 p-3 pl-5 ${filaCls(i < 2 ? 'bad' : 'sun')}`}>
                       <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-pill bg-brand font-display text-sm font-extrabold text-on-brand">{i + 1}</span>
                       <span className="flex-1 text-sm"><span className="font-semibold">{c.nombre}: </span>{c.falta}</span>
                       <IconArrowRight className="shrink-0 text-brand transition-transform group-hover:translate-x-1" width={18} height={18} />
@@ -190,7 +191,7 @@ export default function Inicio() {
             {reciente.length === 0 ? <p className="mt-2 text-muted">Aún no hay movimientos.</p> : (
               <ul className="m-0 mt-3 grid list-none gap-2 p-0">
                 {reciente.map((m) => (
-                  <li key={m.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-surface-2 px-3.5 py-2.5 text-sm">
+                  <li key={m.id} className="relative flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line bg-surface/60 px-3.5 py-2.5 text-sm"><span aria-hidden className="size-2.5 shrink-0 rounded-full bg-sun shadow-[0_0_0_3px_var(--ss-sun-soft)]" />
                     <time dateTime={m.cuando} className="tnum font-semibold text-muted">{m.dia === hoy ? 'Hoy' : formatDate(m.dia)} · {m.hora}</time>
                     <span className="font-semibold">{m.accion}</span>
                     <span className="text-muted">{CATEGORIAS_ACTIVIDAD[m.categoria]}</span>
@@ -205,7 +206,7 @@ export default function Inicio() {
             <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3 lg:grid-cols-4">
               {ATAJOS.map((a, i) => (
                 <li key={a.to} className="enter" style={delay(9 + i)}>
-                  <Link to={a.to} className="group grid h-full justify-items-center gap-1 rounded-xl border border-line bg-surface p-3 text-center shadow-sm transition-[transform,box-shadow] duration-[var(--ss-dur-base)] hover:-translate-y-1 hover:shadow-lg">
+                  <Link to={a.to} className="modulo cristal group grid h-full justify-items-center gap-1 rounded-xl p-3 text-center">
                     <Spot tema={a.tema} className="w-full max-w-36 transition-transform duration-[var(--ss-dur-slow)] group-hover:scale-105" />
                     <span className="text-sm font-semibold">{a.titulo}</span>
                   </Link>

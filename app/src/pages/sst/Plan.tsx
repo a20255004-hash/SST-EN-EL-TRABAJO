@@ -4,7 +4,9 @@ import { Card } from '@/components/ui/Card';
 import { PageHero } from '@/components/ui/PageHero';
 import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { Input, Select } from '@/components/ui/Field';
-import { IconCheck, IconPlus, IconTrash } from '@/components/ui/icons';
+import { IconCalendar, IconCheck, IconPlus, IconTrash } from '@/components/ui/icons';
+import { Anillo } from '@/components/charts/Anillo';
+import { Apilada, Seccion, filaCls } from '@/components/ui/Panel';
 import { EmptyState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
 import { Volver } from '@/components/ui/Volver';
@@ -54,6 +56,8 @@ export default function Plan() {
   const hechas = estado.plan.filter((a) => a.hechaEn).length;
   const pct = estado.plan.length ? Math.round((hechas / estado.plan.length) * 100) : 0;
   const hoyMes = mesActual();
+  const colores = ['var(--ss-brand)', 'var(--ss-sun)', 'var(--ss-accent)', 'var(--ss-ok)', 'var(--ss-line-strong)', 'var(--ss-bad)'];
+  const porCategoria = Object.entries(CATEGORIAS_PLAN).map(([k, l], j) => ({ id: k, etiqueta: l, valor: estado.plan.filter((a) => a.categoria === k).length, color: colores[j % colores.length] })).filter((x) => x.valor > 0);
 
   const alternar = (a: ActividadPlan) => {
     guardar('plan', { ...a, hechaEn: a.hechaEn ? undefined : todayISO() }, `Plan: ${a.titulo}`);
@@ -75,15 +79,29 @@ export default function Plan() {
         </EmptyState>
       ) : (
         <>
-          <Card className="enter" style={delay(1)}>
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 className="text-s1">Avance del año</h2>
-              <p className="tnum font-display text-s2 font-extrabold">{hechas} de {estado.plan.length} <span className="text-base font-semibold text-muted">· {pct}%</span></p>
+          <Seccion Icon={IconCalendar} tono="sun" titulo="Avance del año" nota={`${hechas} de ${estado.plan.length} actividades hechas`} id="h-avance" style={delay(1)}>
+            <div className="grid items-center gap-5 md:grid-cols-[auto_minmax(0,1fr)]">
+              <div className="mx-auto grid place-items-center"><Anillo valor={hechas} max={estado.plan.length} tam={112} etiqueta="Avance del plan anual" centro={`${pct}%`} color="var(--ss-sun)" /></div>
+              <div className="grid gap-4">
+                <ol aria-label="Actividades por mes" className="m-0 grid list-none grid-cols-6 gap-1.5 p-0 sm:grid-cols-12">
+                  {MESES.map((m, i) => {
+                    const acts = estado.plan.filter((a) => a.mes === i);
+                    return (
+                      <li key={m} aria-label={`${m}: ${acts.filter((a) => a.hechaEn).length} de ${acts.length} hechas`} className={`grid min-w-0 content-start justify-items-center gap-1.5 rounded-lg px-1 pb-2 pt-1.5 ${i === hoyMes ? 'bg-sun-soft ring-2 ring-sun' : 'bg-surface-2/60'}`}>
+                        <span className={`text-[11px] font-bold uppercase ${i === hoyMes ? 'text-ink' : 'text-muted'}`}>{m.slice(0, 3)}</span>
+                        <span className="grid min-h-[3.25rem] content-end justify-items-center gap-1">
+                          {acts.length === 0 ? <span aria-hidden className="size-1.5 rounded-full bg-line-strong/50" /> : acts.map((a) => (
+                            <span key={a.id} aria-hidden className={`grid size-4 place-items-center rounded-full ${a.hechaEn ? 'bg-ok text-[#ffffff]' : 'border-2 border-line-strong bg-surface'}`}>{a.hechaEn && <IconCheck width={10} height={10} />}</span>
+                          ))}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <Apilada titulo="Actividades por categoría" partes={porCategoria} />
+              </div>
             </div>
-            <div role="progressbar" aria-label="Avance del plan anual" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} className="mt-3 h-3 overflow-hidden rounded-pill bg-surface-2">
-              <div className="h-full rounded-pill bg-brand transition-[width] duration-[var(--ss-dur-slow)]" style={{ width: `${pct}%` }} />
-            </div>
-          </Card>
+          </Seccion>
 
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {MESES.map((m, i) => {
@@ -98,7 +116,7 @@ export default function Plan() {
                   {acts.length === 0 ? <p className="text-sm text-muted">Nada programado este mes.</p> : (
                     <ul className="grid gap-2">
                       {acts.map((a) => (
-                        <li key={a.id} className="flex items-start gap-2 rounded-lg bg-surface-2 p-3">
+                        <li key={a.id} className={`flex items-start gap-2 p-3 pl-4 ${filaCls(a.hechaEn ? 'ok' : i < hoyMes ? 'bad' : 'sun')}`}>
                           <button type="button" role="checkbox" aria-checked={!!a.hechaEn} aria-label={`${a.titulo}: ${a.hechaEn ? 'hecha' : 'pendiente'}`} onClick={() => alternar(a)}
                             className={`hit grid shrink-0 place-items-center rounded-lg border-2 ${a.hechaEn ? 'border-ok bg-ok text-on-brand' : 'border-line-strong bg-surface'}`}>
                             {a.hechaEn && <IconCheck width={18} height={18} />}

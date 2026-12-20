@@ -4,7 +4,9 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Input } from '@/components/ui/Field';
 import { Segmented } from '@/components/ui/Segmented';
 import { EmptyState } from '@/components/ui/States';
-import { IconArrowRight, IconCheck, IconClock, IconFile, IconInfo } from '@/components/ui/icons';
+import { IconArrowRight, IconCheck, IconClipboard, IconClock, IconFile, IconInfo, IconPen, IconBell } from '@/components/ui/icons';
+import { Baldosa } from '@/components/sitio/Visuales';
+import { Apilada, Kpi, Seccion } from '@/components/ui/Panel';
 import { totalTrabajadores } from '@/data/comite';
 import { CATEGORIAS_PLANTILLA, PLANTILLAS, type CategoriaPlantilla } from '@/data/plantillas';
 import { useDatos } from '@/data/store';
@@ -31,7 +33,17 @@ export default function Plantillas() {
         Formatos que se llenan solos con los datos de tu empresa y que puedes imprimir o copiar. Son punto de partida: que los revise un abogado o un especialista en SST antes de usarlos.
       </PageHero>
 
-      <div className="enter grid gap-4 rounded-xl border border-line bg-surface p-4 shadow-md sm:p-5" style={delay(1)}>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+        <div className="grid grid-cols-2 gap-4">
+          <Kpi Icon={IconFile} tono="ink" valor={PLANTILLAS.length} etiqueta="Formatos en la biblioteca" nota="Se llenan con tus datos" destacado style={delay(1)} />
+          <Kpi Icon={IconCheck} tono="ok" valor={PLANTILLAS.filter((p) => p.aplica(n)).length} etiqueta="Te corresponden" nota={`Con ${n} ${n === 1 ? 'trabajador' : 'trabajadores'}`} style={delay(2)} />
+        </div>
+        <Seccion Icon={IconClipboard} tono="accent" titulo="Qué hay por tema" id="h-temas" style={delay(2)}>
+          <Apilada titulo="Plantillas por tema" partes={(Object.entries(CATEGORIAS_PLANTILLA) as [CategoriaPlantilla, string][]).map(([id, label], j) => ({ id, etiqueta: label, valor: PLANTILLAS.filter((p) => p.categoria === id).length, color: ['var(--ss-brand)', 'var(--ss-sun)', 'var(--ss-accent)', 'var(--ss-ok)', 'var(--ss-line-strong)', 'var(--ss-bad)'][j % 6] }))} alto={16} />
+        </Seccion>
+      </div>
+
+      <div className="enter cristal grid gap-4 rounded-xl p-4 sm:p-5" style={delay(1)}>
         <div className="grid gap-4 md:grid-cols-[minmax(0,22rem)_1fr] md:items-end">
           <Input label="Buscar una plantilla" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ej.: acta, EPP, política…" autoComplete="off" />
           <Segmented<CategoriaPlantilla | 'todas'> label="Tema" value={cat} onChange={setCat}
@@ -51,8 +63,9 @@ export default function Plantillas() {
             const aplica = p.aplica(n);
             return (
               <li key={p.id} className="enter" style={delay(i % 6 + 2)}>
-                <Link to={`/plantillas/${p.id}`} className="group flex h-full flex-col gap-3 rounded-xl border border-line bg-surface p-5 shadow-md transition-[transform,box-shadow] duration-[var(--ss-dur-base)] hover:-translate-y-1 hover:shadow-lg">
+                <Link to={`/plantillas/${p.id}`} className="modulo cristal group flex h-full flex-col gap-3 rounded-xl p-5">
                   <div className="flex flex-wrap items-center gap-2">
+                    <Baldosa Icon={{ documentos: IconFile, actas: IconPen, registros: IconClipboard, comunicacion: IconBell }[p.categoria]} tono={aplica ? 'sun' : 'ink'} className="!size-9 !rounded-lg" />
                     <span className="rounded-pill bg-brand-soft px-3 py-0.5 text-xs font-bold text-brand">{p.tipo}</span>
                     <span className="inline-flex items-center gap-1 text-xs font-medium text-muted"><IconClock width={14} height={14} />≈ {p.minutos} min</span>
                   </div>

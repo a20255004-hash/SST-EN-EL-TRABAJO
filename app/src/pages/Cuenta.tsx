@@ -6,7 +6,9 @@ import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { Input, Select } from '@/components/ui/Field';
 import { PageHero } from '@/components/ui/PageHero';
 import { useToast } from '@/components/ui/Toast';
-import { IconArrowRight, IconEdit, IconFile, IconInfo, IconLock, IconTrash } from '@/components/ui/icons';
+import { IconArrowRight, IconBuilding, IconEdit, IconFile, IconInfo, IconLock, IconShield, IconTrash, IconUsers } from '@/components/ui/icons';
+import { Baldosa } from '@/components/sitio/Visuales';
+import { Seccion } from '@/components/ui/Panel';
 import { REGIMENES, RUBROS } from '@/data/catalogo';
 import { totalTrabajadores } from '@/data/comite';
 import type { Empresa, Estado, Regimen } from '@/data/modelo';
@@ -98,16 +100,15 @@ export default function Cuenta() {
       </PageHero>
 
       <div className="grid gap-5 lg:grid-cols-6">
-        <Card className="enter lg:col-span-3" style={{ '--i': 1 } as React.CSSProperties}>
-          <h2 className="text-s2">Datos de la empresa</h2>
-          <dl className="m-0 mt-4 grid gap-4 sm:grid-cols-2">
+        <Seccion Icon={IconBuilding} tono="accent" titulo="Datos de la empresa" id="h-datos" className="lg:col-span-3" style={{ '--i': 1 } as React.CSSProperties}>
+          <dl className="m-0 grid gap-4 sm:grid-cols-2">
             <Dato k="RUC" v={emp.ruc} /><Dato k="Rubro" v={emp.rubro} />
             <Dato k="Tamaño (REMYPE)" v={REGIMENES.find((r) => r.id === emp.regimen)?.nombre ?? ''} />
             <Dato k="Trabajadores declarados" v={String(emp.trabajadores)} />
             <Dato k="Contacto" v={emp.contacto ?? ''} />
             <Dato k="En Buen Pie desde" v={emp.creadaEn ? formatDate(emp.creadaEn) : demo ? 'Empresa de ejemplo' : ''} />
           </dl>
-        </Card>
+        </Seccion>
 
         <Card tone="hero" className="enter lg:col-span-3" style={{ '--i': 2 } as React.CSSProperties}>
           <p className="text-sm font-bold uppercase tracking-widest opacity-90">Plan que te corresponde</p>
@@ -122,7 +123,7 @@ export default function Cuenta() {
 
         <Card className="enter lg:col-span-2" style={{ '--i': 3 } as React.CSSProperties}>
           <h2 className="text-s1">Tu prueba</h2>
-          {demo ? <p className="mt-2 text-muted">Estás en la empresa de ejemplo: aquí la prueba no corre. Crea tu empresa para empezarla.</p>
+          {demo ? <p className="mt-2 text-muted">Estás en la empresa de ejemplo: aquí la prueba no corre. Empieza con tus datos para activarla.</p>
             : dias === null ? <p className="mt-2 text-muted">Esta empresa no tiene fecha de creación registrada, así que no podemos contar la prueba.</p>
             : <>
               <p className="tnum mt-2 font-display text-s4 font-extrabold text-brand">{dias} {dias === 1 ? 'día' : 'días'}</p>
@@ -135,7 +136,7 @@ export default function Cuenta() {
           <h2 className="text-s1">Copia de seguridad</h2>
           <p className="mt-1 text-muted">Tus datos viven en este navegador. Si borras los datos del navegador o cambias de equipo, se pierden: descarga una copia cada mes y guárdala en un lugar seguro.</p>
           <dl className="m-0 mt-4 grid grid-cols-3 gap-3 text-center">
-            {[[activa, 'personas'], [estado.documentos.length, 'documentos'], [registros, 'registros SST']].map(([n, t]) => <div key={t} className="rounded-lg bg-surface-2 p-3"><dt className="sr-only">{t}</dt><dd className="m-0"><span className="tnum block font-display text-s3 font-extrabold">{n}</span><span className="text-sm text-muted">{t}</span></dd></div>)}
+            {([[activa, 'personas', IconUsers, 'sun'], [estado.documentos.length, 'documentos', IconFile, 'accent'], [registros, 'registros SST', IconShield, 'ok']] as const).map(([n, t, Ic, tono]) => <div key={t} className="grid justify-items-center gap-1 rounded-xl border border-line bg-surface/60 p-3"><Baldosa Icon={Ic} tono={tono} className="!size-9 !rounded-lg" /><dt className="sr-only">{t}</dt><dd className="m-0"><span className="tnum block font-display text-s3 font-extrabold">{n}</span><span className="text-sm text-muted">{t}</span></dd></div>)}
           </dl>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button icon={<IconFile />} onClick={exportar}>Descargar copia (.json)</Button>

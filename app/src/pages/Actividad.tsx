@@ -4,7 +4,9 @@ import { Input } from '@/components/ui/Field';
 import { PageHero } from '@/components/ui/PageHero';
 import { Segmented } from '@/components/ui/Segmented';
 import { EmptyState } from '@/components/ui/States';
-import { IconFile, IconInfo } from '@/components/ui/icons';
+import { IconCalendar, IconChart, IconFile, IconInfo, IconPulse } from '@/components/ui/icons';
+import { Barras } from '@/components/charts/Barras';
+import { Apilada, Kpi, Seccion } from '@/components/ui/Panel';
 import { useDatos } from '@/data/store';
 import { CATEGORIAS_ACTIVIDAD, filtrarMovimientos, movimientos, porDia, type CategoriaActividad } from '@/lib/actividad';
 import { aCsv } from '@/lib/csv';
@@ -28,6 +30,7 @@ export default function Actividad() {
   const lista = useMemo(() => filtrarMovimientos(todos, q, cat), [todos, q, cat]);
   const grupos = useMemo(() => porDia(lista), [lista]);
   const cuenta = (c: CategoriaActividad) => todos.filter((m) => m.categoria === c).length;
+  const semana = Array.from({ length: 7 }, (_, i) => { const d = addDays(hoy, i - 6); return { etiqueta: i === 6 ? 'Hoy' : formatDate(d).slice(0, 5), valor: todos.filter((m) => m.dia === d).length, tono: (i === 6 ? 'brand' : 'sun') as 'brand' | 'sun', actual: i === 6 }; });
   const presentes = (Object.keys(CATEGORIAS_ACTIVIDAD) as CategoriaActividad[]).filter((c) => cuenta(c) > 0);
 
   function exportar() {
@@ -45,7 +48,20 @@ export default function Actividad() {
         <EmptyState tema="actividad" title="Aún no hay actividad">Cuando agregues personas, documentos o registros de seguridad, aparecerán aquí.</EmptyState>
       ) : (
         <>
-          <div className="enter grid gap-4 rounded-xl border border-line bg-surface p-4 shadow-md sm:p-5" style={{ '--i': 1 } as React.CSSProperties}>
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+            <div className="grid grid-cols-2 content-start gap-4">
+              <Kpi Icon={IconPulse} tono="ink" valor={todos.length} etiqueta="Movimientos guardados" nota="Últimos registrados" destacado style={{ '--i': 1 } as React.CSSProperties} />
+              <Kpi Icon={IconCalendar} tono="sun" valor={todos.filter((m) => m.dia === hoy).length} etiqueta="Hoy" nota={`${presentes.length} ${presentes.length === 1 ? 'tipo' : 'tipos'} de movimiento`} style={{ '--i': 2 } as React.CSSProperties} />
+            </div>
+            <Seccion Icon={IconChart} tono="accent" titulo="Últimos 7 días" nota="Cuántas acciones se registraron cada día" id="h-semana" style={{ '--i': 2 } as React.CSSProperties}>
+              <div className="grid gap-4">
+                <div className="mx-auto w-full max-w-md"><Barras titulo="Acciones por día" unidad="acciones" alto={84} datos={semana} /></div>
+                <Apilada titulo="Movimientos por tipo" partes={presentes.map((c, j) => ({ id: c, etiqueta: CATEGORIAS_ACTIVIDAD[c], valor: cuenta(c), color: ['var(--ss-brand)', 'var(--ss-ok)', 'var(--ss-sun)', 'var(--ss-line-strong)', 'var(--ss-accent)', 'var(--ss-bad)'][j % 6] }))} />
+              </div>
+            </Seccion>
+          </div>
+
+          <div className="enter cristal grid gap-4 rounded-xl p-4 sm:p-5" style={{ '--i': 1 } as React.CSSProperties}>
             <div className="grid gap-4 md:grid-cols-[minmax(0,22rem)_1fr] md:items-end">
               <Input label="Buscar en la actividad" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ej.: EPP, nombre, acta…" autoComplete="off" />
               <Segmented<CategoriaActividad | 'todas'> label="Tipo de movimiento" value={cat} onChange={setCat}
@@ -65,7 +81,7 @@ export default function Actividad() {
                       <li key={m.id} className="relative grid gap-1 pb-4 last:pb-0 sm:grid-cols-[4.5rem_1fr] sm:gap-4">
                         <span aria-hidden className="absolute -left-[1.72rem] top-1.5 size-3 rounded-full border-2 border-brand bg-surface" />
                         <time dateTime={m.cuando} className="tnum text-sm font-semibold text-muted sm:pt-0.5">{m.hora}</time>
-                        <div className="rounded-xl border border-line bg-surface px-4 py-3 shadow-sm">
+                        <div className="cristal rounded-xl px-4 py-3">
                           <div className="flex flex-wrap items-center gap-2"><p className="font-bold">{m.accion}</p><span className={`rounded-pill px-2.5 py-0.5 text-xs font-semibold ${TONO[m.categoria]}`}>{CATEGORIAS_ACTIVIDAD[m.categoria]}</span></div>
                           {m.detalle && m.detalle !== m.accion && <p className="mt-0.5 text-sm text-muted">{m.detalle}</p>}
                         </div>

@@ -4,7 +4,8 @@ import { Card } from '@/components/ui/Card';
 import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { FirmaPad } from '@/components/ui/FirmaPad';
 import { Input, Select, Textarea } from '@/components/ui/Field';
-import { IconAlert, IconCheck, IconEdit, IconFile, IconPlus, IconTrash } from '@/components/ui/icons';
+import { IconAlert, IconCheck, IconEdit, IconFile, IconPlus, IconTrash, IconUsers, IconPen, IconCalendar } from '@/components/ui/icons';
+import { Apilada, Kpi, Seccion, filaCls } from '@/components/ui/Panel';
 import { PageHero } from '@/components/ui/PageHero';
 import { EmptyState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
@@ -187,6 +188,8 @@ export default function Comite() {
   const ver = verId ? estado.reuniones.find((r) => r.id === verId) : undefined;
   const reuniones = [...estado.reuniones].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const miembros = [...estado.miembros].sort((a, b) => Number(vigente(b, hoy)) - Number(vigente(a, hoy)) || a.nombre.localeCompare(b.nombre));
+  const firmasTotal = reuniones.reduce((a, r) => a + r.asistentes.length, 0);
+  const firmasHechas = reuniones.reduce((a, r) => a + r.asistentes.filter((x) => x.firma).length, 0);
   useEffect(() => { if (firmando) setFirma(null); }, [firmando]);
 
   if (ver) return <div className="grid gap-5"><Acta r={ver} onBack={() => setVerId(null)} /></div>;
@@ -212,6 +215,24 @@ export default function Comite() {
         <p role="note" className="enter flex items-start gap-2 rounded-lg bg-info-soft px-4 py-3 text-sm font-medium text-info" style={delay(1)}><IconAlert className="mt-0.5 shrink-0" width={18} height={18} />Aún no registras la reunión ordinaria de este mes.</p>
       )}
 
+      {miembros.length > 0 && (
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3">
+            <Kpi Icon={IconUsers} tono="ink" valor={c.vigentes.length} etiqueta={sup ? 'Supervisor vigente' : 'Miembros vigentes'} nota={sup ? 'Elegido por los trabajadores' : `${MIN_MIEMBROS} a ${MAX_MIEMBROS} titulares`} destacado style={delay(1)} />
+            <Kpi Icon={IconCalendar} tono="sun" valor={c.reunionesAnio} etiqueta="Reuniones este año" nota={c.reunionEsteMes ? 'Ya hubo una este mes' : 'Falta la de este mes'} style={delay(2)} />
+            <Kpi Icon={IconPen} tono="ok" valor={`${firmasHechas}/${firmasTotal}`} etiqueta="Firmas en actas" nota="Asistentes que firmaron" style={delay(3)} />
+          </div>
+          {!sup && (
+            <Seccion Icon={IconUsers} tono="accent" titulo="Paridad del comité" nota="La mitad por el empleador y la mitad por los trabajadores" id="h-paridad" style={delay(2)}>
+              <Apilada titulo="Miembros vigentes por representación" partes={[
+                { id: 'emp', etiqueta: 'Empleador', valor: c.vigentes.filter((m) => m.representa === 'empleador').length, color: 'var(--ss-accent)' },
+                { id: 'trab', etiqueta: 'Trabajadores', valor: c.vigentes.filter((m) => m.representa !== 'empleador').length, color: 'var(--ss-brand)' },
+              ]} alto={18} />
+            </Seccion>
+          )}
+        </div>
+      )}
+
       <section aria-labelledby="h-miembros" className="grid gap-3">
         <h2 id="h-miembros" className="text-s2">{sup ? 'Supervisor registrado' : 'Miembros'}</h2>
         {miembros.length === 0 ? (
@@ -224,7 +245,7 @@ export default function Comite() {
               const vig = vigente(m, hoy);
               return (
                 <li key={m.id} className="enter" style={delay(Math.min(i + 2, 8))}>
-                  <Card as="article" className="h-full !p-4" aria-label={m.nombre}>
+                  <Card as="article" className={`modulo h-full !p-4 !pl-6 ${filaCls(vig ? 'ok' : 'bad')}`} aria-label={m.nombre}>
                     <div className="flex items-start gap-3">
                       <span aria-hidden className={`grid size-11 shrink-0 place-items-center rounded-pill font-display font-extrabold ${m.representa === 'empleador' ? 'bg-accent-soft text-accent' : 'bg-brand-soft text-brand'}`}>{iniciales(m.nombre)}</span>
                       <div className="min-w-0 flex-1">
@@ -261,7 +282,7 @@ export default function Comite() {
                 const firmadas = r.asistentes.filter((a) => a.firma).length;
                 return (
                   <li key={r.id} className="enter" style={delay(Math.min(i + 2, 8))}>
-                    <Card as="article" aria-labelledby={`r-${r.id}`}>
+                    <Card as="article" aria-labelledby={`r-${r.id}`} className={`!pl-7 ${filaCls(q.hay ? 'ok' : 'bad')}`}>
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <h3 id={`r-${r.id}`} className="text-s1">Reunión {r.tipo === 'ordinaria' ? 'ordinaria' : 'extraordinaria'} · {formatDate(r.fecha)}</h3>

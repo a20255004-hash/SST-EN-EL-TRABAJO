@@ -4,7 +4,9 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { PageHero } from '@/components/ui/PageHero';
 import { Estado } from '@/components/ui/Estado';
-import { IconCheck, IconInfo, IconWhatsapp } from '@/components/ui/icons';
+import { IconAlert, IconBell, IconCalendar, IconCheck, IconClock, IconInfo, IconWhatsapp } from '@/components/ui/icons';
+import { Barras } from '@/components/charts/Barras';
+import { Apilada, Kpi, Seccion, filaCls } from '@/components/ui/Panel';
 import { Segmented } from '@/components/ui/Segmented';
 import { EmptyState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
@@ -28,6 +30,14 @@ export default function Vencimientos() {
   const r = resumen(estado);
   const lista = todos.filter((v) => cumple(filtro, v));
   const empresa = estado.empresa?.nombre ?? 'tu empresa';
+  const horizontes = [
+    { etiqueta: 'Vencidos', valor: todos.filter((v) => v.dias < 0).length, tono: 'bad' as const },
+    { etiqueta: '≤7 d', valor: todos.filter((v) => v.dias >= 0 && v.dias <= 7).length, tono: 'warn' as const },
+    { etiqueta: '≤15 d', valor: todos.filter((v) => v.dias > 7 && v.dias <= 15).length, tono: 'warn' as const },
+    { etiqueta: '≤30 d', valor: todos.filter((v) => v.dias > 15 && v.dias <= 30).length, tono: 'warn' as const },
+    { etiqueta: '≤90 d', valor: todos.filter((v) => v.dias > 30 && v.dias <= 90).length, tono: 'ok' as const },
+    { etiqueta: '+90 d', valor: todos.filter((v) => v.dias > 90).length, tono: 'ok' as const },
+  ];
 
   function avisar(v: Vencimiento) {
     if (v.umbral === null) return;
@@ -42,19 +52,21 @@ export default function Vencimientos() {
         Todo lo que vence, del más urgente al más lejano. Avisamos a 30, 15 y 7 días; tú decides cuándo mandar el mensaje por WhatsApp.
       </PageHero>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Card tone="plain" className="enter border-l-4 !border-l-bad" style={delay(1)} aria-label="Resumen: vencidos">
-          <p className="tnum font-display text-s5 font-extrabold text-bad">{r.vencidos}</p>
-          <p className="font-semibold">Vencidos</p><p className="text-sm text-muted">Hay que renovarlos ya.</p>
-        </Card>
-        <Card tone="plain" className="enter border-l-4 !border-l-warn" style={delay(2)} aria-label="Resumen: por vencer">
-          <p className="tnum font-display text-s5 font-extrabold text-warn">{r.porVencer}</p>
-          <p className="font-semibold">Vencen en 30 días o menos</p><p className="text-sm text-muted">{r.sinAvisar} sin avisar todavía.</p>
-        </Card>
-        <Card tone="plain" className="enter border-l-4 !border-l-ok" style={delay(3)} aria-label="Resumen: al día">
-          <p className="tnum font-display text-s5 font-extrabold text-ok">{r.alDia}</p>
-          <p className="font-semibold">Al día</p><p className="text-sm text-muted">Vigentes por más de 30 días.</p>
-        </Card>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        <div className="grid grid-cols-2 gap-4">
+          <Kpi Icon={IconAlert} tono="bad" valor={r.vencidos} etiqueta="Vencidos" nota="Hay que renovarlos ya." style={delay(1)} />
+          <Kpi Icon={IconClock} tono="sun" valor={r.porVencer} etiqueta="Vencen en 30 días o menos" nota={`${r.sinAvisar} sin avisar todavía.`} style={delay(2)} />
+          <Kpi Icon={IconCheck} tono="ok" valor={r.alDia} etiqueta="Al día" nota="Vigentes por más de 30 días." style={delay(3)} />
+          <Kpi Icon={IconBell} tono="ink" valor={r.sinAvisar} etiqueta="Avisos pendientes" nota="Con WhatsApp listo" style={delay(3)} destacado />
+        </div>
+        <Seccion Icon={IconCalendar} tono="accent" titulo="Cuándo vence todo" nota="Documentos agrupados por plazo" id="h-cuando" style={delay(2)}>
+          <div className="mx-auto max-w-md"><Barras titulo="Documentos por plazo de vencimiento" unidad="documentos" alto={110} datos={horizontes.map((h) => ({ etiqueta: h.etiqueta, valor: h.valor, tono: h.tono }))} /></div>
+          <div className="mt-3"><Apilada titulo="Estado general" partes={[
+            { id: 'v', etiqueta: 'Vencidos', valor: r.vencidos, color: 'var(--ss-bad)' },
+            { id: 'p', etiqueta: 'Por vencer', valor: r.porVencer, color: 'var(--ss-sun)' },
+            { id: 'o', etiqueta: 'Al día', valor: r.alDia, color: 'var(--ss-ok)' },
+          ]} /></div>
+        </Seccion>
       </div>
 
       <Segmented label="Filtrar vencimientos" value={filtro} onChange={setFiltro} options={[
@@ -80,9 +92,9 @@ export default function Vencimientos() {
             const ultimo = ultimoAviso(estado, v.doc.id);
             const tieneCel = !!normalizarCelular(v.trabajador.celular);
             return (
-              <li key={v.doc.id} className="enter grid gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm sm:grid-cols-[1fr_auto] sm:items-center sm:p-5" style={delay(Math.min(i, 8))}>
+              <li key={v.doc.id} className={`enter grid gap-3 p-4 pl-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-5 sm:pl-6 ${filaCls(v.estado === 'vencido' ? 'bad' : v.estado === 'por-vencer' ? 'warn' : 'ok')}`} style={delay(Math.min(i, 8))}>
                 <div className="flex min-w-0 items-start gap-3">
-                  <Avatar t={v.trabajador} />
+                  <div className="grid shrink-0 place-items-center"><Avatar t={v.trabajador} size={48} /></div>
                   <div className="grid min-w-0 gap-1">
                     <p className="font-semibold">{v.tipo.nombre}</p>
                     <p className="text-sm text-muted">

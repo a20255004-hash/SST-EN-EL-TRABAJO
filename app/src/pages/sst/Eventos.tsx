@@ -4,7 +4,9 @@ import { Card } from '@/components/ui/Card';
 import { PageHero } from '@/components/ui/PageHero';
 import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { Input, Select, Textarea } from '@/components/ui/Field';
-import { IconAlert, IconCheck, IconClock, IconLock, IconPlus, IconTrash } from '@/components/ui/icons';
+import { IconAlert, IconCheck, IconClock, IconLock, IconPlus, IconPulse, IconTrash } from '@/components/ui/icons';
+import { Donut } from '@/components/charts/Donut';
+import { Kpi, Seccion, filaCls } from '@/components/ui/Panel';
 import { Segmented } from '@/components/ui/Segmented';
 import { EmptyState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
@@ -93,6 +95,9 @@ export default function Eventos() {
   const todos = [...estado.eventos].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const lista = filtro === 'todos' ? todos : todos.filter((e) => GRUPO[e.tipo] === filtro);
   const conteo = (g: Exclude<Filtro, 'todos'>) => estado.eventos.filter((e) => GRUPO[e.tipo] === g).length;
+  const abiertos = estado.eventos.filter((e) => !e.cerradoEn).length;
+  const cerrados = estado.eventos.length - abiertos;
+  const vencidosEv = estado.eventos.filter((e) => !e.cerradoEn && e.plazo && daysUntil(e.plazo) < 0).length;
   const nom = (id?: string) => { const t = estado.trabajadores.find((x) => x.id === id); return t ? nombreCompleto(t) : undefined; };
 
   return (
@@ -106,6 +111,24 @@ export default function Eventos() {
         <IconLock className="mt-0.5 shrink-0" width={18} height={18} />
         Pueden incluir datos de salud: solo los ven el administrador y el supervisor SST.
       </p>
+
+      {estado.eventos.length > 0 && (
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          <div className="grid grid-cols-2 gap-4">
+            <Kpi Icon={IconPulse} tono="ink" valor={estado.eventos.length} etiqueta="Eventos registrados" nota={`${cerrados} cerrados`} destacado style={delay(1)} />
+            <Kpi Icon={IconClock} tono="sun" valor={abiertos} etiqueta="Abiertos" nota="Con acciones por cerrar" style={delay(2)} />
+            <Kpi Icon={IconAlert} tono="bad" valor={vencidosEv} etiqueta="Plazo vencido" nota={vencidosEv ? 'Cierra o reprograma' : 'Todo en plazo'} style={delay(2)} />
+            <Kpi Icon={IconCheck} tono="ok" valor={cerrados} etiqueta="Cerrados" nota="Con sus acciones hechas" style={delay(3)} />
+          </div>
+          <Seccion Icon={IconPulse} tono="accent" titulo="Qué tipo de eventos tienes" id="h-tipos" style={delay(2)}>
+            <Donut titulo="Eventos por tipo" etiquetaCentro="eventos" partes={[
+              { id: 'a', etiqueta: 'Accidentes', valor: conteo('accidentes'), color: 'var(--ss-bad)' },
+              { id: 'i', etiqueta: 'Incidentes', valor: conteo('incidentes'), color: 'var(--ss-accent)' },
+              { id: 'n', etiqueta: 'Inspecciones', valor: conteo('inspecciones'), color: 'var(--ss-sun)' },
+            ]} />
+          </Seccion>
+        </div>
+      )}
 
       <Segmented<Filtro> label="Tipo de evento" value={filtro} onChange={setFiltro} options={[
         { id: 'todos', label: 'Todos', count: estado.eventos.length },
@@ -126,7 +149,7 @@ export default function Eventos() {
             const persona = nom(ev.trabajadorId);
             return (
               <li key={ev.id} className="enter" style={delay(Math.min(i + 1, 8))}>
-                <Card as="article" aria-labelledby={`ev-${ev.id}`}>
+                <Card as="article" aria-labelledby={`ev-${ev.id}`} className={`!pl-7 ${filaCls(ev.cerradoEn ? 'ok' : vencido ? 'bad' : 'sun')}`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <h2 id={`ev-${ev.id}`} className="text-s1">{TIPOS[ev.tipo]} · {formatDate(ev.fecha)}</h2>

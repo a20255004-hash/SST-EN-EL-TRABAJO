@@ -6,7 +6,9 @@ import { ConfirmDelete, Dialog } from '@/components/ui/Dialog';
 import { Estado } from '@/components/ui/Estado';
 import { FirmaPad } from '@/components/ui/FirmaPad';
 import { Input, Select } from '@/components/ui/Field';
-import { IconFile, IconPlus, IconTrash } from '@/components/ui/icons';
+import { IconAlert, IconBox, IconCheck, IconFile, IconHelmet, IconPlus, IconTrash, IconUsers } from '@/components/ui/icons';
+import { Apilada, Kpi, Seccion } from '@/components/ui/Panel';
+import { Progreso } from '@/components/ui/Panel';
 import { EmptyState } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
 import { Volver } from '@/components/ui/Volver';
@@ -74,6 +76,12 @@ export default function Epp() {
   const [nueva, setNueva] = useState(false);
   const [borrar, setBorrar] = useState<EntregaEpp | null>(null);
   const filas = [...estado.epp].map((e) => ({ e, repone: eppRepone(e) })).sort((a, b) => a.repone.localeCompare(b.repone));
+  const personas = activos(estado).length;
+  const personasConEpp = new Set(estado.epp.map((e) => e.trabajadorId).filter((id) => activos(estado).some((t) => t.id === id))).size;
+  const est = filas.map(({ repone }) => semaforo(daysUntil(repone)));
+  const vencidos = est.filter((x) => x === 'vencido').length;
+  const porRepo = est.filter((x) => x === 'por-vencer').length;
+  const alDia = est.filter((x) => x === 'al-dia').length;
   const nom = (id: string) => { const t = estado.trabajadores.find((x) => x.id === id); return t ? nombreCompleto(t) : 'Persona eliminada'; };
 
   return (
@@ -85,6 +93,28 @@ export default function Epp() {
         El EPP lo entrega la empresa sin costo y debe ser adecuado al riesgo. Cada entrega queda firmada por quien recibe y se conserva 5 años. Ordenamos por la fecha en que toca reponer.
       </PageHero>
 
+      {filas.length > 0 && (
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="grid grid-cols-2 gap-4">
+            <Kpi Icon={IconBox} tono="ink" valor={filas.length} etiqueta="Entregas registradas" nota={`${personasConEpp} de ${personas} trabajadores`} destacado style={delay(1)} />
+            <Kpi Icon={IconAlert} tono="bad" valor={vencidos} etiqueta="Reposición vencida" nota="Entrega de nuevo" style={delay(2)} />
+            <Kpi Icon={IconHelmet} tono="sun" valor={porRepo} etiqueta="Por reponer pronto" nota="En 30 días o menos" style={delay(2)} />
+            <Kpi Icon={IconCheck} tono="ok" valor={alDia} etiqueta="Al día" nota="Vida útil vigente" style={delay(3)} />
+          </div>
+          <Seccion Icon={IconUsers} tono="accent" titulo="Quién ya recibió EPP" nota="Trabajadores activos con al menos una entrega" id="h-cob" style={delay(2)}>
+            <div className="grid gap-4">
+              <div className="flex items-baseline justify-between"><span className="font-semibold">Cobertura del equipo</span><span className="tnum font-display text-s3 font-extrabold">{personasConEpp}/{personas}</span></div>
+              <Progreso valor={personasConEpp} max={personas} etiqueta="Trabajadores con EPP registrado" color="var(--ss-ok)" alto={14} />
+              <Apilada titulo="Estado de reposición" partes={[
+                { id: 'ok', etiqueta: 'Al día', valor: alDia, color: 'var(--ss-ok)' },
+                { id: 'pv', etiqueta: 'Por reponer', valor: porRepo, color: 'var(--ss-sun)' },
+                { id: 'v', etiqueta: 'Vencidas', valor: vencidos, color: 'var(--ss-bad)' },
+              ]} />
+            </div>
+          </Seccion>
+        </div>
+      )}
+
       {filas.length === 0 ? (
         <EmptyState title="Aún no hay entregas de EPP" action={<Button icon={<IconPlus />} onClick={() => setNueva(true)}>Registrar la primera</Button>}>
           Anota qué se entregó, a quién y cuándo. La persona firma en pantalla.
@@ -93,7 +123,7 @@ export default function Epp() {
         <Card className="enter overflow-x-auto" style={delay(1)}>
           <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
             <caption className="sr-only">Entregas de equipos de protección personal</caption>
-            <thead><tr className="border-b-2 border-line text-muted">
+            <thead><tr className="border-b-2 border-line bg-surface-2/70 text-muted">
               {['Persona', 'EPP', 'Cant.', 'Entrega', 'Repone el', 'Firma'].map((h) => <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>)}
               <th scope="col" className="no-print px-3 py-2"><span className="sr-only">Acciones</span></th>
             </tr></thead>
@@ -101,7 +131,7 @@ export default function Epp() {
               {filas.map(({ e, repone }) => {
                 const dias = daysUntil(repone);
                 return (
-                  <tr key={e.id} className="border-b border-line align-middle">
+                  <tr key={e.id} className="border-b border-line align-middle transition-colors hover:bg-sun-soft/40">
                     <td className="px-3 py-3 font-semibold">{nom(e.trabajadorId)}</td>
                     <td className="px-3 py-3">{e.epp}</td>
                     <td className="tnum px-3 py-3">{e.cantidad}</td>
